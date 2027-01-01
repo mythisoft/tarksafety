@@ -292,7 +292,15 @@ export default function AboutPage() {
                           ease: EASE_SMOOTH,
                         }}
                       >
-                        <div className="group rounded-2xl bg-[#F0F8F0]/65 border border-[#063D20]/12 hover:border-[#FFD500] hover:bg-white hover:shadow-xl p-3.5 sm:p-4 flex items-start gap-3 sm:gap-3.5 transition-all duration-300 md:hover:[transform:perspective(850px)_rotateX(3deg)_rotateY(-4deg)_translateY(-4px)]">
+                        <div className="group relative overflow-hidden rounded-2xl bg-[#F0F8F0]/65 border border-[#063D20]/12 hover:border-[#FFD500] hover:bg-white hover:shadow-xl p-3.5 sm:p-4 flex items-start gap-3 sm:gap-3.5 transition-all duration-300 md:hover:[transform:perspective(850px)_rotateX(3deg)_rotateY(-4deg)_translateY(-4px)]">
+                          <motion.span
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: false, amount: 'some' }}
+                            transition={{ duration: 0.5, delay: 0.15 + idx * 0.08, ease: EASE_SMOOTH }}
+                            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left"
+                            aria-hidden="true"
+                          />
                           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#E9F5E9] border-2 border-[#063D20]/20 group-hover:bg-[#FFD500] group-hover:border-[#FFD500] text-[#063D20] flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
                             <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>

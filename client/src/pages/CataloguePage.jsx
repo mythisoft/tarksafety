@@ -317,21 +317,22 @@ export default function CataloguePage() {
                             ? { opacity: 0 }
                             : {
                                 opacity: 0,
-                                y: 34,
+                                x: idx % 2 === 0 ? -20 : 20,
+                                y: 40,
                                 rotateX: 14,
-                                rotateY: idx % 2 === 0 ? 6 : -6,
-                                scale: 0.94,
+                                rotateY: idx % 2 === 0 ? 8 : -8,
+                                scale: 0.93,
                               }
                         }
                         whileInView={
                           prefersReduced
                             ? { opacity: 1 }
-                            : { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
+                            : { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
                         }
                         viewport={{ once: false, amount: 'some' }}
                         transition={{
-                          duration: 0.58,
-                          delay: prefersReduced ? 0 : Math.min(idx, 6) * 0.06,
+                          duration: 0.62,
+                          delay: prefersReduced ? 0 : Math.min(idx, 6) * 0.07,
                           ease: EASE_SMOOTH,
                         }}
                       >
@@ -339,8 +340,16 @@ export default function CataloguePage() {
                           to={`/catalogue/${cat.slug}`}
                           className="group relative h-full bg-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 shadow-xs hover:shadow-2xl hover:border-[#FFD500] transition-all duration-300 overflow-hidden flex flex-col md:hover:[transform:perspective(850px)_rotateX(4deg)_rotateY(-4deg)_translateY(-6px)]"
                         >
-                          <span
-                            className="absolute inset-x-0 top-0 h-1 bg-[#FFD500] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-10"
+                          <motion.span
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: false, amount: 'some' }}
+                            transition={{
+                              duration: 0.5,
+                              delay: prefersReduced ? 0 : 0.18 + Math.min(idx, 6) * 0.06,
+                              ease: EASE_SMOOTH,
+                            }}
+                            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left z-10"
                             aria-hidden="true"
                           />
                           <div className="relative aspect-[5/4] w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#063D20]/8 ring-1 ring-inset ring-black/10">
@@ -426,23 +435,32 @@ export default function CataloguePage() {
                         initial={
                           prefersReduced
                             ? { opacity: 0 }
-                            : { opacity: 0, y: 36, rotateX: 12, scale: 0.94 }
+                            : { opacity: 0, y: 52, scaleY: 0.82, rotateX: 14 }
                         }
                         whileInView={
                           prefersReduced
                             ? { opacity: 1 }
-                            : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
+                            : { opacity: 1, y: 0, scaleY: 1, rotateX: 0 }
                         }
                         viewport={{ once: false, amount: 'some' }}
                         transition={{
-                          duration: 0.58,
-                          delay: prefersReduced ? 0 : Math.min(idx, 8) * 0.05,
+                          duration: 0.65,
+                          delay: prefersReduced ? 0 : Math.min(idx, 8) * 0.07,
                           ease: EASE_SMOOTH,
                         }}
+                        style={{ transformOrigin: 'bottom center' }}
                       >
                         <div className="group relative h-full bg-white rounded-2xl border border-[#063D20]/12 shadow-xs hover:shadow-2xl hover:border-[#FFD500] transition-all duration-300 overflow-hidden flex flex-col md:hover:[transform:perspective(850px)_rotateX(4deg)_rotateY(-4deg)_translateY(-6px)]">
-                          <span
-                            className="absolute inset-x-0 top-0 h-1 bg-[#FFD500] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-10"
+                          <motion.span
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: false, amount: 'some' }}
+                            transition={{
+                              duration: 0.55,
+                              delay: prefersReduced ? 0 : 0.2 + Math.min(idx, 8) * 0.06,
+                              ease: EASE_SMOOTH,
+                            }}
+                            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left z-10"
                             aria-hidden="true"
                           />
                           <div

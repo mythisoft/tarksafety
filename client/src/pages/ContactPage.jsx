@@ -366,7 +366,7 @@ export default function ContactPage() {
             className="lg:col-span-5"
           >
             <div className="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden h-full flex flex-col">
-              <div className="bg-[#063D20] text-white px-4 py-3 sm:px-6 sm:py-3.5 border-b-2 border-[#FFD500]">
+              <div className="bg-gradient-to-r from-[#063D20] via-[#0B5D32] to-[#063D20] text-white px-4 py-3 sm:px-6 sm:py-3.5 border-b-2 border-[#FFD500]">
                 <h2 className="text-base sm:text-lg font-extrabold">{ct.formHeading || 'Send Us a Message'}</h2>
               </div>
 
