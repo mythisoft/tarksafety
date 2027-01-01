@@ -481,6 +481,14 @@ export default function PageBannerSlider({
                 aria-hidden="true"
               />
             )}
+            <div
+              className={`md:hidden absolute inset-0 pointer-events-none ${
+                !isHero && isDarkText
+                  ? 'bg-gradient-to-r from-white/90 via-white/70 to-white/20'
+                  : 'bg-gradient-to-r from-[#042915]/85 via-[#042915]/60 to-[#042915]/20'
+              }`}
+              aria-hidden="true"
+            />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -515,7 +523,7 @@ export default function PageBannerSlider({
                   }
             }
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`max-w-[235px] sm:max-w-lg lg:max-w-xl flex flex-col space-y-1 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
+            className={`max-w-[280px] sm:max-w-lg lg:max-w-xl flex flex-col space-y-1.5 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
           >
             {isHero && (
               <motion.div
@@ -536,9 +544,9 @@ export default function PageBannerSlider({
               style={{ color: isHero ? '#FFFFFF' : current.textColor || '#FFFFFF' }}
               className={`${
                 isHero
-                  ? 'text-[17px] sm:text-3xl md:text-4xl lg:text-[46px]'
-                  : 'text-[15px] sm:text-2xl md:text-3xl lg:text-4xl'
-              } font-extrabold tracking-tight leading-[1.15] [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]`}
+                  ? 'text-[22px] sm:text-3xl md:text-4xl lg:text-[46px]'
+                  : 'text-[20px] sm:text-2xl md:text-3xl lg:text-4xl'
+              } font-extrabold tracking-tight leading-[1.15] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)] md:[text-shadow:0_2px_10px_rgba(0,0,0,0.45)]`}
             >
               <span className={isHero ? 'block' : 'inline'}>{headingText} </span>
               {highlightedText && (
@@ -563,10 +571,10 @@ export default function PageBannerSlider({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.38, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`text-[11px] sm:text-base md:text-xl font-bold tracking-tight leading-snug ${
+                className={`text-[13px] sm:text-base md:text-xl font-bold tracking-tight leading-snug ${
                   !isHero && isDarkText
                     ? 'text-[#063D20]'
-                    : 'text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]'
+                    : 'text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] md:[text-shadow:0_1px_6px_rgba(0,0,0,0.4)]'
                 }`}
               >
                 {subtitleText}
@@ -579,10 +587,10 @@ export default function PageBannerSlider({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className={`text-[10px] sm:text-sm md:text-[15px] max-w-md leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none ${
+                className={`text-[12px] sm:text-sm md:text-[15px] max-w-md leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none ${
                   !isHero && isDarkText
                     ? 'text-slate-900 font-semibold'
-                    : 'text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
+                    : 'text-white/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] md:[text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
                 }`}
               >
                 {current.description}
