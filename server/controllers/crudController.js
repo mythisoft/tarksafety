@@ -1,5 +1,0 @@
-export const list=(Model,populate='')=>async(req,res,next)=>{try{let q=Model.find().sort({createdAt:-1});if(populate)q=q.populate(populate);res.json(await q)}catch(e){next(e)}};
-export const get=(Model,populate='')=>async(req,res,next)=>{try{let q=Model.findById(req.params.id);if(populate)q=q.populate(populate);const item=await q;if(!item)return res.status(404).json({message:'Not found'});res.json(item)}catch(e){next(e)}};
-export const create=Model=>async(req,res,next)=>{try{res.status(201).json(await Model.create(req.body))}catch(e){next(e)}};
-export const update=Model=>async(req,res,next)=>{try{const item=await Model.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!item)return res.status(404).json({message:'Not found'});res.json(item)}catch(e){next(e)}};
-export const remove=Model=>async(req,res,next)=>{try{const item=await Model.findByIdAndDelete(req.params.id);if(!item)return res.status(404).json({message:'Not found'});res.json({message:'Deleted'})}catch(e){next(e)}};

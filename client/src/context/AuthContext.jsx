@@ -1,2 +1,47 @@
-import {createContext,useContext,useEffect,useState} from 'react';import {login as loginApi,me,logout as logoutApi} from '../services/authService';
-const C=createContext(null);export function AuthProvider({children}){const [admin,setAdmin]=useState(null);const [loading,setLoading]=useState(true);useEffect(()=>{if(localStorage.getItem('tark_token'))me().then(r=>setAdmin(r.data.admin)).catch(()=>localStorage.removeItem('tark_token')).finally(()=>setLoading(false));else setLoading(false)},[]);const login=async(data)=>{const r=await loginApi(data);localStorage.setItem('tark_token',r.data.token);setAdmin(r.data.admin);return r};const logout=async()=>{try{await logoutApi()}catch(e){console.error('Logout API call failed:',e)}finally{localStorage.removeItem('tark_token');setAdmin(null)}};return <C.Provider value={{admin,loading,login,logout}}>{children}</C.Provider>}export const useAuth=()=>useContext(C);
+import { createContext, useContext, useEffect, useState } from 'react';
+import { apiRequest, setStoredToken } from '../services/api';
+
+const AuthContext = createContext(null);
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  // Clear any legacy localStorage auth keys on startup
+  useEffect(() => {
+    try {
+      window.localStorage?.removeItem('tark_token');
+      window.localStorage?.removeItem('tark_user');
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const login = async (email, password, expectedRole) => {
+    setLoading(true);
+    try {
+      const res = await apiRequest('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password, expectedRole }),
+      });
+      setStoredToken(res.token);
+      setUser(res.user);
+      return res.user;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const logout = () => {
+    setStoredToken(null);
+    setUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, loading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);

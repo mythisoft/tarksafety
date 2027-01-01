@@ -1,1 +1,0 @@
-import api from './api';export const getIndustries=()=>api.get('/industries');export const getIndustry=id=>api.get('/industries/'+id);export const createIndustry=data=>api.post('/industries',data);export const updateIndustry=(id,data)=>api.put('/industries/'+id,data);export const deleteIndustry=id=>api.delete('/industries/'+id);

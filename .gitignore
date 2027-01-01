@@ -1,6 +1,9 @@
 node_modules/
-dist/
+*/node_modules/
 .env
-*.local
-server/data/
+**/.env
+.env.local
+dist/
+client/dist/
+*.log
 .DS_Store
