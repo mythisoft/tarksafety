@@ -401,34 +401,15 @@ export default function PageBannerSlider({
       onTouchCancel={handlePointerReset}
       onPointerLeave={handlePointerReset}
       onMouseLeave={handlePointerReset}
-      className={`relative overflow-hidden bg-[#063D20] text-white isolate flex flex-col md:flex-row md:items-center ${
+      className={`relative overflow-hidden bg-[#063D20] text-white isolate flex items-center ${
         isHero
-          ? 'md:min-h-[500px] lg:min-h-[550px]'
-          : 'md:min-h-[380px] lg:min-h-[430px] xl:min-h-[470px] border-b-2 border-[#FFD500]/45'
+          ? 'min-h-[210px] sm:min-h-[270px] md:min-h-[500px] lg:min-h-[550px]'
+          : 'min-h-[190px] sm:min-h-[240px] md:min-h-[380px] lg:min-h-[430px] xl:min-h-[470px] border-b-2 border-[#FFD500]/45'
       }`}
     >
-      {/* MOBILE: Complete uncropped banner image */}
-      {(current.mobileImage?.url || current.desktopImage?.url) && (
-        <div className="md:hidden relative w-full overflow-hidden">
-          <AnimatePresence initial={false} custom={direction} mode="wait">
-            <motion.img
-              key={`${current._id || activeIndex}-mobile-img`}
-              src={current.mobileImage?.url || current.desktopImage?.url}
-              alt={`${headingText} ${highlightedText}`}
-              loading="eager"
-              initial={{ opacity: 0.4 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0.4 }}
-              transition={{ duration: 0.35 }}
-              className="w-full h-auto block select-none"
-            />
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* DESKTOP BACKGROUND SLIDER */}
+      {/* UNIFIED BACKGROUND SLIDER (Mobile & Desktop) */}
       <div
-        className="hidden md:block absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
       >
         <AnimatePresence initial={false} custom={direction} mode="sync">
@@ -513,10 +494,10 @@ export default function PageBannerSlider({
       </div>
 
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-8 ${
+        className={`max-w-7xl mx-auto px-11 sm:px-12 lg:px-8 ${
           isHero
-            ? 'pt-4 pb-10 sm:pt-5 sm:pb-12 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'pt-4 pb-8 sm:pt-5 sm:pb-9 md:pt-24 md:pb-10'
+            ? 'py-5 sm:py-8 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
+            : 'py-5 sm:py-7 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
@@ -542,7 +523,7 @@ export default function PageBannerSlider({
                   }
             }
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`max-w-full md:max-w-xl flex flex-col space-y-1.5 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
+            className={`max-w-[280px] sm:max-w-lg lg:max-w-xl flex flex-col space-y-1.5 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
           >
             {isHero && (
               <motion.div
@@ -671,7 +652,7 @@ export default function PageBannerSlider({
               );
             }}
             aria-label="Previous banner"
-            className="flex absolute left-2 sm:left-4 top-14 sm:top-20 md:top-1/2 md:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
+            className="flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
           >
             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -682,7 +663,7 @@ export default function PageBannerSlider({
               setActiveIndex((prev) => (prev + 1) % effectiveBanners.length);
             }}
             aria-label="Next banner"
-            className="flex absolute right-2 sm:right-4 top-14 sm:top-20 md:top-1/2 md:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
+            className="flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
           >
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
