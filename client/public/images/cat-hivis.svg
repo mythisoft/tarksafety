@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="hivis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D9FF00"/>
+      <stop offset="100%" stop-color="#AEE600"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <!-- Vest Body -->
+  <path d="M125 65 L165 55 L178 105 C186 122 214 122 222 105 L235 55 L275 65 L315 110 L292 175 C284 195 288 220 295 245 L305 335 C305 348 295 355 280 355 L120 355 C105 355 95 348 95 335 L105 245 C112 220 116 195 108 175 L85 110 Z" fill="url(#hivis)" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center Zipper -->
+  <line x1="200" y1="115" x2="200" y2="355" stroke="#1E293B" stroke-width="5"/>
+  <!-- Vertical Shoulder Reflective Strips -->
+  <rect x="132" y="68" width="22" height="145" rx="3" fill="url(#silver)" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="246" y="68" width="22" height="145" rx="3" fill="url(#silver)" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Horizontal Reflective Strips -->
+  <rect x="102" y="215" width="196" height="24" rx="2" fill="url(#silver)" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="99" y="275" width="202" height="24" rx="2" fill="url(#silver)" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Chest Pocket & ID Badge -->
+  <rect x="228" y="152" width="44" height="36" rx="4" fill="#99CC00" stroke="#334155" stroke-width="2"/>
+  <rect x="128" y="152" width="42" height="28" rx="4" fill="#063D20" stroke="#334155" stroke-width="2"/>
+</svg>
