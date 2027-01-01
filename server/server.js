@@ -79,6 +79,15 @@ if (fs.existsSync(clientDistPath)) {
     if (req.path.startsWith('/api')) return next();
     return res.sendFile(path.join(clientDistPath, 'index.html'));
   });
+} else {
+  app.get('/', (req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'TARK SAFETY API',
+      database: isDbConnected() ? 'mongodb' : 'in-memory-fallback',
+      health: '/api/health',
+    });
+  });
 }
 
 const startServer = async () => {
