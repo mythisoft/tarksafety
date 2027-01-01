@@ -317,11 +317,11 @@ export default function CataloguePage() {
                             ? { opacity: 0 }
                             : {
                                 opacity: 0,
-                                x: idx % 2 === 0 ? -20 : 20,
-                                y: 40,
-                                rotateX: 14,
-                                rotateY: idx % 2 === 0 ? 8 : -8,
-                                scale: 0.93,
+                                x: idx % 2 === 0 ? -24 : 24,
+                                y: 48,
+                                rotateX: 16,
+                                rotateY: idx % 2 === 0 ? 10 : -10,
+                                scale: 0.9,
                               }
                         }
                         whileInView={
@@ -329,11 +329,12 @@ export default function CataloguePage() {
                             ? { opacity: 1 }
                             : { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 'some' }}
+                        viewport={{ once: false, amount: 0.2, margin: '0px 0px -35px 0px' }}
                         transition={{
-                          duration: 0.62,
-                          delay: prefersReduced ? 0 : Math.min(idx, 6) * 0.07,
-                          ease: EASE_SMOOTH,
+                          type: 'spring',
+                          stiffness: 130,
+                          damping: 18,
+                          delay: prefersReduced ? 0 : Math.min(idx % 3, 2) * 0.08,
                         }}
                       >
                         <Link
@@ -435,18 +436,19 @@ export default function CataloguePage() {
                         initial={
                           prefersReduced
                             ? { opacity: 0 }
-                            : { opacity: 0, y: 52, scaleY: 0.82, rotateX: 14 }
+                            : { opacity: 0, y: 56, scaleY: 0.8, rotateX: 16, scale: 0.92 }
                         }
                         whileInView={
                           prefersReduced
                             ? { opacity: 1 }
-                            : { opacity: 1, y: 0, scaleY: 1, rotateX: 0 }
+                            : { opacity: 1, y: 0, scaleY: 1, rotateX: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 'some' }}
+                        viewport={{ once: false, amount: 0.2, margin: '0px 0px -35px 0px' }}
                         transition={{
-                          duration: 0.65,
-                          delay: prefersReduced ? 0 : Math.min(idx, 8) * 0.07,
-                          ease: EASE_SMOOTH,
+                          type: 'spring',
+                          stiffness: 125,
+                          damping: 18,
+                          delay: prefersReduced ? 0 : Math.min(idx % 3, 2) * 0.08,
                         }}
                         style={{ transformOrigin: 'bottom center' }}
                       >
