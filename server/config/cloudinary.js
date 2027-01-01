@@ -47,7 +47,7 @@ export const uploadImageAsset = async (file, subFolder = 'banners') => {
 };
 
 export const deleteImageAsset = async (imageObj) => {
-  if (!imageObj || !imageObj.publicId || imageObj.publicId.startsWith('local:')) return;
+  if (!imageObj || !imageObj.publicId) return;
 
   if (isCloudinaryConfigured()) {
     ensureCloudinaryConfigured();

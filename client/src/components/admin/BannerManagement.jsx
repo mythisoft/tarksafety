@@ -100,7 +100,7 @@ export default function BannerManagement({
     status: 'active',
     startDate: '',
     endDate: '',
-    desktopImageUrl: '/images/hero-ppe.jpg',
+    desktopImageUrl: '',
     mobileImageUrl: '',
   });
   const [desktopFile, setDesktopFile] = useState(null);
@@ -155,7 +155,7 @@ export default function BannerManagement({
     setFormError('');
     setDesktopFile(null);
     setMobileFile(null);
-    setDesktopPreview('/images/hero-ppe.jpg');
+    setDesktopPreview('');
     setMobilePreview('');
     setForm({
       name: '',
@@ -178,7 +178,7 @@ export default function BannerManagement({
       status: 'active',
       startDate: '',
       endDate: '',
-      desktopImageUrl: '/images/hero-ppe.jpg',
+      desktopImageUrl: '',
       mobileImageUrl: '',
     });
     setModalOpen(true);
@@ -189,7 +189,7 @@ export default function BannerManagement({
     setFormError('');
     setDesktopFile(null);
     setMobileFile(null);
-    setDesktopPreview(b.desktopImage?.url || '/images/hero-ppe.jpg');
+    setDesktopPreview(b.desktopImage?.url || '');
     setMobilePreview(b.mobileImage?.url || '');
     setForm({
       name: b.name || b.heading || '',
@@ -245,6 +245,10 @@ export default function BannerManagement({
     setFormError('');
     if (!form.heading.trim()) {
       setFormError('Main heading is required.');
+      return;
+    }
+    if (!desktopFile && !form.desktopImageUrl.trim()) {
+      setFormError('Please upload a desktop banner image to Cloudinary or provide a Cloudinary image URL.');
       return;
     }
     if (form.startDate && form.endDate && new Date(form.endDate) <= new Date(form.startDate)) {
@@ -500,23 +504,25 @@ export default function BannerManagement({
                 style={{ backfaceVisibility: 'hidden' }}
                 className="absolute inset-0 will-change-transform"
               >
-                <img
-                  src={
-                    previewDevice === 'mobile'
-                      ? previewBanner.mobileImage?.url ||
-                        previewBanner.desktopImage?.url ||
-                        '/images/hero-ppe.jpg'
-                      : previewBanner.desktopImage?.url || '/images/hero-ppe.jpg'
-                  }
-                  alt={previewBanner.heading}
-                  style={{
-                    objectPosition:
+                {(previewDevice === 'mobile'
+                  ? previewBanner.mobileImage?.url || previewBanner.desktopImage?.url
+                  : previewBanner.desktopImage?.url) && (
+                  <img
+                    src={
                       previewDevice === 'mobile'
-                        ? previewBanner.mobilePosition || 'center center'
-                        : previewBanner.desktopPosition || 'center center',
-                  }}
-                  className="w-full h-full object-cover"
-                />
+                        ? previewBanner.mobileImage?.url || previewBanner.desktopImage?.url
+                        : previewBanner.desktopImage?.url
+                    }
+                    alt={previewBanner.heading}
+                    style={{
+                      objectPosition:
+                        previewDevice === 'mobile'
+                          ? previewBanner.mobilePosition || 'center center'
+                          : previewBanner.desktopPosition || 'center center',
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                )}
                 {(previewBanner.overlayOpacity ?? 20) > 0 && (
                   <div
                     className="absolute inset-0"
@@ -678,11 +684,15 @@ export default function BannerManagement({
               return (
                 <div key={b._id} className="p-4 space-y-3">
                   <div className="flex items-start gap-3">
-                    <img
-                      src={b.mobileImage?.url || b.desktopImage?.url || '/images/hero-ppe.jpg'}
-                      alt={b.heading}
-                      className="w-20 h-14 object-cover rounded-xl border border-slate-200 flex-shrink-0"
-                    />
+                    {(b.mobileImage?.url || b.desktopImage?.url) ? (
+                      <img
+                        src={b.mobileImage?.url || b.desktopImage?.url}
+                        alt={b.heading}
+                        className="w-20 h-14 object-cover rounded-xl border border-slate-200 flex-shrink-0"
+                      />
+                    ) : (
+                      <div className="w-20 h-14 rounded-xl border border-slate-200 bg-slate-100 flex-shrink-0" />
+                    )}
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="text-sm font-extrabold text-[#063D20] leading-snug truncate">
@@ -825,11 +835,15 @@ export default function BannerManagement({
                         </div>
                       </td>
                       <td className="py-3 px-3">
-                        <img
-                          src={b.desktopImage?.url || '/images/hero-ppe.jpg'}
-                          alt={b.heading}
-                          className="w-20 h-11 object-cover rounded-lg border border-slate-200"
-                        />
+                        {b.desktopImage?.url ? (
+                          <img
+                            src={b.desktopImage.url}
+                            alt={b.heading}
+                            className="w-20 h-11 object-cover rounded-lg border border-slate-200"
+                          />
+                        ) : (
+                          <div className="w-20 h-11 rounded-lg border border-slate-200 bg-slate-100" />
+                        )}
                       </td>
                       <td className="py-3 px-3 max-w-[210px]">
                         <div className="font-bold text-[#063D20] truncate">
@@ -1278,11 +1292,13 @@ export default function BannerManagement({
                 <X className="w-5 h-5 text-slate-500" />
               </button>
             </div>
-            <img
-              src={detailsBanner.desktopImage?.url || '/images/hero-ppe.jpg'}
-              alt={detailsBanner.heading}
-              className="w-full h-36 object-cover rounded-2xl border border-slate-200"
-            />
+            {detailsBanner.desktopImage?.url && (
+              <img
+                src={detailsBanner.desktopImage.url}
+                alt={detailsBanner.heading}
+                className="w-full h-36 object-cover rounded-2xl border border-slate-200"
+              />
+            )}
             <div className="space-y-1.5 text-sm">
               <div>
                 <span className="font-bold text-[#063D20]">Page:</span>{' '}

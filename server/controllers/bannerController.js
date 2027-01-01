@@ -170,11 +170,17 @@ export const createBanner = async (req, res) => {
     const desktopFile = req.files?.desktopImage?.[0];
     const mobileFile = req.files?.mobileImage?.[0];
 
-    let desktopAsset = { url: desktopImageUrl || '/images/hero-ppe.jpg', publicId: '' };
-    let mobileAsset = { url: mobileImageUrl || '', publicId: '' };
+    let desktopAsset = desktopImageUrl?.trim() ? { url: desktopImageUrl.trim(), publicId: '' } : null;
+    let mobileAsset = mobileImageUrl?.trim()
+      ? { url: mobileImageUrl.trim(), publicId: '' }
+      : { url: '', publicId: '' };
 
     if (desktopFile) desktopAsset = await uploadBannerImage(desktopFile, 'desktop');
     if (mobileFile) mobileAsset = await uploadBannerImage(mobileFile, 'mobile');
+
+    if (!desktopAsset?.url) {
+      return res.status(400).json({ message: 'Desktop banner image (Cloudinary upload or URL) is required' });
+    }
 
     const payload = {
       name: (name || heading).trim(),

@@ -450,18 +450,20 @@ export default function PageBannerSlider({
                   className="md:hidden w-full h-full object-cover select-none"
                 />
               )}
-              <img
-                src={current.desktopImage?.url || '/images/hero-ppe.jpg'}
-                alt={`${headingText} ${highlightedText}`}
-                loading="eager"
-                style={{
-                  objectPosition:
-                    current.desktopPosition || (align === 'right' ? 'center left' : 'center center'),
-                }}
-                className={`${
-                  current.mobileImage?.url ? 'hidden md:block' : 'block'
-                } w-full h-full object-cover select-none`}
-              />
+              {current.desktopImage?.url && (
+                <img
+                  src={current.desktopImage.url}
+                  alt={`${headingText} ${highlightedText}`}
+                  loading="eager"
+                  style={{
+                    objectPosition:
+                      current.desktopPosition || (align === 'right' ? 'center left' : 'center center'),
+                  }}
+                  className={`${
+                    current.mobileImage?.url ? 'hidden md:block' : 'block'
+                  } w-full h-full object-cover select-none`}
+                />
+              )}
             </motion.div>
 
             {overlayAlpha > 0 && (
