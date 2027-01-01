@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   CheckCircle2,
   ChevronRight,
@@ -86,9 +86,12 @@ export default function CataloguePage() {
   const showCategoryShowcase = activeCategory === 'all' && !search.trim();
   const cc = { ...DEFAULT_CATALOGUE_CONTENT, ...(settings?.catalogueContent || {}) };
 
-  const [showcaseRef, showcaseEntered] = useInViewOnce(0.01, `${activeCategory}-${categories.length}`);
-  const [productsRef, productsEntered] = useInViewOnce(0.01, `${activeCategory}-${loading}-${products.length}`);
-  const [promoRef, promoEntered] = useInViewOnce(0.12);
+  const promoRef = useRef(null);
+  const { scrollYProgress: promoScroll } = useScroll({
+    target: promoRef,
+    offset: ['start end', 'end start'],
+  });
+  const promoParallaxY = useTransform(promoScroll, [0, 0.5, 1], [16, 0, -14]);
 
   useEffect(() => {
     document.title = 'Product Catalogue | TARK SAFETY';
@@ -301,7 +304,6 @@ export default function CataloguePage() {
               {/* 3-Column Category Showcase Grid (when viewing All Categories without search) */}
               {showCategoryShowcase && categories.length > 0 && (
                 <div
-                  ref={showcaseRef}
                   style={{ perspective: '1100px' }}
                   className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5"
                 >
@@ -313,15 +315,22 @@ export default function CataloguePage() {
                         initial={
                           prefersReduced
                             ? { opacity: 0 }
-                            : { opacity: 0, y: 26, rotateX: 14, scale: 0.94 }
+                            : {
+                                opacity: 0,
+                                y: 34,
+                                rotateX: 14,
+                                rotateY: idx % 2 === 0 ? 6 : -6,
+                                scale: 0.94,
+                              }
                         }
-                        animate={
-                          showcaseEntered
-                            ? { opacity: 1, y: 0, rotateX: 0, scale: 1 }
-                            : undefined
+                        whileInView={
+                          prefersReduced
+                            ? { opacity: 1 }
+                            : { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
                         }
+                        viewport={{ once: false, amount: 0.12 }}
                         transition={{
-                          duration: 0.55,
+                          duration: 0.58,
                           delay: prefersReduced ? 0 : Math.min(idx, 6) * 0.06,
                           ease: EASE_SMOOTH,
                         }}
@@ -367,10 +376,17 @@ export default function CataloguePage() {
               )}
 
               {/* Products Section */}
-              <div ref={productsRef} style={{ perspective: '1100px' }} className="space-y-5">
+              <div style={{ perspective: '1100px' }} className="space-y-5">
                 <div className="flex items-center justify-between border-t border-[#063D20]/10 pt-6">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-1.5 h-6 rounded-full bg-[#FFD500]" aria-hidden="true" />
+                    <motion.span
+                      initial={prefersReduced ? undefined : { scaleY: 0 }}
+                      whileInView={prefersReduced ? undefined : { scaleY: 1 }}
+                      viewport={{ once: false, amount: 0.3 }}
+                      transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+                      className="w-1.5 h-6 rounded-full bg-[#FFD500] origin-bottom"
+                      aria-hidden="true"
+                    />
                     <h3 className="text-lg sm:text-xl font-extrabold text-[#063D20]">
                       {showCategoryShowcase ? 'All Safety Products' : currentCatObj?.name || 'Safety Products'}
                     </h3>
@@ -410,15 +426,16 @@ export default function CataloguePage() {
                         initial={
                           prefersReduced
                             ? { opacity: 0 }
-                            : { opacity: 0, y: 26, rotateX: 12, scale: 0.95 }
+                            : { opacity: 0, y: 36, rotateX: 12, scale: 0.94 }
                         }
-                        animate={
-                          productsEntered
-                            ? { opacity: 1, y: 0, rotateX: 0, scale: 1 }
-                            : undefined
+                        whileInView={
+                          prefersReduced
+                            ? { opacity: 1 }
+                            : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
                         }
+                        viewport={{ once: false, amount: 0.12 }}
                         transition={{
-                          duration: 0.55,
+                          duration: 0.58,
                           delay: prefersReduced ? 0 : Math.min(idx, 8) * 0.05,
                           ease: EASE_SMOOTH,
                         }}
@@ -506,18 +523,22 @@ export default function CataloguePage() {
 
       {/* 3. BOTTOM PROMO STRIP — "Work Safe. Live Better." */}
       <section ref={promoRef} className="pb-10 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ perspective: '1100px' }}>
+        <motion.div
+          style={prefersReduced ? undefined : { y: promoParallaxY, perspective: '1100px' }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <motion.div
             initial={
               prefersReduced
                 ? { opacity: 0 }
-                : { opacity: 0, y: 26, rotateX: 10, scale: 0.96 }
+                : { opacity: 0, y: 32, rotateX: 10, scale: 0.95 }
             }
-            animate={
-              promoEntered
-                ? { opacity: 1, y: 0, rotateX: 0, scale: 1 }
-                : undefined
+            whileInView={
+              prefersReduced
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
             }
+            viewport={{ once: false, amount: 0.18 }}
             transition={{ duration: 0.65, ease: EASE_SMOOTH }}
             className="group relative rounded-2xl overflow-hidden bg-[#063D20] shadow-lg grid grid-cols-1 md:grid-cols-12 min-h-[150px]"
           >
@@ -550,7 +571,7 @@ export default function CataloguePage() {
               </Link>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Product Specifications Modal */}
