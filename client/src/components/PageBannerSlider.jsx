@@ -304,7 +304,7 @@ export default function PageBannerSlider({
         className={`relative overflow-hidden bg-[#063D20] ${
           variant === 'hero'
             ? 'min-h-[380px] sm:min-h-[440px] lg:min-h-[475px]'
-            : 'min-h-[200px] sm:min-h-[260px]'
+            : 'min-h-[300px] sm:min-h-[310px]'
         }`}
         aria-busy="true"
       />
@@ -404,7 +404,7 @@ export default function PageBannerSlider({
       className={`relative overflow-hidden bg-[#063D20] text-white isolate flex items-center ${
         isHero
           ? 'min-h-[340px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[550px]'
-          : 'min-h-[250px] sm:min-h-[290px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
+          : 'min-h-[320px] sm:min-h-[320px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
       }`}
     >
       {/* UNIFIED BACKGROUND SLIDER (Mobile & Desktop) */}
@@ -487,7 +487,7 @@ export default function PageBannerSlider({
         className={`max-w-7xl mx-auto px-10 sm:px-12 lg:px-8 ${
           isHero
             ? 'pt-28 pb-12 sm:pt-32 sm:pb-16 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'pt-28 pb-6 sm:pt-32 sm:pb-8 md:pt-24 md:pb-10'
+            : 'pt-32 pb-10 sm:pt-36 sm:pb-10 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
