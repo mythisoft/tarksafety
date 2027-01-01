@@ -403,8 +403,8 @@ export default function PageBannerSlider({
       onMouseLeave={handlePointerReset}
       className={`relative overflow-hidden bg-[#063D20] text-white isolate flex items-center ${
         isHero
-          ? 'min-h-[230px] sm:min-h-[290px] md:min-h-[500px] lg:min-h-[550px]'
-          : 'min-h-[210px] sm:min-h-[260px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
+          ? 'min-h-[210px] sm:min-h-[270px] md:min-h-[500px] lg:min-h-[550px]'
+          : 'min-h-[190px] sm:min-h-[240px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
       }`}
     >
       {/* UNIFIED BACKGROUND SLIDER (Mobile & Desktop) */}
@@ -447,7 +447,7 @@ export default function PageBannerSlider({
                   alt={`${headingText} ${highlightedText}`}
                   loading="eager"
                   style={{ objectPosition: current.mobilePosition || 'center center' }}
-                  className="md:hidden w-full h-full object-contain object-center select-none"
+                  className="md:hidden w-full h-full object-cover object-center select-none"
                 />
               )}
               {current.desktopImage?.url && (
@@ -461,7 +461,7 @@ export default function PageBannerSlider({
                   }}
                   className={`${
                     current.mobileImage?.url ? 'hidden md:block' : 'block'
-                  } w-full h-full object-contain md:object-cover select-none`}
+                  } w-full h-full object-cover select-none`}
                 />
               )}
             </motion.div>
@@ -486,10 +486,10 @@ export default function PageBannerSlider({
       </div>
 
       <div
-        className={`max-w-7xl mx-auto px-10 sm:px-12 lg:px-8 ${
+        className={`max-w-7xl mx-auto px-11 sm:px-12 lg:px-8 ${
           isHero
-            ? 'py-8 sm:py-10 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'py-7 sm:py-9 md:pt-24 md:pb-10'
+            ? 'py-5 sm:py-8 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
+            : 'py-5 sm:py-7 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
