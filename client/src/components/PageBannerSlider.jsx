@@ -587,7 +587,11 @@ export default function PageBannerSlider({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className={`hidden sm:block text-sm md:text-[15px] max-w-md leading-relaxed ${
+                className={`${
+                  isHero
+                    ? 'hidden sm:block text-sm'
+                    : 'block text-[11px] sm:text-sm line-clamp-2 sm:line-clamp-none'
+                } md:text-[15px] max-w-md leading-snug sm:leading-relaxed ${
                   !isHero && isDarkText
                     ? 'text-slate-900 font-semibold'
                     : 'text-white/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]'

@@ -563,8 +563,8 @@ export default function BannerManagement({
                   {previewBanner.subtitle}
                 </div>
               )}
-              {previewDevice !== 'mobile' && previewBanner.description && (
-                <div className="text-xs sm:text-sm text-white/95 line-clamp-2 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]">
+              {(previewDevice !== 'mobile' || pageTab !== 'home') && previewBanner.description && (
+                <div className="text-[11px] sm:text-sm text-white/95 line-clamp-2 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]">
                   {previewBanner.description}
                 </div>
               )}
@@ -1056,7 +1056,7 @@ export default function BannerManagement({
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
                   />
                   <p className="text-[11px] text-slate-500">
-                    Heading, subtitle, and button appear on all devices; description is shown on tablet, laptop, and desktop to keep mobile banners clean.
+                    For Home page banners, description is shown on tablet, laptop, and desktop. For Catalogue, About, and Contact banners, description is shown on all devices including mobile.
                   </p>
                 </div>
               </div>
