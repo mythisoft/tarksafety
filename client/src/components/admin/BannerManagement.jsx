@@ -170,7 +170,7 @@ export default function BannerManagement({
       buttonStyle: 'yellow',
       textAlignment: 'left',
       textColor: '#FFFFFF',
-      overlayOpacity: 80,
+      overlayOpacity: 25,
       desktopPosition: 'center right',
       mobilePosition: 'center center',
       displayOrder: pageBanners.length + 1,
@@ -523,44 +523,61 @@ export default function BannerManagement({
                     className="w-full h-full object-cover"
                   />
                 )}
-                {(previewBanner.overlayOpacity ?? 20) > 0 && (
+                {(previewBanner.overlayOpacity ?? 25) > 0 && (
                   <div
                     className="absolute inset-0"
                     style={{
-                      background: `linear-gradient(to right, rgba(6, 61, 32, ${(previewBanner.overlayOpacity ?? 20) / 100}) 0%, rgba(6, 61, 32, ${((previewBanner.overlayOpacity ?? 20) / 100) * 0.65}) 32%, rgba(6, 61, 32, 0) 58%)`,
+                      background: `linear-gradient(to ${previewBanner.textAlignment === 'right' ? 'left' : 'right'}, rgba(6, 61, 32, ${(previewBanner.overlayOpacity ?? 25) / 100}) 0%, rgba(6, 61, 32, ${((previewBanner.overlayOpacity ?? 25) / 100) * 0.65}) 32%, rgba(6, 61, 32, 0) 58%)`,
                     }}
                   />
                 )}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#042915]/85 via-[#042915]/55 to-[#042915]/15" />
               </motion.div>
             </AnimatePresence>
             <div
-              className={`relative z-10 max-w-lg space-y-1.5 ${
-                previewDevice === 'mobile' ? 'px-5' : 'px-8 sm:px-12'
+              className={`relative z-10 w-full flex flex-col space-y-1.5 ${
+                previewDevice === 'mobile' ? 'px-9 max-w-[280px]' : 'px-12 max-w-xl'
+              } ${
+                previewBanner.textAlignment === 'center'
+                  ? 'mx-auto text-center items-center'
+                  : previewBanner.textAlignment === 'right'
+                    ? 'ml-auto text-left items-start'
+                    : 'text-left items-start'
               }`}
             >
               <div
                 style={{ color: previewBanner.textColor || '#FFFFFF' }}
-                className={`font-extrabold leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.45)] ${
-                  previewDevice === 'mobile' ? 'text-xl' : 'text-2xl sm:text-3xl'
+                className={`font-extrabold leading-[1.12] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)] ${
+                  previewDevice === 'mobile' ? 'text-[20px]' : 'text-2xl sm:text-3xl'
                 }`}
               >
                 {previewBanner.heading}{' '}
                 <span className="text-[#FFD500]">{previewBanner.highlightedHeading}</span>
               </div>
-              <div
-                className={`font-bold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.4)] ${
-                  previewDevice === 'mobile' ? 'text-xs' : 'text-sm'
-                }`}
-              >
-                {previewBanner.subtitle}
-              </div>
-              {previewBanner.description && (
-                <div className="text-[11px] text-white/95 line-clamp-2 [text-shadow:0_1px_4px_rgba(0,0,0,0.4)]">
+              {previewBanner.subtitle && (
+                <div
+                  className={`font-semibold sm:font-bold text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] ${
+                    previewDevice === 'mobile' ? 'text-[12px]' : 'text-sm sm:text-base'
+                  }`}
+                >
+                  {previewBanner.subtitle}
+                </div>
+              )}
+              {previewDevice !== 'mobile' && previewBanner.description && (
+                <div className="text-xs sm:text-sm text-white/95 line-clamp-2 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]">
                   {previewBanner.description}
                 </div>
               )}
               {previewBanner.buttonEnabled !== false && previewBanner.buttonText && (
-                <span className="inline-flex items-center gap-1.5 bg-[#FFD500] text-[#063D20] text-xs font-extrabold px-4 py-1.5 rounded-full mt-1">
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-4 py-1.5 rounded-full mt-1 ${
+                    previewBanner.buttonStyle === 'green'
+                      ? 'bg-[#063D20] text-white border border-[#FFD500]/40'
+                      : previewBanner.buttonStyle === 'outline'
+                        ? 'bg-white/10 text-white border border-white/60'
+                        : 'bg-[#FFD500] text-[#063D20]'
+                  }`}
+                >
                   {previewBanner.buttonText} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               )}
@@ -574,7 +591,9 @@ export default function BannerManagement({
                     setPreviewDir(-1);
                     setPreviewIdx((p) => (p - 1 + activeNowForTab.length) % activeNowForTab.length);
                   }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center"
+                  className={`absolute top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/40 text-white flex items-center justify-center ${
+                    previewDevice === 'mobile' ? 'left-1.5 w-7 h-7' : 'left-3 w-8 h-8'
+                  }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -584,10 +603,30 @@ export default function BannerManagement({
                     setPreviewDir(1);
                     setPreviewIdx((p) => (p + 1) % activeNowForTab.length);
                   }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center"
+                  className={`absolute top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/40 text-white flex items-center justify-center ${
+                    previewDevice === 'mobile' ? 'right-1.5 w-7 h-7' : 'right-3 w-8 h-8'
+                  }`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
+                <div
+                  className={`flex absolute left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 ${
+                    previewDevice === 'mobile'
+                      ? 'bottom-2.5 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-xs'
+                      : 'bottom-3'
+                  }`}
+                >
+                  {activeNowForTab.map((b, idx) => (
+                    <span
+                      key={b._id || idx}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === previewIdx % activeNowForTab.length
+                          ? 'w-6 bg-[#FFD500]'
+                          : 'w-2 bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
               </>
             )}
           </div>
@@ -1008,13 +1047,18 @@ export default function BannerManagement({
                   onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
                 />
-                <textarea
-                  rows={2}
-                  placeholder="Description"
-                  value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                />
+                <div className="space-y-1">
+                  <textarea
+                    rows={2}
+                    placeholder="Description (shown on tablet, laptop & desktop)"
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    Heading, subtitle, and button appear on all devices; description is shown on tablet, laptop, and desktop to keep mobile banners clean.
+                  </p>
+                </div>
               </div>
 
               {/* Images */}
