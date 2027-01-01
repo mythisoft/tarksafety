@@ -60,12 +60,12 @@ export default function Navbar() {
   return (
     <header
       className={`${
-        hasBanner ? 'fixed top-0 inset-x-0' : 'sticky top-0'
+        hasBanner ? 'sticky top-0 md:fixed md:top-0 inset-x-0' : 'sticky top-0'
       } z-50 transition-all duration-300 ${
         hasBanner
           ? scrolled
-            ? 'bg-[#063D20]/90 backdrop-blur-xl border-b border-[#FFD500]/25 shadow-[0_10px_35px_rgba(0,0,0,0.22)]'
-            : 'bg-gradient-to-b from-black/55 via-black/25 to-transparent border-b border-white/10'
+            ? 'bg-[#063D20]/95 md:bg-[#063D20]/90 backdrop-blur-xl border-b border-[#FFD500]/25 shadow-[0_10px_35px_rgba(0,0,0,0.22)]'
+            : 'bg-[#063D20] md:bg-gradient-to-b md:from-black/55 md:via-black/25 md:to-transparent border-b border-[#FFD500]/25 md:border-white/10'
           : scrolled
             ? 'bg-white/92 backdrop-blur-xl border-b border-[#063D20]/15 shadow-[0_10px_35px_rgba(6,61,32,0.10)]'
             : 'bg-white/96 backdrop-blur-lg border-b border-[#063D20]/10 shadow-[0_4px_20px_rgba(6,61,32,0.05)]'

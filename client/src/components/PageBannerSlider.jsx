@@ -488,8 +488,8 @@ export default function PageBannerSlider({
       <div
         className={`max-w-7xl mx-auto px-10 sm:px-12 lg:px-8 ${
           isHero
-            ? 'pt-20 pb-7 sm:pt-24 sm:pb-10 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'pt-20 pb-7 sm:pt-24 sm:pb-9 md:pt-24 md:pb-10'
+            ? 'py-8 sm:py-10 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
+            : 'py-7 sm:py-9 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
