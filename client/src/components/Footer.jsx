@@ -187,7 +187,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="TARK SAFETY on Instagram"
-                    className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E1306C]/25 to-[#833AB4]/25 border border-white/25 hover:bg-[#FFD500] hover:from-[#FFD500] hover:to-[#FFD500] hover:border-[#FFD500] text-white hover:text-[#063D20] flex items-center justify-center transition-all duration-200 shadow-md"
+                    className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] border border-white/25 hover:border-[#FFD500] hover:brightness-110 text-white flex items-center justify-center transition-all duration-200 shadow-md"
                   >
                     <InstagramIcon className="w-5 h-5" />
                   </motion.a>

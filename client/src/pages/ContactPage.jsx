@@ -623,9 +623,9 @@ export default function ContactPage() {
                 href={settings.instagramUrl || 'https://instagram.com'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#063D20] hover:text-[#0B5D32]"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#063D20] hover:text-[#0B5D32]"
               >
-                <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-xs">
+                <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-sm group-hover:brightness-110 transition-all duration-200">
                   <InstagramIcon className="w-4 h-4" />
                 </span>
                 <span>Instagram</span>
