@@ -117,7 +117,23 @@ export default function HomePage() {
   return (
     <div className="bg-white overflow-x-hidden">
       {/* 1. HERO BANNER — Dynamic multi-banner slider fetched from /api/banners?page=home */}
-      <PageBannerSlider page="home" variant="hero" showSecondaryContact />
+      <PageBannerSlider
+        page="home"
+        variant="hero"
+        showSecondaryContact
+        fallbackBanner={{
+          heading: 'TARK',
+          highlightedHeading: 'SAFETY',
+          subtitle: 'Premium Industrial PPE & Workplace Safety Solutions',
+          description:
+            'Certified head, eye, respiratory, hearing, hand, and high-visibility protection built for demanding industrial environments.',
+          desktopImage: { url: '/images/hero-ppe.jpg' },
+          buttonEnabled: true,
+          buttonText: 'Explore Catalogue',
+          buttonUrl: '/catalogue',
+          buttonStyle: 'yellow',
+        }}
+      />
 
       {/* 1B. FLOATING METRICS BAR (Overlapping bottom edge of Hero Banner) */}
       <HomeMetricsSection />

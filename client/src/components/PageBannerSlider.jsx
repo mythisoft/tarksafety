@@ -266,7 +266,8 @@ export default function PageBannerSlider({
     };
   }, [page]);
 
-  const effectiveBanners = banners;
+  const effectiveBanners =
+    banners.length > 0 ? banners : fallbackBanner ? [fallbackBanner] : [];
   const current = effectiveBanners[activeIndex % Math.max(effectiveBanners.length, 1)];
 
   useEffect(() => {
