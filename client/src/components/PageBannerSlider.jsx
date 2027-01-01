@@ -494,10 +494,10 @@ export default function PageBannerSlider({
       </div>
 
       <div
-        className={`max-w-7xl mx-auto px-11 sm:px-12 lg:px-8 ${
+        className={`max-w-7xl mx-auto px-9 sm:px-12 lg:px-8 ${
           isHero
             ? 'pt-5 pb-14 sm:pt-8 sm:pb-16 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'pt-5 pb-9 sm:pt-7 sm:pb-10 md:pt-24 md:pb-10'
+            : 'pt-5 pb-9 sm:pt-7 sm:pb-10 md:pt-24 md:pb-12'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
@@ -523,7 +523,7 @@ export default function PageBannerSlider({
                   }
             }
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`max-w-[280px] sm:max-w-lg lg:max-w-xl flex flex-col space-y-1.5 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
+            className={`max-w-[260px] sm:max-w-lg lg:max-w-xl flex flex-col space-y-1.5 sm:space-y-2.5 md:space-y-3 ${alignClasses}`}
           >
             {isHero && (
               <motion.div
@@ -544,9 +544,9 @@ export default function PageBannerSlider({
               style={{ color: isHero ? '#FFFFFF' : current.textColor || '#FFFFFF' }}
               className={`${
                 isHero
-                  ? 'text-[22px] sm:text-3xl md:text-4xl lg:text-[46px]'
-                  : 'text-[20px] sm:text-2xl md:text-3xl lg:text-4xl'
-              } font-extrabold tracking-tight leading-[1.15] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]`}
+                  ? 'text-[20px] sm:text-3xl md:text-4xl lg:text-[46px]'
+                  : 'text-[19px] sm:text-2xl md:text-3xl lg:text-4xl'
+              } font-extrabold tracking-tight leading-[1.12] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]`}
             >
               <span className={isHero ? 'block' : 'inline'}>{headingText} </span>
               {highlightedText && (
@@ -571,7 +571,7 @@ export default function PageBannerSlider({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.38, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`text-[13px] sm:text-base md:text-xl font-bold tracking-tight leading-snug ${
+                className={`text-[12px] sm:text-base md:text-xl font-semibold sm:font-bold tracking-tight leading-snug ${
                   !isHero && isDarkText
                     ? 'text-[#063D20]'
                     : 'text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]'
@@ -587,7 +587,7 @@ export default function PageBannerSlider({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className={`text-[12px] sm:text-sm md:text-[15px] max-w-md leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none ${
+                className={`hidden sm:block text-sm md:text-[15px] max-w-md leading-relaxed ${
                   !isHero && isDarkText
                     ? 'text-slate-900 font-semibold'
                     : 'text-white/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)]'
@@ -652,7 +652,7 @@ export default function PageBannerSlider({
               );
             }}
             aria-label="Previous banner"
-            className="flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
+            className="flex absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
           >
             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -663,7 +663,7 @@ export default function PageBannerSlider({
               setActiveIndex((prev) => (prev + 1) % effectiveBanners.length);
             }}
             aria-label="Next banner"
-            className="flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
+            className="flex absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#063D20] text-white items-center justify-center border border-white/25 transition-colors"
           >
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
