@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Award, Edit2, Plus, Save, Trash2 } from 'lucide-react';
 import { apiRequest } from '../../services/api';
 import ImageUploadField from '../ImageUploadField';
@@ -36,6 +36,42 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
     ctaSecondaryText: aboutData?.ctaSecondaryText || '',
     ctaSecondaryLink: aboutData?.ctaSecondaryLink || '/catalogue',
   });
+
+  useEffect(() => {
+    if (!aboutData) return;
+    setForm({
+      heroTitle: aboutData.heroTitle || '',
+      heroSubtitle: aboutData.heroSubtitle || '',
+      heroImage: aboutData.heroImage || '',
+      storyTitle: aboutData.storyTitle || '',
+      storyImage: aboutData.storyImage || '',
+      storyParagraph1: aboutData.storyParagraph1 || '',
+      storyParagraph2: aboutData.storyParagraph2 || '',
+      missionTitle: aboutData.missionTitle || 'Our Mission',
+      mission: aboutData.mission || '',
+      visionTitle: aboutData.visionTitle || 'Our Vision',
+      vision: aboutData.vision || '',
+      valuesTitle: aboutData.valuesTitle || 'Our Values',
+      values: Array.isArray(aboutData.values) ? aboutData.values : [],
+      whyChooseTitle: aboutData.whyChooseTitle || '',
+      whyChooseDescription: aboutData.whyChooseDescription || '',
+      whyChooseButtonText: aboutData.whyChooseButtonText || '',
+      whyChooseButtonLink: aboutData.whyChooseButtonLink || '/catalogue',
+      whyChooseCards: Array.isArray(aboutData.whyChooseCards) ? aboutData.whyChooseCards : [],
+      industriesTitle: aboutData.industriesTitle || 'Our Industries',
+      industries: Array.isArray(aboutData.industries) ? aboutData.industries : [],
+      standardsTitle: aboutData.standardsTitle || 'Quality & Safety Standards',
+      standardsEmptyTitle: aboutData.standardsEmptyTitle || '',
+      standardsEmptyDescription: aboutData.standardsEmptyDescription || '',
+      certifications: Array.isArray(aboutData.certifications) ? aboutData.certifications : [],
+      ctaTitle: aboutData.ctaTitle || '',
+      ctaSubtitle: aboutData.ctaSubtitle || '',
+      ctaPrimaryText: aboutData.ctaPrimaryText || '',
+      ctaPrimaryLink: aboutData.ctaPrimaryLink || '/contact',
+      ctaSecondaryText: aboutData.ctaSecondaryText || '',
+      ctaSecondaryLink: aboutData.ctaSecondaryLink || '/catalogue',
+    });
+  }, [aboutData]);
   const [saving, setSaving] = useState(false);
 
   const [newValue, setNewValue] = useState('');
