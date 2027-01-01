@@ -59,11 +59,8 @@ export default function AboutPage() {
   const [error, setError] = useState('');
   const [selectedIndustry, setSelectedIndustry] = useState(null);
 
-  const [storyRef, storyEntered] = useInViewOnce(0.1, loading);
-  const [whyRef, whyEntered] = useInViewOnce(0.1, loading);
-  const [industriesRef, industriesEntered] = useInViewOnce(0.1, loading);
-  const [standardsRef, standardsEntered] = useInViewOnce(0.1, loading);
-  const [ctaRef, ctaEntered] = useInViewOnce(0.1);
+  const storyRef = useRef(null);
+  const ctaRef = useRef(null);
 
   const { scrollYProgress: storyScroll } = useScroll({
     target: storyRef,
@@ -150,7 +147,8 @@ export default function AboutPage() {
                 <div className="lg:col-span-4 relative">
                   <motion.div
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -12, y: 12 }}
-                    animate={storyEntered ? { opacity: 1, x: 0, y: 0 } : undefined}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{ duration: 0.6, ease: EASE_SMOOTH }}
                     className="hidden sm:block absolute -inset-2 translate-x-2.5 translate-y-2.5 rounded-2xl bg-[#FFD500]/75 pointer-events-none"
                     aria-hidden="true"
@@ -161,17 +159,15 @@ export default function AboutPage() {
                         ? { opacity: 0 }
                         : { opacity: 0, scale: 0.94, rotateY: -5, clipPath: 'inset(0 100% 0 0 round 16px)' }
                     }
-                    animate={
-                      storyEntered
-                        ? { opacity: 1, scale: 1, rotateY: 0, clipPath: 'inset(0 0% 0 0 round 16px)' }
-                        : undefined
-                    }
+                    whileInView={{ opacity: 1, scale: 1, rotateY: 0, clipPath: 'inset(0 0% 0 0 round 16px)' }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{ duration: 0.8, ease: EASE_SMOOTH }}
                     className="group relative rounded-2xl overflow-hidden shadow-lg border border-[#063D20]/15 bg-[#063D20]"
                   >
                     <motion.img
                       initial={prefersReduced ? { opacity: 0 } : { scale: 1.1 }}
-                      animate={storyEntered ? { scale: 1.03 } : undefined}
+                      whileInView={{ scale: 1.03 }}
+                      viewport={{ once: false, amount: 0.12 }}
                       style={prefersReduced ? undefined : { y: storyParallaxY }}
                       transition={{ duration: 0.9, ease: EASE_SMOOTH }}
                       src={about.storyImage || '/images/hero-ppe.jpg'}
@@ -189,13 +185,15 @@ export default function AboutPage() {
                 <div className="lg:col-span-4 space-y-4">
                   <motion.div
                     initial={{ scaleX: 0 }}
-                    animate={storyEntered ? { scaleX: 1 } : { scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: false, amount: 0.15 }}
                     transition={{ duration: 0.6, ease: EASE_SMOOTH }}
                     className="w-12 h-1 origin-left bg-[#FFD500] rounded-full"
                   />
                   <motion.h2
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                    animate={storyEntered ? { opacity: 1, y: 0 } : undefined}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{ duration: 0.55, delay: 0.08, ease: EASE_SMOOTH }}
                     className="text-xl sm:text-3xl font-extrabold text-[#063D20] tracking-tight"
                   >
@@ -203,7 +201,8 @@ export default function AboutPage() {
                   </motion.h2>
                   <motion.p
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                    animate={storyEntered ? { opacity: 1, y: 0 } : undefined}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{ duration: 0.55, delay: 0.16, ease: EASE_SMOOTH }}
                     className="text-[13px] sm:text-sm text-slate-600 leading-relaxed"
                   >
@@ -212,7 +211,8 @@ export default function AboutPage() {
                   {about.storyParagraph2 && (
                     <motion.p
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                      animate={storyEntered ? { opacity: 1, y: 0 } : undefined}
+                      whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.12 }}
                       transition={{ duration: 0.55, delay: 0.24, ease: EASE_SMOOTH }}
                       className="text-[13px] sm:text-sm text-slate-600 leading-relaxed"
                     >
@@ -221,7 +221,8 @@ export default function AboutPage() {
                   )}
                   <motion.div
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
-                    animate={storyEntered ? { opacity: 1, y: 0 } : undefined}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{ duration: 0.55, delay: 0.32, ease: EASE_SMOOTH }}
                     className="pt-1"
                   >
@@ -283,11 +284,8 @@ export default function AboutPage() {
                             ? { opacity: 0 }
                             : { opacity: 0, y: 24, rotateX: 14, rotateY: 6, scale: 0.96 }
                         }
-                        animate={
-                          storyEntered
-                            ? { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
-                            : undefined
-                        }
+                        whileInView={{ opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+                        viewport={{ once: false, amount: 0.12 }}
                         transition={{
                           duration: 0.58,
                           delay: prefersReduced ? 0 : 0.12 + idx * 0.1,
@@ -313,18 +311,20 @@ export default function AboutPage() {
 
           {/* 3. WHY CHOOSE TARK SAFETY? */}
           {(about.whyChooseTitle || about.whyChooseDescription || whyCards.length > 0) && (
-            <section ref={whyRef} className="py-4 bg-white overflow-hidden">
+            <section className="py-4 bg-white overflow-hidden">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ perspective: '1100px' }}>
                 <motion.div
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 22 }}
-                  animate={whyEntered ? { opacity: 1, y: 0 } : undefined}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.12 }}
                   transition={{ duration: 0.6, ease: EASE_SMOOTH }}
                   className="bg-[#E9F5E9] rounded-2xl sm:rounded-3xl p-5 sm:p-9 lg:p-10 border border-[#063D20]/10 shadow-xs"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                     <motion.div
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                      animate={whyEntered ? { opacity: 1, y: 0 } : undefined}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.12 }}
                       transition={{ duration: 0.55, delay: 0.08, ease: EASE_SMOOTH }}
                       className="lg:col-span-4 space-y-3"
                     >
@@ -362,11 +362,8 @@ export default function AboutPage() {
                                 ? { opacity: 0 }
                                 : { opacity: 0, y: 26, rotateX: 14, rotateY: -6, scale: 0.94 }
                             }
-                            animate={
-                              whyEntered
-                                ? { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
-                                : undefined
-                            }
+                            whileInView={{ opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+                            viewport={{ once: false, amount: 0.12 }}
                             transition={{
                               duration: 0.58,
                               delay: prefersReduced ? 0 : 0.12 + idx * 0.09,
@@ -390,11 +387,8 @@ export default function AboutPage() {
                                     stroke="#FFD500"
                                     strokeWidth="2"
                                     initial={{ pathLength: 0, opacity: 0 }}
-                                    animate={
-                                      whyEntered
-                                        ? { pathLength: 1, opacity: 0.9 }
-                                        : { pathLength: 0, opacity: 0 }
-                                    }
+                                    whileInView={{ pathLength: 1, opacity: 0.9 }}
+                                    viewport={{ once: false, amount: 0.15 }}
                                     transition={{
                                       duration: 0.9,
                                       delay: prefersReduced ? 0 : 0.2 + idx * 0.1,
@@ -420,11 +414,12 @@ export default function AboutPage() {
           )}
 
           {/* 4. OUR INDUSTRIES */}
-          <section ref={industriesRef} className="py-12 lg:py-14 bg-white overflow-hidden">
+          <section className="py-12 lg:py-14 bg-white overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div
                 initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                animate={industriesEntered ? { opacity: 1, y: 0 } : undefined}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.12 }}
                 transition={{ duration: 0.55, ease: EASE_SMOOTH }}
                 className="flex items-center justify-center gap-4 mb-8"
               >
@@ -444,11 +439,8 @@ export default function AboutPage() {
                         ? { opacity: 0 }
                         : { opacity: 0, y: 26, rotateX: 14, scale: 0.94 }
                     }
-                    animate={
-                      industriesEntered
-                        ? { opacity: 1, y: 0, rotateX: 0, scale: 1 }
-                        : undefined
-                    }
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 0.12 }}
                     transition={{
                       duration: 0.55,
                       delay: prefersReduced ? 0 : 0.08 + idx * 0.06,
@@ -487,13 +479,13 @@ export default function AboutPage() {
 
           {/* 5. QUALITY & SAFETY STANDARDS (Only verified certifications managed by Admin) */}
           <section
-            ref={standardsRef}
             className="py-10 lg:py-12 bg-[#F0F8F0]/60 border-t border-[#063D20]/8 overflow-hidden"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <motion.div
                 initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                animate={standardsEntered ? { opacity: 1, y: 0 } : undefined}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.12 }}
                 transition={{ duration: 0.55, ease: EASE_SMOOTH }}
                 className="flex items-center justify-center gap-4 mb-6"
               >
@@ -510,7 +502,8 @@ export default function AboutPage() {
                     <motion.div
                       key={cert._id || idx}
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.97 }}
-                      animate={standardsEntered ? { opacity: 1, y: 0, scale: 1 } : undefined}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: false, amount: 0.12 }}
                       whileHover={prefersReduced ? undefined : { y: -4 }}
                       transition={{
                         duration: 0.5,
@@ -550,7 +543,8 @@ export default function AboutPage() {
               ) : (
                 <motion.div
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-                  animate={standardsEntered ? { opacity: 1, y: 0 } : undefined}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.12 }}
                   transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
                   className="text-center max-w-xl mx-auto bg-white rounded-2xl p-6 border border-[#063D20]/10 shadow-xs"
                 >
@@ -588,7 +582,8 @@ export default function AboutPage() {
 
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 22 }}
-          animate={ctaEntered ? { opacity: 1, y: 0 } : undefined}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.6, ease: EASE_SMOOTH }}
           className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6"
         >
