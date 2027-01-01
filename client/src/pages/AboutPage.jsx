@@ -157,11 +157,11 @@ export default function AboutPage() {
                     initial={
                       prefersReduced
                         ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.94, rotateY: -5, clipPath: 'inset(0 100% 0 0 round 16px)' }
+                        : { opacity: 0, y: 18, scale: 0.96 }
                     }
-                    whileInView={{ opacity: 1, scale: 1, rotateY: 0, clipPath: 'inset(0 0% 0 0 round 16px)' }}
-                    viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
-                    transition={{ duration: 0.8, ease: EASE_SMOOTH }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 0.1, margin: '0px 0px -20px 0px' }}
+                    transition={{ duration: 0.65, ease: EASE_SMOOTH }}
                     className="group relative rounded-2xl overflow-hidden shadow-lg border border-[#063D20]/15 bg-[#063D20]"
                   >
                     {about.storyImage && (

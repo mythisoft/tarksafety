@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { ArrowRight, Award, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { apiRequest } from '../services/api';
 import { DEFAULT_HOME_CONTENT } from '../config/siteConfig';
 import { getIconComponent } from '../config/iconRegistry';
 
@@ -19,6 +20,7 @@ export default function AboutSection() {
   const prefersReduced = useReducedMotion();
   const cardRef = useRef(null);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [aboutFallbackImg, setAboutFallbackImg] = useState('');
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -50,6 +52,23 @@ export default function AboutSection() {
   };
 
   const hc = { ...DEFAULT_HOME_CONTENT, ...(settings?.homeContent || {}) };
+
+  useEffect(() => {
+    if (hc.aboutImage) return;
+    let ignore = false;
+    apiRequest('/about')
+      .then((data) => {
+        if (!ignore && data) {
+          setAboutFallbackImg(data.heroImage || data.storyImage || '');
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [hc.aboutImage]);
+
+  const resolvedAboutImage = hc.aboutImage || aboutFallbackImg;
   const headingText = (hc.aboutHeading || DEFAULT_HOME_CONTENT.aboutHeading).trim();
   const summaryText = hc.aboutParagraph1 || DEFAULT_HOME_CONTENT.aboutParagraph1;
   const highlights =
@@ -147,12 +166,14 @@ export default function AboutSection() {
         {/* Right Image Showcase — Clean, Unobstructed & Properly Proportioned */}
         <div className="sm:col-span-6 p-3 sm:p-4 sm:pl-0 flex flex-col justify-center">
           <div className="relative w-full h-56 sm:h-full min-h-[230px] rounded-xl overflow-hidden bg-[#F4F8F5] border border-[#063D20]/10 shadow-2xs">
-            <img
-              src={hc.aboutImage || DEFAULT_HOME_CONTENT.aboutImage}
-              alt={headingText}
-              loading="lazy"
-              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-            />
+            {resolvedAboutImage && (
+              <img
+                src={resolvedAboutImage}
+                alt={headingText}
+                loading="lazy"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+            )}
           </div>
           {(hc.aboutImageBadge || DEFAULT_HOME_CONTENT.aboutImageBadge) && (
             <div className="mt-2.5 flex items-center justify-center gap-2 px-2">
