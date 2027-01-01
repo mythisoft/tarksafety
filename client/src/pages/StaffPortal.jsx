@@ -164,11 +164,15 @@ export default function StaffPortal() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {products.map((p) => (
               <div key={p._id} className="p-4 rounded-2xl border border-slate-200 flex items-center gap-3">
-                <img
-                  src={p.image || '/images/cat-head.jpg'}
-                  alt={p.name}
-                  className="w-14 h-14 object-contain rounded-lg bg-[#F0F8F0] p-1"
-                />
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-14 h-14 object-contain rounded-lg bg-[#F0F8F0] p-1"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-lg bg-[#F0F8F0]" />
+                )}
                 <div>
                   <div className="text-sm font-bold text-[#063D20] line-clamp-1">{p.name}</div>
                   <div className="text-xs text-slate-500">{p.categoryName || p.categorySlug}</div>

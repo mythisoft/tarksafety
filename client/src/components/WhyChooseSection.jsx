@@ -162,13 +162,19 @@ export default function WhyChooseSection() {
                 style={{ backgroundColor: brand.logoBgColor || '#042915' }}
                 className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 border-2 border-[#FFD500] shadow-[0_12px_28px_rgba(6,61,32,0.22)] overflow-hidden transition-transform duration-300 group-hover:scale-105 bg-[#042915]"
               >
-                <img
-                  src={brand.logoUrl || '/images/tark-logo.jpg'}
-                  alt={brand.brandName || 'TARK SAFETY'}
-                  className={`w-full h-full rounded-full ${
-                    brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
-                  }`}
-                />
+                {brand.logoUrl ? (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.brandName || 'TARK SAFETY'}
+                    className={`w-full h-full rounded-full ${
+                      brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
+                    }`}
+                  />
+                ) : (
+                  <div className="w-full h-full rounded-full flex items-center justify-center text-[#FFD500] font-black text-2xl">
+                    TS
+                  </div>
+                )}
               </div>
             </div>
 

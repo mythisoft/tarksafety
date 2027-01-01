@@ -241,7 +241,7 @@ export default function ContactPage() {
           highlightedHeading: 'Us',
           subtitle: "We're Here to Help You",
           description: 'Have any questions or need assistance? Feel free to reach out to us.',
-          desktopImage: { url: '/images/ind-engineering.jpg' },
+          desktopImage: { url: '' },
           buttonEnabled: false,
         }}
       />

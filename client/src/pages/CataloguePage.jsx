@@ -136,7 +136,7 @@ export default function CataloguePage() {
           subtitle: 'Premium Safety Solutions for a Safer Tomorrow',
           description:
             'Explore our certified range of personal protective equipment engineered for workplace safety across industries.',
-          desktopImage: { url: '/images/hero-ppe.jpg' },
+          desktopImage: { url: '' },
           buttonEnabled: false,
         }}
       />
@@ -357,12 +357,14 @@ export default function CataloguePage() {
                             <span className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/95 border border-[#063D20]/12 text-[#063D20] flex items-center justify-center shadow-xs z-10">
                               <CatIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                             </span>
-                            <img
-                              src={getPolishedImage(cat.image || '/images/cat-head.jpg')}
-                              alt={cat.name}
-                              decoding="async"
-                              className="w-full h-full object-cover object-center"
-                            />
+                            {cat.image && (
+                              <img
+                                src={getPolishedImage(cat.image)}
+                                alt={cat.name}
+                                decoding="async"
+                                className="w-full h-full object-cover object-center"
+                              />
+                            )}
                           </div>
                           <div className="p-2.5 sm:p-4 lg:p-5 flex-1 flex flex-col justify-between text-center bg-white">
                             <div>
@@ -472,12 +474,14 @@ export default function CataloguePage() {
                             <span className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[#063D20] border border-[#063D20]/15 shadow-xs z-10">
                               {product.categoryName || product.categorySlug}
                             </span>
-                            <img
-                              src={getPolishedImage(product.image || '/images/cat-head.jpg')}
-                              alt={product.name}
-                              decoding="async"
-                              className="w-full h-full object-cover object-center"
-                            />
+                            {product.image && (
+                              <img
+                                src={getPolishedImage(product.image)}
+                                alt={product.name}
+                                decoding="async"
+                                className="w-full h-full object-cover object-center"
+                              />
+                            )}
                           </div>
 
                           <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-white">
@@ -564,7 +568,7 @@ export default function CataloguePage() {
           >
             <div className="md:col-span-6 relative h-40 md:h-auto overflow-hidden">
               <img
-                src="/images/ind-oilgas.jpg"
+                src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
                 alt="Industrial safety across facilities"
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -638,12 +642,14 @@ export default function CataloguePage() {
                 {/* 2-Column Overview: Image + Description & Standards */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
                   <div className="md:col-span-5 h-44 sm:h-52 md:h-60 bg-[#F6FAF6] rounded-xl sm:rounded-2xl border border-[#063D20]/10 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
-                    <img
-                      src={getPolishedImage(selectedProduct.image || '/images/cat-head.jpg')}
-                      alt={selectedProduct.name}
-                      decoding="async"
-                      className="w-full h-full object-contain"
-                    />
+                    {selectedProduct.image && (
+                      <img
+                        src={getPolishedImage(selectedProduct.image)}
+                        alt={selectedProduct.name}
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    )}
                   </div>
 
                   <div className="md:col-span-7 flex flex-col justify-between gap-4">

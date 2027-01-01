@@ -292,12 +292,14 @@ export default function HomePage() {
                   className="w-full text-left cursor-pointer group relative rounded-xl overflow-hidden shadow-2xs hover:shadow-md border border-[#063D20]/15 hover:border-[#FFD500] transition-all duration-200 bg-[#063D20] focus:outline-none focus:ring-2 focus:ring-[#FFD500]"
                 >
                   <div className="h-28 sm:h-32 overflow-hidden relative">
-                    <img
-                      src={ind.image || '/images/ind-construction.jpg'}
-                      alt={`${ind.name} industry safety solutions`}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                    {ind.image && (
+                      <img
+                        src={ind.image}
+                        alt={`${ind.name} industry safety solutions`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    )}
                   </div>
                   <div className="bg-[#063D20] px-3 py-2 text-center border-t border-[#FFD500]/40">
                     <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#FFD500] transition-colors truncate">

@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { isDbConnected } from '../config/db.js';
-import { fallbackStore } from '../utils/fallbackStore.js';
 
 export const protect = async (req, res, next) => {
   try {
@@ -11,22 +10,16 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ message: 'Not authorized, no token provided' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'tark_safety_super_secret_key_2026');
-
-    if (isDbConnected()) {
-      const user = await User.findById(decoded.id).select('-password');
-      if (!user || !user.isActive) {
-        return res.status(401).json({ message: 'User account not found or inactive' });
-      }
-      req.user = user;
-    } else {
-      const user = fallbackStore.users.find((u) => u._id === decoded.id && u.isActive);
-      if (!user) {
-        return res.status(401).json({ message: 'User account not found or inactive' });
-      }
-      const { password, ...safeUser } = user;
-      req.user = safeUser;
+    if (!isDbConnected()) {
+      return res.status(503).json({ message: 'Database unavailable' });
     }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'tark_safety_super_secret_key_2026');
+    const user = await User.findById(decoded.id).select('-password');
+    if (!user || !user.isActive) {
+      return res.status(401).json({ message: 'User account not found or inactive' });
+    }
+    req.user = user;
 
     next();
   } catch (err) {

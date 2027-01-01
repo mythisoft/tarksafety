@@ -1,7 +1,5 @@
 import express from 'express';
 import Inquiry, { INQUIRY_STATUSES } from '../models/Inquiry.js';
-import { isDbConnected } from '../config/db.js';
-import { fallbackStore } from '../utils/fallbackStore.js';
 import { protect, requireRole } from '../middleware/auth.js';
 import { notifyNewInquiry } from '../utils/notifyInquiry.js';
 
@@ -48,23 +46,7 @@ router.post('/', async (req, res) => {
       notes: '',
     };
 
-    if (isDbConnected()) {
-      const created = await Inquiry.create(payload);
-      const notifications = await notifyNewInquiry(created);
-      return res.status(201).json({
-        message: 'Enquiry submitted successfully',
-        inquiry: created,
-        notifications,
-      });
-    }
-
-    const created = {
-      _id: `inq-${Date.now()}`,
-      ...payload,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    fallbackStore.inquiries.unshift(created);
+    const created = await Inquiry.create(payload);
     const notifications = await notifyNewInquiry(created);
     return res.status(201).json({
       message: 'Enquiry submitted successfully',
@@ -81,35 +63,18 @@ router.get('/', protect, requireRole('admin', 'staff'), async (req, res) => {
   try {
     const { search, status } = req.query;
 
-    if (isDbConnected()) {
-      const query = {};
-      if (status && status !== 'All') query.status = status;
-      if (search && search.trim()) {
-        const s = search.trim();
-        query.$or = [
-          { name: { $regex: s, $options: 'i' } },
-          { email: { $regex: s, $options: 'i' } },
-          { phone: { $regex: s, $options: 'i' } },
-        ];
-      }
-      const inquiries = await Inquiry.find(query).sort({ createdAt: -1 });
-      return res.json(inquiries);
-    }
-
-    let list = [...fallbackStore.inquiries];
-    if (status && status !== 'All') {
-      list = list.filter((i) => i.status === status);
-    }
+    const query = {};
+    if (status && status !== 'All') query.status = status;
     if (search && search.trim()) {
-      const q = search.trim().toLowerCase();
-      list = list.filter(
-        (i) =>
-          i.name.toLowerCase().includes(q) ||
-          i.email.toLowerCase().includes(q) ||
-          i.phone.toLowerCase().includes(q)
-      );
+      const s = search.trim();
+      query.$or = [
+        { name: { $regex: s, $options: 'i' } },
+        { email: { $regex: s, $options: 'i' } },
+        { phone: { $regex: s, $options: 'i' } },
+      ];
     }
-    return res.json(list);
+    const inquiries = await Inquiry.find(query).sort({ createdAt: -1 });
+    return res.json(inquiries);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to load enquiries', error: err.message });
   }
@@ -119,9 +84,7 @@ router.get('/', protect, requireRole('admin', 'staff'), async (req, res) => {
 router.get('/:id', protect, requireRole('admin', 'staff'), async (req, res) => {
   try {
     const { id } = req.params;
-    const inquiry = isDbConnected()
-      ? await Inquiry.findById(id)
-      : fallbackStore.inquiries.find((i) => i._id === id);
+    const inquiry = await Inquiry.findById(id);
     if (!inquiry) return res.status(404).json({ message: 'Enquiry not found' });
     return res.json(inquiry);
   } catch (err) {
@@ -144,20 +107,9 @@ router.patch('/:id', protect, requireRole('admin', 'staff'), async (req, res) =>
       ...(notes !== undefined ? { notes: sanitizeText(notes) } : {}),
     };
 
-    if (isDbConnected()) {
-      const updated = await Inquiry.findByIdAndUpdate(id, updates, { new: true });
-      if (!updated) return res.status(404).json({ message: 'Enquiry not found' });
-      return res.json(updated);
-    }
-
-    const idx = fallbackStore.inquiries.findIndex((i) => i._id === id);
-    if (idx === -1) return res.status(404).json({ message: 'Enquiry not found' });
-    fallbackStore.inquiries[idx] = {
-      ...fallbackStore.inquiries[idx],
-      ...updates,
-      updatedAt: new Date().toISOString(),
-    };
-    return res.json(fallbackStore.inquiries[idx]);
+    const updated = await Inquiry.findByIdAndUpdate(id, updates, { new: true });
+    if (!updated) return res.status(404).json({ message: 'Enquiry not found' });
+    return res.json(updated);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to update enquiry', error: err.message });
   }
@@ -167,14 +119,8 @@ router.patch('/:id', protect, requireRole('admin', 'staff'), async (req, res) =>
 router.delete('/:id', protect, requireRole('admin'), async (req, res) => {
   try {
     const { id } = req.params;
-    if (isDbConnected()) {
-      const deleted = await Inquiry.findByIdAndDelete(id);
-      if (!deleted) return res.status(404).json({ message: 'Enquiry not found' });
-      return res.json({ message: 'Enquiry deleted' });
-    }
-    const idx = fallbackStore.inquiries.findIndex((i) => i._id === id);
-    if (idx === -1) return res.status(404).json({ message: 'Enquiry not found' });
-    fallbackStore.inquiries.splice(idx, 1);
+    const deleted = await Inquiry.findByIdAndDelete(id);
+    if (!deleted) return res.status(404).json({ message: 'Enquiry not found' });
     return res.json({ message: 'Enquiry deleted' });
   } catch (err) {
     return res.status(500).json({ message: 'Failed to delete enquiry', error: err.message });

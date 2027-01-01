@@ -102,7 +102,7 @@ export default function AdminDashboard() {
     highlightTitle: '',
     subtitle: 'Work Safe. Live Better.',
     description: '',
-    image: '/images/hero-ppe.jpg',
+    image: '',
     primaryCtaText: 'Browse Catalogue',
     primaryCtaLink: '/catalogue',
     secondaryCtaText: 'Contact Us',
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
   const [catForm, setCatForm] = useState({
     name: '',
     description: '',
-    image: '/images/cat-head.jpg',
+    image: '',
     order: 1,
     isActive: true,
   });
@@ -225,7 +225,7 @@ export default function AdminDashboard() {
       highlightTitle: '',
       subtitle: 'Work Safe. Live Better.',
       description: 'Reliable safety solutions designed to protect people and create safer workplaces.',
-      image: '/images/hero-ppe.jpg',
+      image: '',
       primaryCtaText: 'Browse Catalogue',
       primaryCtaLink: '/catalogue',
       secondaryCtaText: 'Contact Us',
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
       highlightTitle: b.highlightTitle || '',
       subtitle: b.subtitle || '',
       description: b.description || '',
-      image: b.image || '/images/hero-ppe.jpg',
+      image: b.image || '',
       primaryCtaText: b.primaryCtaText || 'Browse Catalogue',
       primaryCtaLink: b.primaryCtaLink || '/catalogue',
       secondaryCtaText: b.secondaryCtaText || 'Contact Us',
@@ -501,7 +501,7 @@ export default function AdminDashboard() {
         showToast('Category created');
       }
       setEditingCategory(null);
-      setCatForm({ name: '', description: '', image: '/images/cat-head.jpg', order: 1, isActive: true });
+      setCatForm({ name: '', description: '', image: '', order: 1, isActive: true });
       await loadAll();
       refreshPublicData();
     } catch (err) {
@@ -649,7 +649,7 @@ export default function AdminDashboard() {
               className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#FFD500] shadow-md mb-2.5"
             >
               <img
-                src={siteSettings?.brandSettings?.logoUrl || '/images/tark-logo.jpg'}
+                src={siteSettings?.brandSettings?.logoUrl || ''}
                 alt={siteSettings?.brandSettings?.brandName || 'TARK SAFETY'}
                 className={`w-full h-full rounded-full ${
                   siteSettings?.brandSettings?.logoFit === 'cover' ? 'object-cover' : 'object-contain'
@@ -952,7 +952,7 @@ export default function AdminDashboard() {
                               shortDescription: '',
                               description: '',
                               standardsText: '',
-                              image: '/images/cat-head.jpg',
+                              image: '',
                               order: 0,
                               isFeatured: false,
                               isActive: true,
@@ -1015,7 +1015,7 @@ export default function AdminDashboard() {
                                   <div key={p._id} className="py-3.5 flex items-center justify-between gap-4">
                                     <div className="flex items-center gap-3.5">
                                       <img
-                                        src={p.image || '/images/cat-head.jpg'}
+                                        src={p.image || ''}
                                         alt={p.name}
                                         className="w-14 h-14 object-contain rounded-xl bg-[#F0F8F0] p-1.5"
                                       />
@@ -1083,7 +1083,7 @@ export default function AdminDashboard() {
                                             shortDescription: p.shortDescription,
                                             description: p.description || '',
                                             standardsText: (p.standards || []).join(', '),
-                                            image: p.image || '/images/cat-head.jpg',
+                                            image: p.image || '',
                                             order: p.order || 0,
                                             isFeatured: Boolean(p.isFeatured),
                                             isActive: Boolean(p.isActive),
@@ -1204,7 +1204,7 @@ export default function AdminDashboard() {
                             setCatForm({
                               name: '',
                               description: '',
-                              image: '/images/cat-head.jpg',
+                              image: '',
                               order: 1,
                               isActive: true,
                             });
@@ -1222,7 +1222,7 @@ export default function AdminDashboard() {
                       <div key={c._id} className="py-3.5 flex items-center justify-between gap-4">
                         <div className="flex items-center gap-3.5">
                           <img
-                            src={c.image || '/images/cat-head.jpg'}
+                            src={c.image || ''}
                             alt={c.name}
                             className="w-12 h-12 object-contain rounded-xl bg-[#F0F8F0] p-1"
                           />

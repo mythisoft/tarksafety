@@ -110,7 +110,7 @@ export default function AboutPage() {
           heading: 'About',
           highlightedHeading: 'TARK SAFETY',
           subtitle: about.heroSubtitle,
-          desktopImage: { url: about.heroImage || '/images/about-worker.jpg' },
+          desktopImage: { url: about.heroImage || '' },
           buttonEnabled: true,
           buttonText: 'Browse Catalogue',
           buttonUrl: '/catalogue',
@@ -164,16 +164,18 @@ export default function AboutPage() {
                     transition={{ duration: 0.8, ease: EASE_SMOOTH }}
                     className="group relative rounded-2xl overflow-hidden shadow-lg border border-[#063D20]/15 bg-[#063D20]"
                   >
-                    <motion.img
-                      initial={prefersReduced ? { opacity: 0 } : { scale: 1.1 }}
-                      whileInView={{ scale: 1.03 }}
-                      viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
-                      style={prefersReduced ? undefined : { y: storyParallaxY }}
-                      transition={{ duration: 0.9, ease: EASE_SMOOTH }}
-                      src={about.storyImage || '/images/hero-ppe.jpg'}
-                      alt="TARK SAFETY personal protective equipment"
-                      className="w-full h-56 sm:h-72 object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    {about.storyImage && (
+                      <motion.img
+                        initial={prefersReduced ? { opacity: 0 } : { scale: 1.1 }}
+                        whileInView={{ scale: 1.03 }}
+                        viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
+                        style={prefersReduced ? undefined : { y: storyParallaxY }}
+                        transition={{ duration: 0.9, ease: EASE_SMOOTH }}
+                        src={about.storyImage}
+                        alt="TARK SAFETY personal protective equipment"
+                        className="w-full h-56 sm:h-72 object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
                     <div
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#063D20]/30 via-transparent to-transparent"
                       aria-hidden="true"
@@ -462,12 +464,14 @@ export default function AboutPage() {
                       className="w-full text-left cursor-pointer group rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl border border-[#063D20]/15 hover:border-[#FFD500]/80 transition-all duration-300 bg-[#063D20] md:hover:[transform:perspective(850px)_rotateX(5deg)_rotateY(-5deg)_translateY(-8px)_scale(1.03)] focus:outline-none focus:ring-2 focus:ring-[#FFD500]"
                     >
                       <div className="h-28 sm:h-32 overflow-hidden relative">
-                        <img
-                          src={ind.image || '/images/ind-construction.jpg'}
-                          alt={ind.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
+                        {ind.image && (
+                          <img
+                            src={ind.image}
+                            alt={ind.name}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                        )}
                         <div
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#063D20]/75 via-[#063D20]/20 to-transparent opacity-45 group-hover:opacity-95 transition-opacity duration-300"
                           aria-hidden="true"

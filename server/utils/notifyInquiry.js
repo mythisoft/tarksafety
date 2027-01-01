@@ -1,7 +1,6 @@
 import nodemailer from 'nodemailer';
 import SiteSetting from '../models/SiteSetting.js';
 import { isDbConnected } from '../config/db.js';
-import { fallbackStore } from '../utils/fallbackStore.js';
 
 function formatWhatsAppText(inquiry) {
   const lines = [
@@ -49,9 +48,9 @@ async function getNotificationTargets() {
       if (settings) return settings;
     }
   } catch {
-    // Fall back to in-memory settings
+    // Ignore DB lookup errors for notification targets
   }
-  return fallbackStore.settings || {};
+  return {};
 }
 
 async function sendEmailNotification(inquiry, settings) {

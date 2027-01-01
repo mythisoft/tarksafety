@@ -48,7 +48,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
   const [editingIndustryIdx, setEditingIndustryIdx] = useState(null);
   const [newIndustry, setNewIndustry] = useState({
     name: '',
-    image: '/images/ind-construction.jpg',
+    image: '',
     tagline: '',
     description: '',
     recommendedGearText: '',
@@ -531,7 +531,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
             label="Industry Card Image"
             value={newIndustry.image}
             maxWidth={900}
-            placeholder="/images/ind-construction.jpg"
+            placeholder="https://res.cloudinary.com/..."
             onChange={(img) => setNewIndustry({ ...newIndustry, image: img })}
           />
 
@@ -569,7 +569,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
                 if (!newIndustry.name.trim()) return;
                 const entry = {
                   name: newIndustry.name.trim(),
-                  image: newIndustry.image.trim() || '/images/ind-construction.jpg',
+                  image: newIndustry.image.trim() || '',
                   tagline: newIndustry.tagline.trim(),
                   description: newIndustry.description.trim(),
                   recommendedGear: newIndustry.recommendedGearText
@@ -594,7 +594,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
 
                 setNewIndustry({
                   name: '',
-                  image: '/images/ind-construction.jpg',
+                  image: '',
                   tagline: '',
                   description: '',
                   recommendedGearText: '',
@@ -612,7 +612,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
                   setEditingIndustryIdx(null);
                   setNewIndustry({
                     name: '',
-                    image: '/images/ind-construction.jpg',
+                    image: '',
                     tagline: '',
                     description: '',
                     recommendedGearText: '',
@@ -634,7 +634,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
               className="rounded-xl border border-slate-200 p-3 flex items-start gap-3 bg-white"
             >
               <img
-                src={ind.image || '/images/ind-construction.jpg'}
+                src={ind.image || ''}
                 alt={ind.name}
                 className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
               />
@@ -703,7 +703,7 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
                       setEditingIndustryIdx(idx);
                       setNewIndustry({
                         name: ind.name || '',
-                        image: ind.image || '/images/ind-construction.jpg',
+                        image: ind.image || '',
                         tagline: ind.tagline || '',
                         description: ind.description || '',
                         recommendedGearText: Array.isArray(ind.recommendedGear)

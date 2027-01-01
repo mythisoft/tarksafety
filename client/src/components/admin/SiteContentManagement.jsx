@@ -287,7 +287,7 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
               label="Brand Logo Image"
               value={brandSettings.logoUrl}
               maxWidth={512}
-              placeholder="/images/tark-logo.jpg"
+              placeholder="https://res.cloudinary.com/..."
               onChange={(url) => setBrandSettings({ ...brandSettings, logoUrl: url })}
             />
 
@@ -569,7 +569,7 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
                   className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#063D20] flex-shrink-0"
                 >
                   <img
-                    src={brandSettings.logoUrl || '/images/tark-logo.jpg'}
+                    src={brandSettings.logoUrl || ''}
                     alt={brandSettings.brandName}
                     className={`w-full h-full rounded-full ${
                       brandSettings.logoFit === 'cover' ? 'object-cover' : 'object-contain'
@@ -605,7 +605,7 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
                   className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#FFD500] flex-shrink-0"
                 >
                   <img
-                    src={brandSettings.logoUrl || '/images/tark-logo.jpg'}
+                    src={brandSettings.logoUrl || ''}
                     alt={brandSettings.brandName}
                     className={`w-full h-full rounded-full ${
                       brandSettings.logoFit === 'cover' ? 'object-cover' : 'object-contain'
@@ -1426,7 +1426,7 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
                 label="About Section Image"
                 value={homeContent.aboutImage ?? DEFAULT_HOME_CONTENT.aboutImage}
                 maxWidth={1200}
-                placeholder="/images/about-worker.jpg"
+                placeholder="https://res.cloudinary.com/..."
                 onChange={(url) => setHomeContent({ ...homeContent, aboutImage: url })}
               />
               <div>

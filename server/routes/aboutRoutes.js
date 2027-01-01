@@ -1,7 +1,5 @@
 import express from 'express';
 import AboutContent from '../models/AboutContent.js';
-import { isDbConnected } from '../config/db.js';
-import { fallbackStore } from '../utils/fallbackStore.js';
 import { protect, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -9,14 +7,11 @@ const router = express.Router();
 // GET /api/about (Public)
 router.get('/', async (req, res) => {
   try {
-    if (isDbConnected()) {
-      let doc = await AboutContent.findOne({ key: 'default' });
-      if (!doc) {
-        doc = await AboutContent.create({ key: 'default' });
-      }
-      return res.json(doc);
+    let doc = await AboutContent.findOne({ key: 'default' });
+    if (!doc) {
+      doc = await AboutContent.create({ key: 'default' });
     }
-    return res.json(fallbackStore.about);
+    return res.json(doc);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to load About content', error: err.message });
   }
@@ -26,16 +21,11 @@ router.get('/', async (req, res) => {
 router.put('/', protect, requireRole('admin'), async (req, res) => {
   try {
     const payload = { ...req.body, key: 'default' };
-    if (isDbConnected()) {
-      const updated = await AboutContent.findOneAndUpdate({ key: 'default' }, payload, {
-        new: true,
-        upsert: true,
-      });
-      return res.json(updated);
-    }
-
-    fallbackStore.about = { ...fallbackStore.about, ...payload };
-    return res.json(fallbackStore.about);
+    const updated = await AboutContent.findOneAndUpdate({ key: 'default' }, payload, {
+      new: true,
+      upsert: true,
+    });
+    return res.json(updated);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to update About content', error: err.message });
   }

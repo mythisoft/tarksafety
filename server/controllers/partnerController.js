@@ -1,24 +1,15 @@
 import Partner from '../models/Partner.js';
-import { isDbConnected } from '../config/db.js';
-import { fallbackStore } from '../utils/fallbackStore.js';
 import { deleteImageAsset, uploadImageAsset } from '../config/cloudinary.js';
 
 // GET /api/partner-brands (Public — returns only active brands sorted by displayOrder)
 export const getActivePartnerBrands = async (req, res) => {
   try {
-    if (isDbConnected()) {
-      const list = await Partner.find({
-        $or: [{ status: 'active' }, { status: { $exists: false }, isActive: true }],
-      }).sort({
-        displayOrder: 1,
-        createdAt: 1,
-      });
-      return res.json(list);
-    }
-
-    const list = fallbackStore.partners
-      .filter((p) => p.status === 'active' || (p.status === undefined && p.isActive))
-      .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+    const list = await Partner.find({
+      $or: [{ status: 'active' }, { status: { $exists: false }, isActive: true }],
+    }).sort({
+      displayOrder: 1,
+      createdAt: 1,
+    });
     return res.json(list);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to load partner brands', error: err.message });
@@ -28,13 +19,7 @@ export const getActivePartnerBrands = async (req, res) => {
 // GET /api/partner-brands/admin (Admin only)
 export const getAdminPartnerBrands = async (req, res) => {
   try {
-    if (isDbConnected()) {
-      const list = await Partner.find().sort({ displayOrder: 1, createdAt: 1 });
-      return res.json(list);
-    }
-    const list = [...fallbackStore.partners].sort(
-      (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0)
-    );
+    const list = await Partner.find().sort({ displayOrder: 1, createdAt: 1 });
     return res.json(list);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to load partner brands', error: err.message });
@@ -66,18 +51,7 @@ export const createPartnerBrand = async (req, res) => {
       status: status === 'inactive' ? 'inactive' : 'active',
     };
 
-    if (isDbConnected()) {
-      const created = await Partner.create(payload);
-      return res.status(201).json(created);
-    }
-
-    const created = {
-      _id: `partner-${Date.now()}`,
-      ...payload,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    fallbackStore.partners.push(created);
+    const created = await Partner.create(payload);
     return res.status(201).json(created);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to create partner brand', error: err.message });
@@ -88,9 +62,7 @@ export const createPartnerBrand = async (req, res) => {
 export const updatePartnerBrand = async (req, res) => {
   try {
     const { id } = req.params;
-    const existing = isDbConnected()
-      ? await Partner.findById(id)
-      : fallbackStore.partners.find((p) => p._id === id);
+    const existing = await Partner.findById(id);
 
     if (!existing) {
       return res.status(404).json({ message: 'Partner brand not found' });
@@ -115,18 +87,8 @@ export const updatePartnerBrand = async (req, res) => {
       logo: logoAsset,
     };
 
-    if (isDbConnected()) {
-      const updated = await Partner.findByIdAndUpdate(id, updates, { new: true });
-      return res.json(updated);
-    }
-
-    const idx = fallbackStore.partners.findIndex((p) => p._id === id);
-    fallbackStore.partners[idx] = {
-      ...fallbackStore.partners[idx],
-      ...updates,
-      updatedAt: new Date().toISOString(),
-    };
-    return res.json(fallbackStore.partners[idx]);
+    const updated = await Partner.findByIdAndUpdate(id, updates, { new: true });
+    return res.json(updated);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to update partner brand', error: err.message });
   }
@@ -141,17 +103,9 @@ export const changePartnerStatus = async (req, res) => {
       return res.status(400).json({ message: 'Status must be active or inactive' });
     }
 
-    if (isDbConnected()) {
-      const updated = await Partner.findByIdAndUpdate(id, { status }, { new: true });
-      if (!updated) return res.status(404).json({ message: 'Partner brand not found' });
-      return res.json(updated);
-    }
-
-    const idx = fallbackStore.partners.findIndex((p) => p._id === id);
-    if (idx === -1) return res.status(404).json({ message: 'Partner brand not found' });
-    fallbackStore.partners[idx].status = status;
-    fallbackStore.partners[idx].updatedAt = new Date().toISOString();
-    return res.json(fallbackStore.partners[idx]);
+    const updated = await Partner.findByIdAndUpdate(id, { status }, { new: true });
+    if (!updated) return res.status(404).json({ message: 'Partner brand not found' });
+    return res.json(updated);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to update status', error: err.message });
   }
@@ -165,19 +119,11 @@ export const reorderPartnerBrands = async (req, res) => {
       return res.status(400).json({ message: 'orderedIds array is required' });
     }
 
-    if (isDbConnected()) {
-      await Promise.all(
-        orderedIds.map((partnerId, index) =>
-          Partner.findByIdAndUpdate(partnerId, { displayOrder: index + 1 })
-        )
-      );
-      return res.json({ message: 'Partner brands reordered' });
-    }
-
-    orderedIds.forEach((partnerId, index) => {
-      const target = fallbackStore.partners.find((p) => p._id === partnerId);
-      if (target) target.displayOrder = index + 1;
-    });
+    await Promise.all(
+      orderedIds.map((partnerId, index) =>
+        Partner.findByIdAndUpdate(partnerId, { displayOrder: index + 1 })
+      )
+    );
     return res.json({ message: 'Partner brands reordered' });
   } catch (err) {
     return res.status(500).json({ message: 'Failed to reorder partner brands', error: err.message });
@@ -188,17 +134,9 @@ export const reorderPartnerBrands = async (req, res) => {
 export const deletePartnerBrand = async (req, res) => {
   try {
     const { id } = req.params;
-    if (isDbConnected()) {
-      const deleted = await Partner.findByIdAndDelete(id);
-      if (!deleted) return res.status(404).json({ message: 'Partner brand not found' });
-      await deleteImageAsset(deleted.logo);
-      return res.json({ message: 'Partner brand deleted' });
-    }
-
-    const idx = fallbackStore.partners.findIndex((p) => p._id === id);
-    if (idx === -1) return res.status(404).json({ message: 'Partner brand not found' });
-    const [removed] = fallbackStore.partners.splice(idx, 1);
-    await deleteImageAsset(removed.logo);
+    const deleted = await Partner.findByIdAndDelete(id);
+    if (!deleted) return res.status(404).json({ message: 'Partner brand not found' });
+    await deleteImageAsset(deleted.logo);
     return res.json({ message: 'Partner brand deleted' });
   } catch (err) {
     return res.status(500).json({ message: 'Failed to delete partner brand', error: err.message });

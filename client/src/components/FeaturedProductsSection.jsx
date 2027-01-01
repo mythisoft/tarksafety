@@ -105,12 +105,14 @@ function FeaturedProductCard({ product, idx, isFinePointer, prefersReduced }) {
           to={`/catalogue/${product.categorySlug}`}
           className="relative block flex-1 min-h-[155px] sm:min-h-[225px] w-full bg-slate-50 overflow-hidden"
         >
-          <img
-            src={product.image || '/images/cat-head.jpg'}
-            alt={product.name}
-            loading="lazy"
-            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-          />
+          {product.image && (
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            />
+          )}
           <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 text-[#063D20] text-[10px] font-bold tracking-wide uppercase shadow-2xs">
             {product.categoryName || product.categorySlug}
           </span>

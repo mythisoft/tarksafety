@@ -38,13 +38,19 @@ export default function LoginPage({ portal = 'admin' }) {
             }}
             className="w-16 h-16 rounded-full mx-auto overflow-hidden border-2 border-[#FFD500]"
           >
-            <img
-              src={brand.logoUrl || '/images/tark-logo.jpg'}
-              alt={brand.brandName}
-              className={`w-full h-full rounded-full ${
-                brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
-              }`}
-            />
+            {brand.logoUrl ? (
+              <img
+                src={brand.logoUrl}
+                alt={brand.brandName}
+                className={`w-full h-full rounded-full ${
+                  brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
+                }`}
+              />
+            ) : (
+              <div className="w-full h-full rounded-full flex items-center justify-center text-[#FFD500] font-black text-lg">
+                TS
+              </div>
+            )}
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FFD500] text-xs font-bold uppercase tracking-wider">
             {isAdmin ? <Shield className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}

@@ -24,7 +24,7 @@ export default function BrandLogoLockup({
   const taglineTextStyle = getTaglineTextStyle(brand);
   const isFooter = variant === 'footer';
   const useLight = isFooter || lightText;
-  const logoSrc = brand.logoUrl || '/images/tark-logo.jpg';
+  const logoSrc = brand.logoUrl || '';
 
   useEffect(() => {
     if (!previewOpen) {
@@ -120,13 +120,19 @@ export default function BrandLogoLockup({
             useLight ? 'border-[#FFD500] shadow-md' : 'border-[#063D20] shadow-sm'
           } flex-shrink-0 transition-transform duration-300 hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFD500]`}
         >
-          <img
-            src={logoSrc}
-            alt={`${brand.brandName} Logo`}
-            className={`w-full h-full rounded-full ${
-              brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
-            }`}
-          />
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt={`${brand.brandName} Logo`}
+              className={`w-full h-full rounded-full ${
+                brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'
+              }`}
+            />
+          ) : (
+            <span className="w-full h-full rounded-full flex items-center justify-center text-[#FFD500] font-black text-xs sm:text-sm">
+              TS
+            </span>
+          )}
           <span
             className="pointer-events-none absolute inset-0 rounded-full bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-white"
             aria-hidden="true"
@@ -211,15 +217,19 @@ export default function BrandLogoLockup({
                         fullView ? 'w-60 h-60 sm:w-96 sm:h-96 rounded-3xl' : 'w-40 h-40 sm:w-48 sm:h-48 rounded-full'
                       }`}
                     >
-                      <img
-                        src={logoSrc}
-                        alt={brand.brandName}
-                        className={`w-full h-full ${
-                          fullView
-                            ? 'object-contain rounded-2xl'
-                            : `${brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'} rounded-full`
-                        }`}
-                      />
+                      {logoSrc ? (
+                        <img
+                          src={logoSrc}
+                          alt={brand.brandName}
+                          className={`w-full h-full ${
+                            fullView
+                              ? 'object-contain rounded-2xl'
+                              : `${brand.logoFit === 'cover' ? 'object-cover' : 'object-contain'} rounded-full`
+                          }`}
+                        />
+                      ) : (
+                        <span className="text-[#FFD500] font-black text-3xl">TS</span>
+                      )}
                     </div>
 
                     <h3 style={brandTextStyle} className="mt-5 text-[#063D20]">

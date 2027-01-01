@@ -51,9 +51,17 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'TARK SAFETY API',
-    database: isDbConnected() ? 'mongodb' : 'in-memory-fallback',
+    database: isDbConnected() ? 'mongodb' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
+});
+
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (!isDbConnected()) {
+    return res.status(503).json({ message: 'Database unavailable' });
+  }
+  return next();
 });
 
 app.use('/api/auth', authRoutes);
@@ -84,7 +92,7 @@ if (fs.existsSync(clientDistPath)) {
     res.json({
       status: 'ok',
       service: 'TARK SAFETY API',
-      database: isDbConnected() ? 'mongodb' : 'in-memory-fallback',
+      database: isDbConnected() ? 'mongodb' : 'disconnected',
       health: '/api/health',
     });
   });

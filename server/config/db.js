@@ -12,6 +12,6 @@ export const connectDB = async () => {
     console.log(`MongoDB connected: ${mongoose.connection.host}`);
   } catch (err) {
     dbConnected = false;
-    console.warn(`MongoDB connection unavailable (${err.message}). Running with in-memory fallback store.`);
+    console.error(`MongoDB connection failed: ${err.message}`);
   }
 };

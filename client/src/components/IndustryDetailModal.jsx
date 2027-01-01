@@ -72,11 +72,13 @@ export default function IndustryDetailModal({ industry, onClose, settings = {} }
 
             {/* Hero Image Header */}
             <div className="relative h-52 sm:h-60 bg-[#063D20] overflow-hidden">
-              <img
-                src={industry.image || '/images/ind-construction.jpg'}
-                alt={`${industry.name} safety solutions`}
-                className="w-full h-full object-cover"
-              />
+              {industry.image && (
+                <img
+                  src={industry.image}
+                  alt={`${industry.name} safety solutions`}
+                  className="w-full h-full object-cover"
+                />
+              )}
               <div
                 className="absolute inset-0 bg-gradient-to-t from-[#063D20] via-[#063D20]/45 to-transparent"
                 aria-hidden="true"

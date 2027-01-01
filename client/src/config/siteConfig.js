@@ -17,7 +17,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Head Protection',
     slug: 'head-protection',
     description: 'High-impact industrial safety helmets and hard hats engineered for demanding worksites.',
-    image: '/images/cat-head.jpg',
+    image: '',
     order: 1,
   },
   {
@@ -25,7 +25,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Eye & Face Protection',
     slug: 'eye-face-protection',
     description: 'Anti-fog polycarbonate safety goggles and shields guarding against impact and splash.',
-    image: '/images/cat-eye.jpg',
+    image: '',
     order: 2,
   },
   {
@@ -33,7 +33,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Respiratory Protection',
     slug: 'respiratory-protection',
     description: 'Dual-cartridge respirators and particulate masks for clean breathing in hazardous zones.',
-    image: '/images/cat-respiratory.jpg',
+    image: '',
     order: 3,
   },
   {
@@ -41,7 +41,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Hearing Protection',
     slug: 'hearing-protection',
     description: 'High-NRR industrial earmuffs and ergonomic ear protection for loud environments.',
-    image: '/images/cat-hearing.jpg',
+    image: '',
     order: 4,
   },
   {
@@ -49,7 +49,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Hand Protection',
     slug: 'hand-protection',
     description: 'Cut-resistant and heavy-duty impact gloves built for superior grip and durability.',
-    image: '/images/cat-hand.jpg',
+    image: '',
     order: 5,
   },
   {
@@ -57,7 +57,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'High Visibility Protection',
     slug: 'high-visibility-protection',
     description: 'Certified reflective safety vests and workwear ensuring 360-degree worker visibility.',
-    image: '/images/cat-hivis.svg',
+    image: '',
     order: 6,
   },
 ];
@@ -97,8 +97,8 @@ export const FALLBACK_BANNERS = [
     subtitle: 'Work Safe. Live Better.',
     description:
       'Reliable safety solutions designed to protect people and create safer workplaces.',
-    desktopImage: { url: '/images/hero-ppe.jpg', publicId: '' },
-    mobileImage: { url: '/images/hero-ppe.jpg', publicId: '' },
+    desktopImage: { url: '', publicId: '' },
+    mobileImage: { url: '', publicId: '' },
     buttonText: 'Browse Catalogue',
     buttonUrl: '/catalogue',
     displayOrder: 1,
@@ -118,7 +118,7 @@ export const FALLBACK_FEATURED_PRODUCTS = [
     shortDescription:
       'Ventilated HDPE shell with 6-point suspension and precision ratchet adjustment for all-day comfort.',
     standards: ['EN 397', 'ANSI/ISEA Z89.1', 'IS 2925'],
-    image: '/images/cat-head.jpg',
+    image: '',
     isFeatured: true,
     isActive: true,
   },
@@ -131,7 +131,7 @@ export const FALLBACK_FEATURED_PRODUCTS = [
     shortDescription:
       'Optical-grade polycarbonate wraparound goggles with indirect ventilation and anti-scratch coating.',
     standards: ['EN 166', 'ANSI Z87.1+'],
-    image: '/images/cat-eye.jpg',
+    image: '',
     isFeatured: true,
     isActive: true,
   },
@@ -144,7 +144,7 @@ export const FALLBACK_FEATURED_PRODUCTS = [
     shortDescription:
       'Soft silicone facepiece with twin bayonet particulate and organic vapor cartridges.',
     standards: ['EN 140', 'NIOSH Approved'],
-    image: '/images/cat-respiratory.jpg',
+    image: '',
     isFeatured: true,
     isActive: true,
   },
@@ -157,19 +157,19 @@ export const FALLBACK_FEATURED_PRODUCTS = [
     shortDescription:
       'HPPE cut-resistant liner with micro-foam nitrile palm grip for precision handling.',
     standards: ['EN 388', 'ANSI A5'],
-    image: '/images/cat-hand.jpg',
+    image: '',
     isFeatured: true,
     isActive: true,
   },
 ];
 
 export const INDUSTRIES_LIST = [
-  { name: 'Construction', image: '/images/ind-construction.jpg', tag: 'Site & Structural Safety' },
-  { name: 'Oil & Gas', image: '/images/ind-oilgas.jpg', tag: 'Refinery & Offshore PPE' },
-  { name: 'Manufacturing', image: '/images/ind-manufacturing.jpg', tag: 'Plant Floor Protection' },
-  { name: 'Warehousing', image: '/images/ind-warehousing.jpg', tag: 'Logistics & Material Handling' },
-  { name: 'Engineering', image: '/images/ind-engineering.jpg', tag: 'Field & Technical Teams' },
-  { name: 'Industrial Operations', image: '/images/ind-industrial.jpg', tag: 'Heavy Facility Compliance' },
+  { name: 'Construction', image: '', tag: 'Site & Structural Safety' },
+  { name: 'Oil & Gas', image: '', tag: 'Refinery & Offshore PPE' },
+  { name: 'Manufacturing', image: '', tag: 'Plant Floor Protection' },
+  { name: 'Warehousing', image: '', tag: 'Logistics & Material Handling' },
+  { name: 'Engineering', image: '', tag: 'Field & Technical Teams' },
+  { name: 'Industrial Operations', image: '', tag: 'Heavy Facility Compliance' },
 ];
 
 export const DEFAULT_NAV_LINKS = [
@@ -215,7 +215,7 @@ export const DEFAULT_HOME_CONTENT = {
     'We are committed to providing high-quality personal protective equipment (PPE) and industrial safety solutions. Our mission is to create safer workplaces and support industries across the region.',
   aboutParagraph2:
     'Our focus is on quality, workplace protection and building a safer tomorrow.',
-  aboutImage: '/images/about-worker.jpg',
+  aboutImage: '',
   aboutImageBadge: 'Safety Comes First • Built to Protect',
   aboutButtonText: 'Discover Our Story',
   aboutHighlights: [
@@ -281,7 +281,7 @@ export const DEFAULT_CONTACT_CONTENT = {
 };
 
 export const DEFAULT_BRAND_SETTINGS = {
-  logoUrl: '/images/tark-logo.jpg',
+  logoUrl: '',
   logoBgColor: '#063D20',
   logoPadding: 3,
   logoFit: 'contain',
