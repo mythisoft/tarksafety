@@ -328,7 +328,7 @@ export default function CataloguePage() {
                             ? { opacity: 1 }
                             : { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 0.12 }}
+                        viewport={{ once: false, amount: 'some' }}
                         transition={{
                           duration: 0.58,
                           delay: prefersReduced ? 0 : Math.min(idx, 6) * 0.06,
@@ -433,7 +433,7 @@ export default function CataloguePage() {
                             ? { opacity: 1 }
                             : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 0.12 }}
+                        viewport={{ once: false, amount: 'some' }}
                         transition={{
                           duration: 0.58,
                           delay: prefersReduced ? 0 : Math.min(idx, 8) * 0.05,
@@ -538,7 +538,7 @@ export default function CataloguePage() {
                 ? { opacity: 1 }
                 : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
             }
-            viewport={{ once: false, amount: 0.18 }}
+            viewport={{ once: false, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_SMOOTH }}
             className="group relative rounded-2xl overflow-hidden bg-[#063D20] shadow-lg grid grid-cols-1 md:grid-cols-12 min-h-[150px]"
           >
