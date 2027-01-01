@@ -257,7 +257,7 @@ export default function ContactPage() {
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20, rotateY: 12, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-              viewport={{ once: false, amount: 'some' }}
+              viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
               transition={{ duration: 0.55, delay: prefersReduced ? 0 : 0.05, ease: EASE_SMOOTH }}
             >
               <a
@@ -282,7 +282,7 @@ export default function ContactPage() {
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20, rotateY: 12, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-              viewport={{ once: false, amount: 'some' }}
+              viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
               transition={{ duration: 0.55, delay: prefersReduced ? 0 : 0.12, ease: EASE_SMOOTH }}
             >
               <a
@@ -305,7 +305,7 @@ export default function ContactPage() {
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20, rotateY: 12, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-              viewport={{ once: false, amount: 'some' }}
+              viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
               transition={{ duration: 0.55, delay: prefersReduced ? 0 : 0.19, ease: EASE_SMOOTH }}
             >
               <div className="group bg-[#E9F5E9] rounded-2xl p-4 border border-[#063D20]/10 hover:border-[#FFD500] hover:shadow-lg flex items-start gap-3 transition-all duration-300 md:hover:[transform:perspective(850px)_rotateX(3deg)_rotateY(-4deg)_translateY(-4px)]">
@@ -334,7 +334,7 @@ export default function ContactPage() {
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20, rotateY: 12, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-              viewport={{ once: false, amount: 'some' }}
+              viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
               transition={{ duration: 0.55, delay: prefersReduced ? 0 : 0.26, ease: EASE_SMOOTH }}
             >
               <a
@@ -361,7 +361,7 @@ export default function ContactPage() {
           <motion.div
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24, rotateX: 10, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-            viewport={{ once: false, amount: 'some' }}
+            viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
             transition={{ duration: 0.6, delay: prefersReduced ? 0 : 0.14, ease: EASE_SMOOTH }}
             className="lg:col-span-5"
           >
@@ -552,7 +552,7 @@ export default function ContactPage() {
           <motion.div
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: 20, rotateY: -12, scale: 0.96 }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-            viewport={{ once: false, amount: 'some' }}
+            viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
             transition={{ duration: 0.6, delay: prefersReduced ? 0 : 0.2, ease: EASE_SMOOTH }}
             className="lg:col-span-4"
           >
@@ -603,7 +603,7 @@ export default function ContactPage() {
           <motion.div
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 22, rotateX: 10, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-            viewport={{ once: false, amount: 'some' }}
+            viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
             transition={{ duration: 0.6, ease: EASE_SMOOTH }}
             className="bg-[#E9F5E9] rounded-2xl px-4 py-4 sm:px-6 sm:py-5 border border-[#063D20]/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left"
           >

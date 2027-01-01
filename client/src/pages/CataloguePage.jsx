@@ -329,7 +329,7 @@ export default function CataloguePage() {
                             ? { opacity: 1 }
                             : { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 0.2, margin: '0px 0px -35px 0px' }}
+                        viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
                         transition={{
                           type: 'spring',
                           stiffness: 130,
@@ -443,7 +443,7 @@ export default function CataloguePage() {
                             ? { opacity: 1 }
                             : { opacity: 1, y: 0, scaleY: 1, rotateX: 0, scale: 1 }
                         }
-                        viewport={{ once: false, amount: 0.2, margin: '0px 0px -35px 0px' }}
+                        viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
                         transition={{
                           type: 'spring',
                           stiffness: 125,
