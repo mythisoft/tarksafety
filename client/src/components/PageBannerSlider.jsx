@@ -496,8 +496,8 @@ export default function PageBannerSlider({
       <div
         className={`max-w-7xl mx-auto px-11 sm:px-12 lg:px-8 ${
           isHero
-            ? 'py-5 sm:py-8 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'py-5 sm:py-7 md:pt-24 md:pb-10'
+            ? 'pt-5 pb-14 sm:pt-8 sm:pb-16 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
+            : 'pt-5 pb-9 sm:pt-7 sm:pb-10 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
@@ -672,8 +672,8 @@ export default function PageBannerSlider({
 
       {effectiveBanners.length > 1 && settings?.bannerShowDots !== false && (
         <div
-          className={`flex absolute left-1/2 -translate-x-1/2 z-30 items-center gap-2 ${
-            isHero ? 'bottom-10 sm:bottom-14 md:bottom-16' : 'bottom-3 sm:bottom-4'
+          className={`flex absolute left-1/2 -translate-x-1/2 z-30 items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-xs md:bg-transparent md:p-0 md:backdrop-blur-none ${
+            isHero ? 'bottom-9 sm:bottom-13 md:bottom-16' : 'bottom-2.5 sm:bottom-3.5'
           }`}
         >
           {effectiveBanners.map((b, idx) => (
@@ -685,8 +685,10 @@ export default function PageBannerSlider({
                 setActiveIndex(idx);
               }}
               aria-label={`Go to banner ${idx + 1}`}
-              className={`h-2.5 rounded-full transition-all ${
-                idx === activeIndex ? 'w-8 bg-[#FFD500]' : 'w-2.5 bg-white/50 hover:bg-white'
+              className={`h-2 sm:h-2.5 rounded-full transition-all ${
+                idx === activeIndex
+                  ? 'w-6 sm:w-8 bg-[#FFD500]'
+                  : 'w-2 sm:w-2.5 bg-white/60 hover:bg-white'
               }`}
             />
           ))}
