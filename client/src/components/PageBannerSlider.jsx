@@ -403,8 +403,8 @@ export default function PageBannerSlider({
       onMouseLeave={handlePointerReset}
       className={`relative overflow-hidden bg-[#063D20] text-white isolate flex items-center ${
         isHero
-          ? 'min-h-[340px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[550px]'
-          : 'min-h-[320px] sm:min-h-[320px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
+          ? 'min-h-[230px] sm:min-h-[290px] md:min-h-[500px] lg:min-h-[550px]'
+          : 'min-h-[210px] sm:min-h-[260px] md:min-h-[310px] lg:min-h-[340px] border-b-2 border-[#FFD500]/45'
       }`}
     >
       {/* UNIFIED BACKGROUND SLIDER (Mobile & Desktop) */}
@@ -447,7 +447,7 @@ export default function PageBannerSlider({
                   alt={`${headingText} ${highlightedText}`}
                   loading="eager"
                   style={{ objectPosition: current.mobilePosition || 'center center' }}
-                  className="md:hidden w-full h-full object-cover select-none"
+                  className="md:hidden w-full h-full object-contain object-center select-none"
                 />
               )}
               {current.desktopImage?.url && (
@@ -461,7 +461,7 @@ export default function PageBannerSlider({
                   }}
                   className={`${
                     current.mobileImage?.url ? 'hidden md:block' : 'block'
-                  } w-full h-full object-cover select-none`}
+                  } w-full h-full object-contain md:object-cover select-none`}
                 />
               )}
             </motion.div>
@@ -488,8 +488,8 @@ export default function PageBannerSlider({
       <div
         className={`max-w-7xl mx-auto px-10 sm:px-12 lg:px-8 ${
           isHero
-            ? 'pt-28 pb-12 sm:pt-32 sm:pb-16 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
-            : 'pt-32 pb-10 sm:pt-36 sm:pb-10 md:pt-24 md:pb-10'
+            ? 'pt-20 pb-7 sm:pt-24 sm:pb-10 md:pt-28 md:pb-20 lg:pt-30 lg:pb-24'
+            : 'pt-20 pb-7 sm:pt-24 sm:pb-9 md:pt-24 md:pb-10'
         } relative z-20 w-full`}
       >
         <AnimatePresence mode="wait" custom={direction}>
