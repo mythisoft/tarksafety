@@ -559,15 +559,13 @@ export default function CataloguePage() {
             transition={{ duration: 0.55, ease: EASE_SMOOTH }}
             className="group relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#042915] via-[#063D20] to-[#0B5D32] border border-[#FFD500]/30 shadow-[0_16px_40px_-14px_rgba(6,61,32,0.4)] grid grid-cols-1 md:grid-cols-12 items-center"
           >
-            <div className="md:col-span-5 p-2.5 sm:p-3 flex items-center justify-center bg-[#042915]/45">
-              <div className="w-full h-36 sm:h-40 md:h-44 rounded-xl overflow-hidden bg-white/95 p-1 shadow-sm flex items-center justify-center">
-                <img
-                  src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
-                  alt="Industrial safety across facilities"
-                  loading="lazy"
-                  className="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
+            <div className="md:col-span-5 overflow-hidden">
+              <img
+                src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
+                alt="Industrial safety across facilities"
+                loading="lazy"
+                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+              />
             </div>
 
             <div className="md:col-span-7 relative px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left overflow-hidden">
