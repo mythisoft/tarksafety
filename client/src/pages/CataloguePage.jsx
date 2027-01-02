@@ -678,7 +678,7 @@ export default function CataloguePage() {
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className="w-1.5 h-3.5 rounded-full bg-[#179642]" aria-hidden="true" />
                         <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D32]">
-                          Product Overview
+                          Description
                         </h4>
                       </div>
                       <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed">

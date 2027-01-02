@@ -918,13 +918,18 @@ export default function AdminDashboard() {
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
                     />
 
-                    <textarea
-                      rows={3}
-                      placeholder="Product Overview / Description"
-                      value={prodForm.description}
-                      onChange={(e) => setProdForm({ ...prodForm, description: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                    />
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600 mb-1">
+                        Description
+                      </label>
+                      <textarea
+                        rows={3}
+                        placeholder="Description"
+                        value={prodForm.description}
+                        onChange={(e) => setProdForm({ ...prodForm, description: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
 
                     {/* Point-wise Safety Standards */}
                     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
