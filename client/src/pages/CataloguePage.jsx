@@ -454,7 +454,18 @@ export default function CataloguePage() {
                         }}
                         style={{ transformOrigin: 'bottom center' }}
                       >
-                        <div className="group relative h-full bg-white rounded-2xl border border-[#063D20]/12 shadow-xs hover:shadow-2xl hover:border-[#FFD500] transition-all duration-300 overflow-hidden flex flex-col md:hover:[transform:perspective(850px)_rotateX(4deg)_rotateY(-4deg)_translateY(-6px)]">
+                        <div
+                          onClick={() => setSelectedProduct(product)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedProduct(product);
+                            }
+                          }}
+                          className="group relative h-full bg-white rounded-2xl border border-[#063D20]/12 shadow-xs hover:shadow-2xl hover:border-[#FFD500] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer md:hover:[transform:perspective(850px)_rotateX(4deg)_rotateY(-4deg)_translateY(-6px)]"
+                        >
                           <motion.span
                             initial={{ scaleX: 0 }}
                             whileInView={{ scaleX: 1 }}
@@ -467,72 +478,21 @@ export default function CataloguePage() {
                             className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left z-10"
                             aria-hidden="true"
                           />
-                          <div
-                            onClick={() => setSelectedProduct(product)}
-                            className="aspect-[5/4] w-full bg-white flex items-center justify-center border-b border-[#063D20]/8 ring-1 ring-inset ring-black/10 relative overflow-hidden cursor-pointer"
-                          >
-                            <span className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[#063D20] border border-[#063D20]/15 shadow-xs z-10">
-                              {product.categoryName || product.categorySlug}
-                            </span>
+                          <div className="aspect-[5/4] w-full bg-white flex items-center justify-center border-b border-[#063D20]/8 relative overflow-hidden">
                             {product.image && (
                               <img
                                 src={getPolishedImage(product.image)}
                                 alt={product.name}
                                 decoding="async"
-                                className="w-full h-full object-cover object-center"
+                                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                               />
                             )}
                           </div>
 
-                          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-white">
-                            <div>
-                              <h3
-                                onClick={() => setSelectedProduct(product)}
-                                className="text-base sm:text-[17px] font-extrabold text-[#063D20] group-hover:text-[#0B5D32] leading-snug tracking-tight transition-colors cursor-pointer"
-                              >
-                                {product.name}
-                              </h3>
-                              <p className="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2">
-                                {product.shortDescription}
-                              </p>
-
-                              {Array.isArray(product.standards) && product.standards.length > 0 && (
-                                <div className="mt-3 flex flex-wrap gap-1.5">
-                                  {product.standards.slice(0, 3).map((std) => (
-                                    <span
-                                      key={std}
-                                      className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-[#0B5D32] border border-emerald-200/80"
-                                    >
-                                      <CheckCircle2 className="w-3 h-3" />
-                                      {std}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="mt-4 pt-3.5 border-t border-[#063D20]/8 flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProduct(product)}
-                                className="flex-1 bg-[#063D20] hover:bg-[#0B5D32] text-white font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-1.5"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View Specs</span>
-                              </button>
-                              <a
-                                href={buildWhatsAppUrl(
-                                  settings.whatsappNumber,
-                                  `Hello TARK SAFETY! I would like to enquire about: ${product.name}`
-                                )}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Enquire about ${product.name} on WhatsApp`}
-                                className="p-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white transition-colors shadow-xs"
-                              >
-                                <WhatsAppIcon className="w-5 h-5" />
-                              </a>
-                            </div>
+                          <div className="p-3.5 sm:p-4 flex-1 flex items-center justify-center text-center bg-white">
+                            <h3 className="text-sm sm:text-base font-extrabold text-[#063D20] group-hover:text-[#0B5D32] leading-snug tracking-tight transition-colors">
+                              {product.name}
+                            </h3>
                           </div>
                         </div>
                       </motion.div>
