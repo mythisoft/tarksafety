@@ -664,27 +664,30 @@ export default function CataloguePage() {
 
                     {Array.isArray(selectedProduct.standards) &&
                       selectedProduct.standards.length > 0 && (
-                        <div>
-                          <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D32] mb-2">
-                            Safety Certifications &amp; Standards
-                          </h4>
-                          <div className="flex flex-wrap gap-2">
-                            {selectedProduct.standards.map((s) => (
-                              <span
-                                key={s}
-                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F0F8F0] text-[#063D20] text-xs font-bold border border-[#063D20]/15"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#0B5D32]" />
-                                {s}
-                              </span>
-                            ))}
+                        <div className="rounded-2xl bg-[#F4FAF4] border border-[#063D20]/12 p-3.5 sm:p-4">
+                          <div className="flex items-center gap-2 mb-2.5">
+                            <span className="w-1.5 h-4 rounded-full bg-[#179642]" aria-hidden="true" />
+                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
+                              Safety Certifications &amp; Standards
+                            </h4>
                           </div>
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {selectedProduct.standards.map((s, idx) => (
+                              <li
+                                key={`${s}-${idx}`}
+                                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white text-[#063D20] text-xs font-bold border border-[#063D20]/10 shadow-2xs"
+                              >
+                                <CheckCircle2 className="w-4 h-4 text-[#179642] flex-shrink-0" />
+                                <span className="leading-snug">{s}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       )}
                   </div>
                 </div>
 
-                {/* Technical Specifications Table */}
+                {/* Technical Specifications Point-wise */}
                 {Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
@@ -693,19 +696,28 @@ export default function CataloguePage() {
                         Technical Specifications
                       </h4>
                     </div>
-                    <div className="rounded-2xl border border-[#063D20]/12 overflow-hidden divide-y divide-[#063D20]/10">
+                    <ul className="rounded-2xl border border-[#063D20]/12 overflow-hidden divide-y divide-[#063D20]/10 bg-white">
                       {selectedProduct.specs.map((spec, idx) => (
-                        <div
+                        <li
                           key={idx}
                           className="flex items-center justify-between gap-4 px-4 py-3 text-sm odd:bg-[#F8FBF8] even:bg-white"
                         >
-                          <span className="font-semibold text-slate-600">{spec.label}</span>
-                          <span className="font-extrabold text-[#063D20] text-right">
-                            {spec.value}
-                          </span>
-                        </div>
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-5 h-5 rounded-full bg-[#E9F5E9] text-[#063D20] text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
+                              {idx + 1}
+                            </span>
+                            <span className="font-semibold text-slate-700">
+                              {spec.label || spec.value}
+                            </span>
+                          </div>
+                          {spec.label && spec.value && (
+                            <span className="font-extrabold text-[#063D20] text-right">
+                              {spec.value}
+                            </span>
+                          )}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
               </div>

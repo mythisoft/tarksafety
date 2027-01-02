@@ -119,12 +119,15 @@ export default function AdminDashboard() {
     categorySlug: '',
     shortDescription: '',
     description: '',
-    standardsText: '',
+    standards: [],
+    specs: [],
     image: '',
     order: 0,
     isFeatured: true,
     isActive: true,
   });
+  const [newStandard, setNewStandard] = useState('');
+  const [newSpec, setNewSpec] = useState({ label: '', value: '' });
 
   // Partner Form
   const [editingPartner, setEditingPartner] = useState(null);
@@ -328,10 +331,13 @@ export default function AdminDashboard() {
       categorySlug: resolvedCategorySlug,
       shortDescription: prodForm.shortDescription,
       description: prodForm.description || prodForm.shortDescription,
-      standards: prodForm.standardsText
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
+      standards: (prodForm.standards || []).map((s) => s.trim()).filter(Boolean),
+      specs: (prodForm.specs || [])
+        .map((sp) => ({
+          label: (sp.label || '').trim(),
+          value: (sp.value || '').trim(),
+        }))
+        .filter((sp) => sp.label || sp.value),
       image: prodForm.image,
       order: Number(prodForm.order) || 0,
       isFeatured: prodForm.isFeatured,
@@ -358,12 +364,15 @@ export default function AdminDashboard() {
         categorySlug: categories[0]?.slug || '',
         shortDescription: '',
         description: '',
-        standardsText: '',
+        standards: [],
+        specs: [],
         image: '',
         order: 0,
         isFeatured: false,
         isActive: true,
       });
+      setNewStandard('');
+      setNewSpec({ label: '', value: '' });
       await loadAll();
       refreshPublicData();
     } catch (err) {
@@ -874,19 +883,206 @@ export default function AdminDashboard() {
 
                     <textarea
                       rows={3}
-                      placeholder="Detailed Specifications / Description"
+                      placeholder="Product Overview / Description"
                       value={prodForm.description}
                       onChange={(e) => setProdForm({ ...prodForm, description: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
                     />
 
-                    <input
-                      type="text"
-                      placeholder="Safety Standards (e.g. EN 397, ANSI Z89.1)"
-                      value={prodForm.standardsText}
-                      onChange={(e) => setProdForm({ ...prodForm, standardsText: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                    />
+                    {/* Point-wise Safety Standards */}
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
+                          Safety Standards (Point-wise)
+                        </label>
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          {prodForm.standards.length} added
+                        </span>
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          placeholder="Add standard (e.g. EN 397)"
+                          value={newStandard}
+                          onChange={(e) => setNewStandard(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              const val = newStandard.trim();
+                              if (!val) return;
+                              setProdForm({
+                                ...prodForm,
+                                standards: [...prodForm.standards, val],
+                              });
+                              setNewStandard('');
+                            }
+                          }}
+                          className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const val = newStandard.trim();
+                            if (!val) return;
+                            setProdForm({
+                              ...prodForm,
+                              standards: [...prodForm.standards, val],
+                            });
+                            setNewStandard('');
+                          }}
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#063D20] hover:bg-[#0B5D32] text-white text-xs font-bold"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          Add
+                        </button>
+                      </div>
+                      {prodForm.standards.length > 0 && (
+                        <div className="space-y-1.5">
+                          {prodForm.standards.map((std, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-center gap-2 bg-white rounded-lg border border-slate-200 px-2.5 py-1.5"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#179642] flex-shrink-0" />
+                              <input
+                                type="text"
+                                value={std}
+                                onChange={(e) => {
+                                  const next = [...prodForm.standards];
+                                  next[idx] = e.target.value;
+                                  setProdForm({ ...prodForm, standards: next });
+                                }}
+                                className="flex-1 text-xs font-semibold text-[#063D20] bg-transparent focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setProdForm({
+                                    ...prodForm,
+                                    standards: prodForm.standards.filter((_, i) => i !== idx),
+                                  })
+                                }
+                                aria-label="Remove standard"
+                                className="p-1 text-slate-400 hover:text-red-600"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Point-wise Technical Specifications */}
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
+                          Product Specifications (Point-wise)
+                        </label>
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          {prodForm.specs.length} added
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          placeholder="Spec Name (e.g. Shell Material)"
+                          value={newSpec.label}
+                          onChange={(e) => setNewSpec({ ...newSpec, label: e.target.value })}
+                          className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm"
+                        />
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Value / Point (e.g. HDPE)"
+                            value={newSpec.value}
+                            onChange={(e) => setNewSpec({ ...newSpec, value: e.target.value })}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                if (!newSpec.label.trim() && !newSpec.value.trim()) return;
+                                setProdForm({
+                                  ...prodForm,
+                                  specs: [
+                                    ...prodForm.specs,
+                                    { label: newSpec.label.trim(), value: newSpec.value.trim() },
+                                  ],
+                                });
+                                setNewSpec({ label: '', value: '' });
+                              }
+                            }}
+                            className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!newSpec.label.trim() && !newSpec.value.trim()) return;
+                              setProdForm({
+                                ...prodForm,
+                                specs: [
+                                  ...prodForm.specs,
+                                  { label: newSpec.label.trim(), value: newSpec.value.trim() },
+                                ],
+                              });
+                              setNewSpec({ label: '', value: '' });
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#063D20] hover:bg-[#0B5D32] text-white text-xs font-bold flex-shrink-0"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                      {prodForm.specs.length > 0 && (
+                        <div className="space-y-1.5">
+                          {prodForm.specs.map((sp, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-center gap-2 bg-white rounded-lg border border-slate-200 px-2.5 py-1.5"
+                            >
+                              <span className="w-5 h-5 rounded-full bg-[#E9F5E9] text-[#063D20] text-[10px] font-extrabold flex items-center justify-center flex-shrink-0">
+                                {idx + 1}
+                              </span>
+                              <input
+                                type="text"
+                                placeholder="Label"
+                                value={sp.label}
+                                onChange={(e) => {
+                                  const next = [...prodForm.specs];
+                                  next[idx] = { ...next[idx], label: e.target.value };
+                                  setProdForm({ ...prodForm, specs: next });
+                                }}
+                                className="w-2/5 text-xs font-semibold text-slate-600 bg-transparent border-r border-slate-200 pr-2 focus:outline-none"
+                              />
+                              <input
+                                type="text"
+                                placeholder="Value"
+                                value={sp.value}
+                                onChange={(e) => {
+                                  const next = [...prodForm.specs];
+                                  next[idx] = { ...next[idx], value: e.target.value };
+                                  setProdForm({ ...prodForm, specs: next });
+                                }}
+                                className="flex-1 min-w-0 text-xs font-bold text-[#063D20] bg-transparent focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setProdForm({
+                                    ...prodForm,
+                                    specs: prodForm.specs.filter((_, i) => i !== idx),
+                                  })
+                                }
+                                aria-label="Remove specification"
+                                className="p-1 text-slate-400 hover:text-red-600 flex-shrink-0"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
 
                     <ImageUploadField
                       label="Product Image (Separate from Category Image)"
@@ -951,12 +1147,15 @@ export default function AdminDashboard() {
                               categorySlug: 'head-protection',
                               shortDescription: '',
                               description: '',
-                              standardsText: '',
+                              standards: [],
+                              specs: [],
                               image: '',
                               order: 0,
                               isFeatured: false,
                               isActive: true,
                             });
+                            setNewStandard('');
+                            setNewSpec({ label: '', value: '' });
                           }}
                           className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                         >
@@ -1082,12 +1281,20 @@ export default function AdminDashboard() {
                                             categorySlug: p.categorySlug,
                                             shortDescription: p.shortDescription,
                                             description: p.description || '',
-                                            standardsText: (p.standards || []).join(', '),
+                                            standards: Array.isArray(p.standards) ? [...p.standards] : [],
+                                            specs: Array.isArray(p.specs)
+                                              ? p.specs.map((s) => ({
+                                                  label: s.label || '',
+                                                  value: s.value || '',
+                                                }))
+                                              : [],
                                             image: p.image || '',
                                             order: p.order || 0,
                                             isFeatured: Boolean(p.isFeatured),
                                             isActive: Boolean(p.isActive),
                                           });
+                                          setNewStandard('');
+                                          setNewSpec({ label: '', value: '' });
                                         }}
                                         className="p-2 rounded-lg bg-[#E9F5E9] text-[#063D20] hover:bg-[#FFD500]"
                                       >
