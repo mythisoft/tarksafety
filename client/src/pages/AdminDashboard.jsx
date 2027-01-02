@@ -128,6 +128,29 @@ export default function AdminDashboard() {
   });
   const [newStandard, setNewStandard] = useState('');
   const [newSpec, setNewSpec] = useState({ label: '', value: '' });
+  const [bulkSpecsText, setBulkSpecsText] = useState('');
+
+  const parseBulkSpecs = (raw = '') =>
+    String(raw)
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^\s*(?:[-*•]+|\d+[.)])\s*/, '').trim())
+      .filter(Boolean)
+      .map((line) => {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx > 0) {
+          return {
+            label: line.slice(0, colonIdx).trim(),
+            value: line.slice(colonIdx + 1).trim(),
+          };
+        }
+        return { label: line, value: '' };
+      });
+
+  const parseBulkStandards = (raw = '') =>
+    String(raw)
+      .split(/\r?\n|,/)
+      .map((line) => line.replace(/^\s*(?:[-*•]+|\d+[.)])\s*/, '').trim())
+      .filter(Boolean);
 
   // Partner Form
   const [editingPartner, setEditingPartner] = useState(null);
@@ -902,9 +925,24 @@ export default function AdminDashboard() {
                       <div className="flex gap-2">
                         <input
                           type="text"
-                          placeholder="Add standard (e.g. EN 397)"
+                          placeholder="Add or paste standards (e.g. EN 397)"
                           value={newStandard}
                           onChange={(e) => setNewStandard(e.target.value)}
+                          onPaste={(e) => {
+                            const pasted = e.clipboardData?.getData('text') || '';
+                            if (pasted.includes('\n') || pasted.includes(',')) {
+                              e.preventDefault();
+                              const items = parseBulkStandards(pasted);
+                              if (items.length > 0) {
+                                setProdForm((prev) => ({
+                                  ...prev,
+                                  standards: [...prev.standards, ...items],
+                                }));
+                                setNewStandard('');
+                                showToast(`Added ${items.length} standard points`);
+                              }
+                            }
+                          }}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               e.preventDefault();
@@ -986,9 +1024,24 @@ export default function AdminDashboard() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <input
                           type="text"
-                          placeholder="Spec Name (e.g. Shell Material)"
+                          placeholder="Spec Name (or paste bullet list)"
                           value={newSpec.label}
                           onChange={(e) => setNewSpec({ ...newSpec, label: e.target.value })}
+                          onPaste={(e) => {
+                            const pasted = e.clipboardData?.getData('text') || '';
+                            if (pasted.includes('\n')) {
+                              e.preventDefault();
+                              const parsed = parseBulkSpecs(pasted);
+                              if (parsed.length > 0) {
+                                setProdForm((prev) => ({
+                                  ...prev,
+                                  specs: [...prev.specs, ...parsed],
+                                }));
+                                setNewSpec({ label: '', value: '' });
+                                showToast(`Auto-added ${parsed.length} specification points`);
+                              }
+                            }
+                          }}
                           className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm"
                         />
                         <div className="flex gap-2">
@@ -1030,6 +1083,39 @@ export default function AdminDashboard() {
                           >
                             <Plus className="w-3.5 h-3.5" />
                             Add
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Bulk Paste Auto-Point Box */}
+                      <div className="space-y-1.5 pt-1">
+                        <textarea
+                          rows={2}
+                          placeholder={"Paste bullet points here (e.g.\n- Brand: GVS\n- Model: FFM223K)"}
+                          value={bulkSpecsText}
+                          onChange={(e) => setBulkSpecsText(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                        />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] text-slate-500">
+                            Auto-splits <code>- Label: Value</code> lines into points
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const parsed = parseBulkSpecs(bulkSpecsText);
+                              if (parsed.length === 0) return;
+                              setProdForm((prev) => ({
+                                ...prev,
+                                specs: [...prev.specs, ...parsed],
+                              }));
+                              setBulkSpecsText('');
+                              showToast(`Auto-added ${parsed.length} specification points`);
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#E9F5E9] hover:bg-[#FFD500] text-[#063D20] text-xs font-bold transition-colors"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            Auto Add Points
                           </button>
                         </div>
                       </div>
