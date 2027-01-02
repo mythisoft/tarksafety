@@ -131,7 +131,6 @@ export default function AdminDashboard() {
   const [prodForm, setProdForm] = useState({
     name: '',
     categorySlug: '',
-    shortDescription: '',
     description: '',
     standards: [],
     specs: [],
@@ -366,8 +365,8 @@ export default function AdminDashboard() {
     const payload = {
       name: prodForm.name,
       categorySlug: resolvedCategorySlug,
-      shortDescription: prodForm.shortDescription,
-      description: prodForm.description || prodForm.shortDescription,
+      shortDescription: prodForm.description,
+      description: prodForm.description,
       standards: (prodForm.standards || []).map((s) => s.trim()).filter(Boolean),
       specs: (prodForm.specs || [])
         .map((sp) => ({
@@ -399,7 +398,6 @@ export default function AdminDashboard() {
       setProdForm({
         name: '',
         categorySlug: categories[0]?.slug || '',
-        shortDescription: '',
         description: '',
         standards: [],
         specs: [],
@@ -907,22 +905,12 @@ export default function AdminDashboard() {
                       )}
                     </select>
 
-                    <textarea
-                      required
-                      rows={2}
-                      placeholder="Short Description"
-                      value={prodForm.shortDescription}
-                      onChange={(e) =>
-                        setProdForm({ ...prodForm, shortDescription: e.target.value })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                    />
-
                     <div>
                       <label className="block text-xs font-bold text-slate-600 mb-1">
                         Description
                       </label>
                       <textarea
+                        required
                         rows={3}
                         placeholder="Description"
                         value={prodForm.description}
@@ -1248,7 +1236,6 @@ export default function AdminDashboard() {
                             setProdForm({
                               name: '',
                               categorySlug: 'head-protection',
-                              shortDescription: '',
                               description: '',
                               standards: [],
                               specs: [],
@@ -1382,8 +1369,7 @@ export default function AdminDashboard() {
                                           setProdForm({
                                             name: p.name,
                                             categorySlug: p.categorySlug,
-                                            shortDescription: p.shortDescription,
-                                            description: p.description || '',
+                                            description: p.description || p.shortDescription || '',
                                             standards: Array.isArray(p.standards) ? [...p.standards] : [],
                                             specs: Array.isArray(p.specs)
                                               ? p.specs.map((s) => ({
