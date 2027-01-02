@@ -9,10 +9,11 @@ import {
 } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { DEFAULT_HOME_CONTENT } from '../config/siteConfig';
+import ProductDetailModal from './ProductDetailModal';
 
 const EASE_SMOOTH = [0.22, 1, 0.36, 1];
 
-function FeaturedProductCard({ product, idx, isFinePointer, prefersReduced }) {
+function FeaturedProductCard({ product, idx, isFinePointer, prefersReduced, onSelect }) {
   const cardRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -101,9 +102,17 @@ function FeaturedProductCard({ product, idx, isFinePointer, prefersReduced }) {
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left z-20"
           aria-hidden="true"
         />
-        <Link
-          to={`/catalogue/${product.categorySlug}`}
-          className="relative block flex-1 min-h-[155px] sm:min-h-[225px] w-full bg-slate-50 overflow-hidden"
+        <div
+          onClick={() => onSelect(product)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelect(product);
+            }
+          }}
+          className="relative block flex-1 min-h-[155px] sm:min-h-[225px] w-full bg-slate-50 overflow-hidden cursor-pointer"
         >
           {product.image && (
             <img
@@ -116,19 +125,23 @@ function FeaturedProductCard({ product, idx, isFinePointer, prefersReduced }) {
           <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 text-[#063D20] text-[10px] font-bold tracking-wide uppercase shadow-2xs">
             {product.categoryName || product.categorySlug}
           </span>
-        </Link>
+        </div>
 
         <div className="px-3 pt-2.5 pb-3 space-y-2 bg-white border-t border-slate-100">
-          <h3 className="text-xs sm:text-[13px] font-extrabold text-[#063D20] leading-snug truncate">
+          <h3
+            onClick={() => onSelect(product)}
+            className="text-xs sm:text-[13px] font-extrabold text-[#063D20] leading-snug truncate cursor-pointer"
+          >
             {product.name}
           </h3>
-          <Link
-            to={`/catalogue/${product.categorySlug}`}
+          <button
+            type="button"
+            onClick={() => onSelect(product)}
             className="inline-flex items-center justify-center gap-1.5 w-full bg-[#063D20] hover:bg-[#0B5D32] text-white text-xs font-bold py-1.5 px-3 rounded-full shadow-2xs transition-colors"
           >
             <span>View Details</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#FFD500]" />
-          </Link>
+          </button>
         </div>
       </motion.div>
     </motion.div>
@@ -142,6 +155,7 @@ export default function FeaturedProductsSection({
 }) {
   const prefersReduced = useReducedMotion();
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const hc = { ...DEFAULT_HOME_CONTENT, ...(settings?.homeContent || {}) };
 
   useEffect(() => {
@@ -206,9 +220,15 @@ export default function FeaturedProductsSection({
             idx={idx}
             isFinePointer={isFinePointer}
             prefersReduced={prefersReduced}
+            onSelect={setSelectedProduct}
           />
         ))}
       </div>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </div>
   );
 
