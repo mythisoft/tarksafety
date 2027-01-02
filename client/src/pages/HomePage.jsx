@@ -75,6 +75,18 @@ export default function HomePage() {
   const [slideDirection, setSlideDirection] = useState(1);
   const [selectedIndustry, setSelectedIndustry] = useState(null);
   const [categoryMarqueePaused, setCategoryMarqueePaused] = useState(false);
+  const [isDraggingCategories, setIsDraggingCategories] = useState(false);
+  const categoriesRowRef = useRef(null);
+  const categoriesExactScrollRef = useRef(0);
+  const categoriesDragRef = useRef({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    didDrag: false,
+  });
+  const categoriesSuppressClickRef = useRef(false);
+  const categoriesArrowPauseTimerRef = useRef(null);
+  const [categoriesArrowPaused, setCategoriesArrowPaused] = useState(false);
   const industriesRowRef = useRef(null);
 
   const industryList = Array.isArray(industries) ? industries : [];
@@ -88,6 +100,182 @@ export default function HomePage() {
       left: direction * 260,
       behavior: 'smooth',
     });
+  };
+
+  const scrollCategories = (direction) => {
+    const el = categoriesRowRef.current;
+    if (!el) return;
+
+    const halfWidth = el.scrollWidth / 2;
+    if (halfWidth > 0) {
+      if (direction < 0 && el.scrollLeft < 280) {
+        el.scrollLeft += halfWidth;
+      } else if (direction > 0 && el.scrollLeft > halfWidth - 280) {
+        el.scrollLeft -= halfWidth;
+      }
+    }
+    categoriesExactScrollRef.current = el.scrollLeft;
+
+    setCategoriesArrowPaused(true);
+    if (categoriesArrowPauseTimerRef.current) {
+      clearTimeout(categoriesArrowPauseTimerRef.current);
+    }
+    categoriesArrowPauseTimerRef.current = setTimeout(() => {
+      setCategoriesArrowPaused(false);
+      if (categoriesRowRef.current) {
+        categoriesExactScrollRef.current = categoriesRowRef.current.scrollLeft;
+      }
+    }, 650);
+
+    el.scrollBy({
+      left: direction * 260,
+      behavior: 'smooth',
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      if (categoriesArrowPauseTimerRef.current) {
+        clearTimeout(categoriesArrowPauseTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (prefersReduced || categories.length === 0) return;
+    const el = categoriesRowRef.current;
+    if (!el) return;
+
+    const halfWidth = el.scrollWidth / 2;
+    if (halfWidth > 0 && el.scrollLeft === 0) {
+      el.scrollLeft = halfWidth;
+      categoriesExactScrollRef.current = halfWidth;
+    } else {
+      categoriesExactScrollRef.current = el.scrollLeft;
+    }
+  }, [prefersReduced, categories.length]);
+
+  useEffect(() => {
+    if (
+      prefersReduced ||
+      categories.length === 0 ||
+      categoryMarqueePaused ||
+      isDraggingCategories ||
+      categoriesArrowPaused
+    ) {
+      return;
+    }
+
+    const el = categoriesRowRef.current;
+    if (!el) return;
+
+    categoriesExactScrollRef.current = el.scrollLeft;
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 42;
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        let next = categoriesExactScrollRef.current - speedPxPerSec * dt;
+        if (next <= 0) {
+          next += halfWidth;
+        } else if (next >= halfWidth) {
+          next -= halfWidth;
+        }
+        categoriesExactScrollRef.current = next;
+        el.scrollLeft = next;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [
+    prefersReduced,
+    categories.length,
+    categoryMarqueePaused,
+    isDraggingCategories,
+    categoriesArrowPaused,
+  ]);
+
+  useEffect(() => {
+    if (!isDraggingCategories) return;
+
+    const handleMouseMove = (e) => {
+      const el = categoriesRowRef.current;
+      if (!el || !categoriesDragRef.current.isDown) return;
+
+      const dx = e.clientX - categoriesDragRef.current.startX;
+      if (Math.abs(dx) > 5) {
+        categoriesDragRef.current.didDrag = true;
+      }
+
+      let next = categoriesDragRef.current.startScrollLeft - dx;
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        while (next < 0) next += halfWidth;
+        while (next >= halfWidth) next -= halfWidth;
+      }
+
+      el.scrollLeft = next;
+      categoriesExactScrollRef.current = next;
+    };
+
+    const handleMouseUp = () => {
+      if (!categoriesDragRef.current.isDown) return;
+      categoriesDragRef.current.isDown = false;
+      if (categoriesDragRef.current.didDrag) {
+        categoriesSuppressClickRef.current = true;
+        setTimeout(() => {
+          categoriesSuppressClickRef.current = false;
+        }, 0);
+      }
+      setIsDraggingCategories(false);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDraggingCategories]);
+
+  const handleCategoriesMouseDown = (e) => {
+    if (e.button !== 0) return;
+    const el = categoriesRowRef.current;
+    if (!el) return;
+
+    categoriesDragRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      didDrag: false,
+    };
+    categoriesSuppressClickRef.current = false;
+    setIsDraggingCategories(true);
+  };
+
+  const handleCategoriesScroll = () => {
+    if (isDraggingCategories || categoriesArrowPaused) return;
+    const el = categoriesRowRef.current;
+    if (!el) return;
+    if (categoryMarqueePaused) {
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        if (el.scrollLeft <= 2) {
+          el.scrollLeft += halfWidth;
+        } else if (el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+      categoriesExactScrollRef.current = el.scrollLeft;
+    }
   };
 
   const whatsappHref = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappGreeting);
@@ -132,13 +320,35 @@ export default function HomePage() {
               </h2>
               <div className="mt-1.5 h-1 w-14 rounded-full bg-[#FFD500]" />
             </div>
-            <Link
-              to="/catalogue"
-              className="group text-xs sm:text-sm font-bold text-[#0B5D32] hover:text-[#063D20] inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+              {!prefersReduced && categories.length > 0 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => scrollCategories(-1)}
+                    aria-label="Scroll safety categories left"
+                    className="w-8 h-8 rounded-full border border-[#063D20]/20 bg-white hover:bg-[#063D20] text-[#063D20] hover:text-white flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollCategories(1)}
+                    aria-label="Scroll safety categories right"
+                    className="w-8 h-8 rounded-full border border-[#063D20]/20 bg-white hover:bg-[#063D20] text-[#063D20] hover:text-white flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+              <Link
+                to="/catalogue"
+                className="group text-xs sm:text-sm font-bold text-[#0B5D32] hover:text-[#063D20] inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
 
           {prefersReduced ? (
@@ -173,12 +383,14 @@ export default function HomePage() {
             </div>
           ) : (
             <div
-              className="marquee-3d-stage relative overflow-hidden py-3"
+              className="relative py-3"
               onMouseEnter={() => setCategoryMarqueePaused(true)}
               onMouseLeave={() => setCategoryMarqueePaused(false)}
               onTouchStart={() => setCategoryMarqueePaused(true)}
               onTouchEnd={() => setCategoryMarqueePaused(false)}
               onTouchCancel={() => setCategoryMarqueePaused(false)}
+              onFocus={() => setCategoryMarqueePaused(true)}
+              onBlur={() => setCategoryMarqueePaused(false)}
             >
               <div
                 className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent z-10"
@@ -189,8 +401,19 @@ export default function HomePage() {
                 aria-hidden="true"
               />
               <div
-                style={{ animationPlayState: categoryMarqueePaused ? 'paused' : 'running' }}
-                className="tark-marquee-track-right items-stretch"
+                ref={categoriesRowRef}
+                onMouseDown={handleCategoriesMouseDown}
+                onScroll={handleCategoriesScroll}
+                onClickCapture={(e) => {
+                  if (categoriesSuppressClickRef.current) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    categoriesSuppressClickRef.current = false;
+                  }
+                }}
+                className={`flex flex-nowrap items-stretch overflow-x-auto no-scrollbar select-none py-2 ${
+                  isDraggingCategories ? 'cursor-grabbing' : 'cursor-grab'
+                }`}
               >
                 {(() => {
                   const unitCopies = Math.max(1, Math.ceil(8 / Math.max(1, categories.length)));
@@ -199,6 +422,7 @@ export default function HomePage() {
                     <div key={`${cat._id || cat.slug}-${idx}`} className="flex-shrink-0 pr-3 sm:pr-4">
                       <Link
                         to={`/catalogue/${cat.slug}`}
+                        draggable={false}
                         className="category-3d-card group w-[148px] sm:w-[185px] lg:w-[196px] bg-white rounded-2xl border border-[#063D20]/15 hover:border-[#063D20] active:border-[#063D20] focus-visible:border-[#063D20] hover:ring-2 active:ring-2 focus-visible:ring-2 hover:ring-[#FFD500]/75 active:ring-[#FFD500]/75 focus-visible:ring-[#FFD500]/75 shadow-[0_10px_24px_rgba(6,61,32,0.14)] hover:shadow-[0_22px_40px_rgba(6,61,32,0.26)] active:shadow-[0_22px_40px_rgba(6,61,32,0.26)] overflow-hidden flex flex-col"
                       >
                         <div className="relative aspect-[5/4] w-full bg-white overflow-hidden ring-1 ring-inset ring-black/10">
@@ -207,6 +431,7 @@ export default function HomePage() {
                               src={getPolishedCategoryImage(cat.image)}
                               alt={cat.name}
                               decoding="async"
+                              draggable={false}
                               className="w-full h-full object-cover object-center"
                             />
                           ) : (

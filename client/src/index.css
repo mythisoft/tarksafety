@@ -152,6 +152,15 @@
   transform: translateY(-6px);
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tark-marquee-track,
   .tark-single-rtl-track,
