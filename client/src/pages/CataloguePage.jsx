@@ -700,16 +700,11 @@ export default function CataloguePage() {
                       className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left"
                       aria-hidden="true"
                     />
-                    <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-[#063D20]/10">
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
-                        <h4 className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#063D20]">
-                          Specifications
-                        </h4>
-                      </div>
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E9F5E9] text-[#063D20] border border-[#063D20]/10">
-                        {selectedProduct.specs.length} Details
-                      </span>
+                    <div className="flex items-center gap-2 mb-3.5 pb-2.5 border-b border-[#063D20]/10">
+                      <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
+                      <h4 className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#063D20]">
+                        Specifications
+                      </h4>
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {selectedProduct.specs.map((spec, idx) => (
