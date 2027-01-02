@@ -687,34 +687,37 @@ export default function CataloguePage() {
                   </div>
                 </div>
 
-                {/* Technical Specifications Point-wise */}
+                {/* Specifications Point-wise */}
                 {Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
                       <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
-                        Technical Specifications
+                        Specifications
                       </h4>
                     </div>
-                    <ul className="rounded-2xl border border-[#063D20]/12 overflow-hidden divide-y divide-[#063D20]/10 bg-white">
+                    <ul className="rounded-2xl border border-[#063D20]/12 bg-[#F8FBF8] px-4 py-3.5 space-y-2">
                       {selectedProduct.specs.map((spec, idx) => (
                         <li
                           key={idx}
-                          className="flex items-center justify-between gap-4 px-4 py-3 text-sm odd:bg-[#F8FBF8] even:bg-white"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-5 h-5 rounded-full bg-[#E9F5E9] text-[#063D20] text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
-                              {idx + 1}
-                            </span>
-                            <span className="font-semibold text-slate-700">
-                              {spec.label || spec.value}
-                            </span>
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#179642] mt-2 flex-shrink-0"
+                            aria-hidden="true"
+                          />
+                          <div className="text-slate-700">
+                            {spec.label && spec.value ? (
+                              <>
+                                <span className="font-bold text-[#063D20]">{spec.label}:</span>{' '}
+                                <span className="font-medium text-slate-700">{spec.value}</span>
+                              </>
+                            ) : (
+                              <span className="font-medium text-slate-700">
+                                {spec.label || spec.value}
+                              </span>
+                            )}
                           </div>
-                          {spec.label && spec.value && (
-                            <span className="font-extrabold text-[#063D20] text-right">
-                              {spec.value}
-                            </span>
-                          )}
                         </li>
                       ))}
                     </ul>

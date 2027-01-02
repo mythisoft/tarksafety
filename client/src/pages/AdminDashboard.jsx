@@ -1126,9 +1126,7 @@ export default function AdminDashboard() {
                               key={idx}
                               className="flex items-center gap-2 bg-white rounded-lg border border-slate-200 px-2.5 py-1.5"
                             >
-                              <span className="w-5 h-5 rounded-full bg-[#E9F5E9] text-[#063D20] text-[10px] font-extrabold flex items-center justify-center flex-shrink-0">
-                                {idx + 1}
-                              </span>
+                              <span className="w-2 h-2 rounded-full bg-[#179642] flex-shrink-0" />
                               <input
                                 type="text"
                                 placeholder="Label"
