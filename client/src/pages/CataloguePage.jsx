@@ -539,16 +539,16 @@ export default function CataloguePage() {
       </section>
 
       {/* 3. BOTTOM PROMO STRIP — "Work Safe. Live Better." */}
-      <section ref={promoRef} className="pb-12 sm:pb-14 bg-white overflow-hidden">
+      <section ref={promoRef} className="pb-10 sm:pb-12 bg-white overflow-hidden">
         <motion.div
           style={prefersReduced ? undefined : { y: promoParallaxY, perspective: '1100px' }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
         >
           <motion.div
             initial={
               prefersReduced
                 ? { opacity: 0 }
-                : { opacity: 0, y: 32, rotateX: 10, scale: 0.95 }
+                : { opacity: 0, y: 24, rotateX: 8, scale: 0.96 }
             }
             whileInView={
               prefersReduced
@@ -556,44 +556,38 @@ export default function CataloguePage() {
                 : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
             }
             viewport={{ once: false, amount: 'some' }}
-            transition={{ duration: 0.65, ease: EASE_SMOOTH }}
-            className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#042915] via-[#063D20] to-[#0B5D32] border border-[#FFD500]/30 shadow-[0_22px_50px_-15px_rgba(6,61,32,0.42)] grid grid-cols-1 md:grid-cols-12 min-h-[180px]"
+            transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+            className="group relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#042915] via-[#063D20] to-[#0B5D32] border border-[#FFD500]/30 shadow-[0_16px_40px_-14px_rgba(6,61,32,0.4)] grid grid-cols-1 md:grid-cols-12 items-center"
           >
-            <div className="md:col-span-6 relative h-44 sm:h-52 md:h-auto overflow-hidden">
-              <img
-                src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
-                alt="Industrial safety across facilities"
-                loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#042915]/55 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#063D20]/65 pointer-events-none"
-                aria-hidden="true"
-              />
-              <div
-                className="hidden md:block absolute -top-8 -right-6 w-12 h-[140%] bg-gradient-to-b from-[#FFD500] to-[#e6be00] rotate-[18deg] shadow-xl"
-                aria-hidden="true"
-              />
+            <div className="md:col-span-5 p-2.5 sm:p-3 flex items-center justify-center bg-[#042915]/45">
+              <div className="w-full h-36 sm:h-40 md:h-44 rounded-xl overflow-hidden bg-white/95 p-1 shadow-sm flex items-center justify-center">
+                <img
+                  src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
+                  alt="Industrial safety across facilities"
+                  loading="lazy"
+                  className="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
             </div>
 
-            <div className="md:col-span-6 relative px-6 sm:px-10 py-7 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left overflow-hidden">
+            <div className="md:col-span-7 relative px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left overflow-hidden">
               <div
-                className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-[#FFD500]/12 blur-2xl"
+                className="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-[#FFD500]/12 blur-2xl"
                 aria-hidden="true"
               />
-              <div className="relative z-10 space-y-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.16em]">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+              <div className="relative z-10 space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.15em]">
+                  <ShieldCheck className="w-3 h-3" />
                   <span>Certified PPE Partner</span>
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-white leading-[1.12] tracking-tight">
-                  {cc.promoTitleLine1}
-                  <span className="block text-[#FFD500] mt-0.5">{cc.promoTitleLine2}</span>
+                <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
+                  {cc.promoTitleLine1}{' '}
+                  <span className="block sm:inline text-[#FFD500]">{cc.promoTitleLine2}</span>
                 </h2>
               </div>
               <Link
                 to="/contact"
-                className="group/cta relative z-10 inline-flex items-center gap-2 bg-[#FFD500] hover:bg-[#ffe033] text-[#063D20] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full shadow-[0_8px_22px_rgba(255,213,0,0.3)] hover:shadow-[0_12px_28px_rgba(255,213,0,0.45)] transition-all hover:-translate-y-0.5 flex-shrink-0"
+                className="group/cta relative z-10 inline-flex items-center gap-2 bg-[#FFD500] hover:bg-[#ffe033] text-[#063D20] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-[0_6px_18px_rgba(255,213,0,0.3)] hover:shadow-[0_10px_24px_rgba(255,213,0,0.45)] transition-all hover:-translate-y-0.5 flex-shrink-0"
               >
                 <span>{cc.promoButtonText}</span>
                 <ChevronRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
