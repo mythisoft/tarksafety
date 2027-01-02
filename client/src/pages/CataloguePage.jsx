@@ -548,25 +548,44 @@ export default function CataloguePage() {
             initial={
               prefersReduced
                 ? { opacity: 0 }
-                : { opacity: 0, y: 24, rotateX: 8, scale: 0.96 }
+                : { opacity: 0, y: 36, rotateX: 12, scale: 0.94 }
             }
             whileInView={
               prefersReduced
                 ? { opacity: 1 }
                 : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
             }
-            viewport={{ once: false, amount: 'some' }}
-            transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={
+              prefersReduced
+                ? { duration: 0.3 }
+                : { type: 'spring', stiffness: 120, damping: 18, mass: 0.8 }
+            }
+            style={{ transformOrigin: 'bottom center' }}
             className="group relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#042915] via-[#063D20] to-[#0B5D32] border border-[#FFD500]/30 shadow-[0_16px_40px_-14px_rgba(6,61,32,0.4)] grid grid-cols-1 md:grid-cols-12 items-center"
           >
-            <div className="md:col-span-5 overflow-hidden">
+            <motion.span
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: EASE_SMOOTH }}
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFD500] via-[#179642] to-[#FFD500] origin-left z-20"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -24, scale: 1.06 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE_SMOOTH }}
+              className="md:col-span-5 overflow-hidden"
+            >
               <img
                 src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
                 alt="Industrial safety across facilities"
                 loading="lazy"
                 className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
               />
-            </div>
+            </motion.div>
 
             <div className="md:col-span-7 relative px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left overflow-hidden">
               <div
@@ -574,22 +593,42 @@ export default function CataloguePage() {
                 aria-hidden="true"
               />
               <div className="relative z-10 space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.15em]">
+                <motion.span
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{ duration: 0.4, delay: 0.16, ease: EASE_SMOOTH }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.15em]"
+                >
                   <ShieldCheck className="w-3 h-3" />
                   <span>Certified PPE Partner</span>
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
+                </motion.span>
+                <motion.h2
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: 0.22, ease: EASE_SMOOTH }}
+                  className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight"
+                >
                   {cc.promoTitleLine1}{' '}
                   <span className="block sm:inline text-[#FFD500]">{cc.promoTitleLine2}</span>
-                </h2>
+                </motion.h2>
               </div>
-              <Link
-                to="/contact"
-                className="group/cta relative z-10 inline-flex items-center gap-2 bg-[#FFD500] hover:bg-[#ffe033] text-[#063D20] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-[0_6px_18px_rgba(255,213,0,0.3)] hover:shadow-[0_10px_24px_rgba(255,213,0,0.45)] transition-all hover:-translate-y-0.5 flex-shrink-0"
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, x: 14 }}
+                whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: EASE_SMOOTH }}
+                className="relative z-10 flex-shrink-0"
               >
-                <span>{cc.promoButtonText}</span>
-                <ChevronRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
-              </Link>
+                <Link
+                  to="/contact"
+                  className="group/cta inline-flex items-center gap-2 bg-[#FFD500] hover:bg-[#ffe033] text-[#063D20] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-[0_6px_18px_rgba(255,213,0,0.3)] hover:shadow-[0_10px_24px_rgba(255,213,0,0.45)] transition-all hover:-translate-y-0.5"
+                >
+                  <span>{cc.promoButtonText}</span>
+                  <ChevronRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         </motion.div>
