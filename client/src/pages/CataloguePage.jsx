@@ -675,12 +675,6 @@ export default function CataloguePage() {
                     className="md:col-span-7 flex flex-col justify-between gap-4"
                   >
                     <div>
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <span className="w-1.5 h-3.5 rounded-full bg-[#179642]" aria-hidden="true" />
-                        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D32]">
-                          Description
-                        </h4>
-                      </div>
                       <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed">
                         {selectedProduct.description || selectedProduct.shortDescription}
                       </p>
