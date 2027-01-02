@@ -62,8 +62,22 @@ export default function AdminDashboard() {
   const { refreshPublicData } = useApp();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState('banners');
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      return window.sessionStorage?.getItem('tark_admin_tab') || 'banners';
+    } catch {
+      return 'banners';
+    }
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage?.setItem('tark_admin_tab', activeTab);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [activeTab]);
 
   const [banners, setBanners] = useState([]);
   const [bannerStats, setBannerStats] = useState({ total: 0, active: 0, inactive: 0, scheduled: 0 });

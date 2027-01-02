@@ -2,10 +2,26 @@ const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 let inMemoryToken = null;
 
-export const getStoredToken = () => inMemoryToken;
+export const getStoredToken = () => {
+  if (inMemoryToken) return inMemoryToken;
+  try {
+    return window.sessionStorage?.getItem('tark_token') || null;
+  } catch {
+    return null;
+  }
+};
 
 export const setStoredToken = (token) => {
   inMemoryToken = token || null;
+  try {
+    if (token) {
+      window.sessionStorage?.setItem('tark_token', token);
+    } else {
+      window.sessionStorage?.removeItem('tark_token');
+    }
+  } catch {
+    // Ignore storage access errors
+  }
 };
 
 export const apiRequest = async (endpoint, options = {}) => {

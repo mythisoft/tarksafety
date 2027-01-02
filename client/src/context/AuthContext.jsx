@@ -1,10 +1,21 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { apiRequest, setStoredToken } from '../services/api';
+import { apiRequest, getStoredToken, setStoredToken } from '../services/api';
 
 const AuthContext = createContext(null);
 
+function readSessionUser() {
+  try {
+    const token = getStoredToken();
+    const raw = window.sessionStorage?.getItem('tark_user');
+    if (!token || !raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => readSessionUser());
   const [loading, setLoading] = useState(false);
 
   // Clear any legacy localStorage auth keys on startup
@@ -25,6 +36,11 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ email, password, expectedRole }),
       });
       setStoredToken(res.token);
+      try {
+        window.sessionStorage?.setItem('tark_user', JSON.stringify(res.user));
+      } catch {
+        // Ignore storage access errors
+      }
       setUser(res.user);
       return res.user;
     } finally {
@@ -34,6 +50,12 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     setStoredToken(null);
+    try {
+      window.sessionStorage?.removeItem('tark_user');
+      window.sessionStorage?.removeItem('tark_admin_tab');
+    } catch {
+      // Ignore storage access errors
+    }
     setUser(null);
   };
 
