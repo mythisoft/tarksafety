@@ -232,11 +232,15 @@ export default function AdminDashboard() {
       setProducts(prods);
       setPartners(parts);
       setAboutData(aboutRes);
+      const activeCats = cats.filter((c) => c.isActive !== false);
       setCategories(cats);
       setProdForm((prev) =>
-        !prev.categorySlug || !cats.some((c) => c.slug === prev.categorySlug)
-          ? { ...prev, categorySlug: cats[0]?.slug || '' }
+        !prev.categorySlug || !activeCats.some((c) => c.slug === prev.categorySlug)
+          ? { ...prev, categorySlug: activeCats[0]?.slug || '' }
           : prev
+      );
+      setProductCategoryFilter((prev) =>
+        prev !== 'all' && !cats.some((c) => c.slug === prev) ? 'all' : prev
       );
       setTestimonials(tests);
       setInquiries(inqs);
@@ -894,14 +898,16 @@ export default function AdminDashboard() {
                       onChange={(e) => setProdForm({ ...prodForm, categorySlug: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                     >
-                      {categories.length === 0 ? (
-                        <option value="">No categories yet — create one first</option>
+                      {categories.filter((c) => c.isActive !== false).length === 0 ? (
+                        <option value="">No active categories — create one first</option>
                       ) : (
-                        categories.map((c) => (
-                          <option key={c._id} value={c.slug}>
-                            {c.name}
-                          </option>
-                        ))
+                        categories
+                          .filter((c) => c.isActive !== false)
+                          .map((c) => (
+                            <option key={c._id} value={c.slug}>
+                              {c.name}
+                            </option>
+                          ))
                       )}
                     </select>
 
@@ -1235,7 +1241,7 @@ export default function AdminDashboard() {
                             setEditingProduct(null);
                             setProdForm({
                               name: '',
-                              categorySlug: 'head-protection',
+                              categorySlug: categories.find((c) => c.isActive !== false)?.slug || '',
                               description: '',
                               standards: [],
                               specs: [],
