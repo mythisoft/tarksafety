@@ -619,22 +619,35 @@ export default function CataloguePage() {
               <div className="p-4 sm:p-7 space-y-4 sm:space-y-6 overflow-y-auto">
                 {/* 2-Column Overview: Image + Description & Standards */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-                  <div className="md:col-span-5 h-44 sm:h-52 md:h-60 bg-[#F6FAF6] rounded-xl sm:rounded-2xl border border-[#063D20]/10 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
+                  <motion.div
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, ease: EASE_SMOOTH }}
+                    className="md:col-span-5 h-44 sm:h-52 md:h-60 bg-gradient-to-br from-[#F6FAF6] to-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 ring-1 ring-[#063D20]/5 shadow-xs flex items-center justify-center p-2.5 sm:p-3.5 overflow-hidden"
+                  >
                     {selectedProduct.image && (
                       <img
                         src={getPolishedImage(selectedProduct.image)}
                         alt={selectedProduct.name}
                         decoding="async"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
                       />
                     )}
-                  </div>
+                  </motion.div>
 
-                  <div className="md:col-span-7 flex flex-col justify-between gap-4">
+                  <motion.div
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.06, ease: EASE_SMOOTH }}
+                    className="md:col-span-7 flex flex-col justify-between gap-4"
+                  >
                     <div>
-                      <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D32] mb-1.5">
-                        Product Overview
-                      </h4>
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="w-1.5 h-3.5 rounded-full bg-[#179642]" aria-hidden="true" />
+                        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D32]">
+                          Product Overview
+                        </h4>
+                      </div>
                       <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed">
                         {selectedProduct.description || selectedProduct.shortDescription}
                       </p>
@@ -651,43 +664,74 @@ export default function CataloguePage() {
                           </div>
                           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {selectedProduct.standards.map((s, idx) => (
-                              <li
+                              <motion.li
                                 key={`${s}-${idx}`}
-                                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white text-[#063D20] text-xs font-bold border border-[#063D20]/10 shadow-2xs"
+                                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                  duration: 0.3,
+                                  delay: prefersReduced ? 0 : 0.1 + idx * 0.04,
+                                  ease: EASE_SMOOTH,
+                                }}
+                                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white text-[#063D20] text-xs font-bold border border-[#063D20]/10 shadow-2xs hover:border-[#179642]/45 hover:-translate-y-0.5 transition-all duration-200"
                               >
                                 <CheckCircle2 className="w-4 h-4 text-[#179642] flex-shrink-0" />
                                 <span className="leading-snug">{s}</span>
-                              </li>
+                              </motion.li>
                             ))}
                           </ul>
                         </div>
                       )}
-                  </div>
+                  </motion.div>
                 </div>
 
                 {/* Specifications Point-wise */}
                 {Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 && (
-                  <div className="rounded-2xl border border-[#063D20]/12 bg-gradient-to-br from-[#F8FBF8] to-white p-4 sm:p-5 shadow-2xs">
-                    <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#063D20]/10">
-                      <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
-                        Specifications
-                      </h4>
+                  <motion.div
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: 0.12, ease: EASE_SMOOTH }}
+                    className="relative rounded-2xl border border-[#063D20]/15 bg-gradient-to-br from-[#F4FAF6] via-white to-[#F9FCF9] p-4 sm:p-5 shadow-sm overflow-hidden"
+                  >
+                    <motion.span
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.55, delay: 0.18, ease: EASE_SMOOTH }}
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left"
+                      aria-hidden="true"
+                    />
+                    <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-[#063D20]/10">
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
+                        <h4 className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#063D20]">
+                          Specifications
+                        </h4>
+                      </div>
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E9F5E9] text-[#063D20] border border-[#063D20]/10">
+                        {selectedProduct.specs.length} Details
+                      </span>
                     </div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {selectedProduct.specs.map((spec, idx) => (
-                        <li
+                        <motion.li
                           key={idx}
-                          className="flex items-start gap-2.5 text-[13px] sm:text-sm leading-relaxed"
+                          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.32,
+                            delay: prefersReduced ? 0 : 0.15 + Math.min(idx, 14) * 0.035,
+                            ease: EASE_SMOOTH,
+                          }}
+                          className="flex items-start gap-2.5 rounded-xl bg-white/95 border border-[#063D20]/10 px-3.5 py-2.5 shadow-2xs hover:border-[#FFD500] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-[13px] sm:text-sm leading-relaxed"
                         >
                           <span
-                            className="w-2 h-2 rounded-full bg-[#179642] ring-2 ring-[#179642]/20 mt-2 flex-shrink-0"
+                            className="w-2 h-2 rounded-full bg-[#179642] ring-4 ring-[#179642]/15 mt-2 flex-shrink-0"
                             aria-hidden="true"
                           />
-                          <div className="text-slate-700">
+                          <div className="text-slate-700 min-w-0">
                             {spec.label && spec.value ? (
                               <>
-                                <span className="font-bold text-[#063D20]">{spec.label}:</span>{' '}
+                                <span className="font-extrabold text-[#063D20]">{spec.label}:</span>{' '}
                                 <span className="font-medium text-slate-700">{spec.value}</span>
                               </>
                             ) : (
@@ -696,10 +740,10 @@ export default function CataloguePage() {
                               </span>
                             )}
                           </div>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 )}
               </div>
 
