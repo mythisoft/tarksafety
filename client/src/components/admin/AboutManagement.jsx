@@ -91,6 +91,24 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
     keyRisksText: '',
   });
 
+  const persistIndustries = async (nextIndustries, successMessage) => {
+    const nextForm = { ...form, industries: nextIndustries };
+    setForm(nextForm);
+    setSaving(true);
+    try {
+      await apiRequest('/about', {
+        method: 'PUT',
+        body: JSON.stringify(nextForm),
+      });
+      onToast(successMessage);
+      await onRefresh();
+    } catch (err) {
+      onToast(err.message || 'Failed to save industries');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -622,10 +640,11 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
                   const next = form.industries.map((item, i) =>
                     i === editingIndustryIdx ? { ...item, ...entry } : item
                   );
-                  setForm({ ...form, industries: next });
                   setEditingIndustryIdx(null);
+                  persistIndustries(next, 'Industry updated and saved');
                 } else {
-                  setForm({ ...form, industries: [...form.industries, entry] });
+                  const next = [...form.industries, entry];
+                  persistIndustries(next, 'Industry added and saved');
                 }
 
                 setNewIndustry({
@@ -755,12 +774,10 @@ export default function AboutManagement({ aboutData, onRefresh, onToast }) {
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setForm({
-                        ...form,
-                        industries: form.industries.filter((_, i) => i !== idx),
-                      })
-                    }
+                    onClick={() => {
+                      const next = form.industries.filter((_, i) => i !== idx);
+                      persistIndustries(next, 'Industry deleted');
+                    }}
                     className="p-1 rounded border border-red-200 hover:bg-red-50 text-red-600"
                     title="Remove Industry"
                   >
