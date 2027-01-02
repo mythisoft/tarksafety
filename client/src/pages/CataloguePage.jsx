@@ -689,21 +689,21 @@ export default function CataloguePage() {
 
                 {/* Specifications Point-wise */}
                 {Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 && (
-                  <div>
-                    <div className="flex items-center gap-2 mb-2.5">
+                  <div className="rounded-2xl border border-[#063D20]/12 bg-gradient-to-br from-[#F8FBF8] to-white p-4 sm:p-5 shadow-2xs">
+                    <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#063D20]/10">
                       <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#063D20]">
                         Specifications
                       </h4>
                     </div>
-                    <ul className="rounded-2xl border border-[#063D20]/12 bg-[#F8FBF8] px-4 py-3.5 space-y-2">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                       {selectedProduct.specs.map((spec, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed"
+                          className="flex items-start gap-2.5 text-[13px] sm:text-sm leading-relaxed"
                         >
                           <span
-                            className="w-1.5 h-1.5 rounded-full bg-[#179642] mt-2 flex-shrink-0"
+                            className="w-2 h-2 rounded-full bg-[#179642] ring-2 ring-[#179642]/20 mt-2 flex-shrink-0"
                             aria-hidden="true"
                           />
                           <div className="text-slate-700">
