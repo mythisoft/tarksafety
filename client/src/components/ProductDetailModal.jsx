@@ -156,45 +156,47 @@ export default function ProductDetailModal({ product, onClose }) {
                   <motion.div
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.12, ease: EASE_SMOOTH }}
-                    className="relative rounded-2xl border border-[#063D20]/15 bg-gradient-to-br from-[#F4FAF6] via-white to-[#F9FCF9] p-4 sm:p-5 shadow-sm overflow-hidden"
+                    transition={{ duration: 0.4, delay: 0.1, ease: EASE_SMOOTH }}
+                    className="relative rounded-2xl border border-[#063D20]/15 bg-white shadow-sm overflow-hidden"
                   >
                     <motion.span
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.55, delay: 0.18, ease: EASE_SMOOTH }}
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left"
+                      transition={{ duration: 0.5, delay: 0.15, ease: EASE_SMOOTH }}
+                      className="block h-1 w-full bg-gradient-to-r from-[#063D20] via-[#179642] to-[#FFD500] origin-left"
                       aria-hidden="true"
                     />
-                    <div className="flex items-center gap-2 mb-3.5 pb-2.5 border-b border-[#063D20]/10">
+                    <div className="px-4 sm:px-5 py-3 bg-[#F6FAF7] border-b border-[#063D20]/10 flex items-center gap-2">
                       <span className="w-1.5 h-4 rounded-full bg-[#FFD500]" aria-hidden="true" />
                       <h4 className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#063D20]">
                         Specifications
                       </h4>
                     </div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                    <ul className="divide-y divide-[#063D20]/8">
                       {product.specs.map((spec, idx) => (
                         <motion.li
                           key={idx}
-                          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
+                          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -8 }}
+                          animate={{ opacity: 1, x: 0 }}
                           transition={{
-                            duration: 0.32,
-                            delay: prefersReduced ? 0 : 0.15 + Math.min(idx, 14) * 0.035,
+                            duration: 0.28,
+                            delay: prefersReduced ? 0 : 0.12 + Math.min(idx, 14) * 0.03,
                             ease: EASE_SMOOTH,
                           }}
-                          className="flex items-start gap-2.5 rounded-xl bg-white/95 border border-[#063D20]/10 px-3.5 py-2.5 shadow-2xs hover:border-[#FFD500] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-[13px] sm:text-sm leading-relaxed"
+                          className="flex items-start gap-3 px-4 sm:px-5 py-2.5 sm:py-3 odd:bg-white even:bg-[#F9FCFA] hover:bg-[#F0F8F2] transition-colors text-[13px] sm:text-sm leading-relaxed"
                         >
                           <span
-                            className="w-2 h-2 rounded-full bg-[#179642] ring-4 ring-[#179642]/15 mt-2 flex-shrink-0"
+                            className="w-2 h-2 rounded-full bg-[#179642] ring-4 ring-[#179642]/12 mt-2 flex-shrink-0"
                             aria-hidden="true"
                           />
-                          <div className="text-slate-700 min-w-0">
+                          <div className="min-w-0 flex-1">
                             {spec.label && spec.value ? (
-                              <>
-                                <span className="font-extrabold text-[#063D20]">{spec.label}:</span>{' '}
+                              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+                                <span className="font-extrabold text-[#063D20] sm:min-w-[175px] flex-shrink-0">
+                                  {spec.label}:
+                                </span>
                                 <span className="font-medium text-slate-700">{spec.value}</span>
-                              </>
+                              </div>
                             ) : (
                               <span className="font-medium text-slate-700">
                                 {spec.label || spec.value}
