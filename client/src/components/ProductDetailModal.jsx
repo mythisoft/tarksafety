@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CheckCircle2, ChevronRight, ShieldCheck, X, ZoomIn } from 'lucide-react';
@@ -19,6 +20,8 @@ export default function ProductDetailModal({ product, onClose }) {
 
   useEffect(() => {
     if (!product) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (fullImageOpen) setFullImageOpen(false);
@@ -26,10 +29,13 @@ export default function ProductDetailModal({ product, onClose }) {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [product, fullImageOpen, onClose]);
 
-  return (
+  const modalContent = (
     <>
       <AnimatePresence>
         {product && (
@@ -38,7 +44,7 @@ export default function ProductDetailModal({ product, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-white flex flex-col w-screen h-dvh overflow-hidden"
+            className="fixed inset-0 z-[100] bg-white flex flex-col w-screen h-dvh overflow-hidden"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
@@ -251,7 +257,7 @@ export default function ProductDetailModal({ product, onClose }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setFullImageOpen(false)}
-            className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 cursor-zoom-out"
+            className="fixed inset-0 z-[110] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 cursor-zoom-out"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
@@ -283,4 +289,7 @@ export default function ProductDetailModal({ product, onClose }) {
       </AnimatePresence>
     </>
   );
+
+  if (typeof document === 'undefined') return modalContent;
+  return createPortal(modalContent, document.body);
 }
