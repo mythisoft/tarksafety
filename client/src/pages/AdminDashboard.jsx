@@ -558,9 +558,9 @@ export default function AdminDashboard() {
   };
 
   const handleDeleteCategory = async (id) => {
-    if (!window.confirm('Delete this category?')) return;
-    await apiRequest(`/categories/${id}`, { method: 'DELETE' });
-    showToast('Category deleted');
+    if (!window.confirm('Delete this category and all products in it?')) return;
+    const res = await apiRequest(`/categories/${id}`, { method: 'DELETE' });
+    showToast(res?.message || 'Category and its products deleted');
     await loadAll();
     refreshPublicData();
   };

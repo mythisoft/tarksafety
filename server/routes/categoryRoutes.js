@@ -76,7 +76,13 @@ router.delete('/:id', protect, requireRole('admin'), async (req, res) => {
     const { id } = req.params;
     const deleted = await Category.findByIdAndDelete(id);
     if (!deleted) return res.status(404).json({ message: 'Category not found' });
-    return res.json({ message: 'Category deleted' });
+    const productResult = await Product.deleteMany({
+      $or: [{ category: deleted._id }, { categorySlug: deleted.slug }],
+    });
+    return res.json({
+      message: 'Category and its products deleted',
+      deletedProductsCount: productResult.deletedCount || 0,
+    });
   } catch (err) {
     return res.status(500).json({ message: 'Failed to delete category', error: err.message });
   }
