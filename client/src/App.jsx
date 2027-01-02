@@ -15,10 +15,11 @@ import AdminDashboard from './pages/AdminDashboard';
 import StaffPortal from './pages/StaffPortal';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash, state } = useLocation();
   useEffect(() => {
+    if (hash === '#products' || state?.scrollToProducts) return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+  }, [pathname, hash, state]);
   return null;
 }
 

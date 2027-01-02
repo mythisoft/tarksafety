@@ -15,8 +15,10 @@ export default function Navbar() {
     .sort((a, b) => (a.order || 0) - (b.order || 0));
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+  const mobileDropdownRef = useRef(null);
   const location = useLocation();
 
   const hasBanner =
@@ -25,6 +27,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setDropdownOpen(false);
+    setMobileDropdownOpen(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
@@ -39,10 +42,62 @@ export default function Navbar() {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
       }
+      if (mobileDropdownRef.current && !mobileDropdownRef.current.contains(e.target)) {
+        setMobileDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
+
+  const renderCategoryDropdownPanel = (basePath, maxHeightClass = 'max-h-80') => (
+    <div className="bg-white/98 backdrop-blur-xl rounded-2xl shadow-[0_22px_50px_rgba(6,61,32,0.18)] border border-[#063D20]/12 overflow-hidden">
+      <Link
+        to={basePath}
+        onClick={() => {
+          setDropdownOpen(false);
+          setMobileDropdownOpen(false);
+        }}
+        className="flex items-center justify-between px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FFD500] bg-gradient-to-r from-[#063D20] to-[#0B5D32] hover:brightness-110 transition-all"
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" />
+          All Safety Categories
+        </span>
+        <span>→</span>
+      </Link>
+      <div className={`py-1.5 ${maxHeightClass} overflow-y-auto divide-y divide-slate-100/80`}>
+        {categories.map((cat) => (
+          <Link
+            key={cat._id || cat.slug}
+            to={`/catalogue/${cat.slug}#products`}
+            state={{ scrollToProducts: true }}
+            onClick={() => {
+              setDropdownOpen(false);
+              setMobileDropdownOpen(false);
+            }}
+            className="group flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#F3F8F4] hover:text-[#063D20] transition-colors"
+          >
+            <span className="inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFD500] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <span className="transition-transform duration-150 group-hover:translate-x-0.5">
+                {cat.name}
+              </span>
+            </span>
+            <span className="text-xs text-[#0B5D32] font-bold opacity-60 group-hover:opacity-100 transition-opacity">
+              →
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
+  const mobileDropdownItem = navItems.find((item) => item.isDropdown);
 
   const whatsappHref = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappGreeting);
 
@@ -138,37 +193,7 @@ export default function Navbar() {
                           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute left-0 top-full pt-2.5 w-76 z-50"
                         >
-                          <div className="bg-white/98 backdrop-blur-xl rounded-2xl shadow-[0_22px_50px_rgba(6,61,32,0.18)] border border-[#063D20]/12 overflow-hidden">
-                            <Link
-                              to={item.path}
-                              className="flex items-center justify-between px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FFD500] bg-gradient-to-r from-[#063D20] to-[#0B5D32] hover:brightness-110 transition-all"
-                            >
-                              <span className="inline-flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5" />
-                                All Safety Categories
-                              </span>
-                              <span>→</span>
-                            </Link>
-                            <div className="py-1.5 max-h-80 overflow-y-auto divide-y divide-slate-100/80">
-                              {categories.map((cat) => (
-                                <Link
-                                  key={cat._id || cat.slug}
-                                  to={`/catalogue/${cat.slug}`}
-                                  className="group flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#F3F8F4] hover:text-[#063D20] transition-colors"
-                                >
-                                  <span className="inline-flex items-center gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFD500] opacity-0 group-hover:opacity-100 transition-opacity" />
-                                    <span className="transition-transform duration-150 group-hover:translate-x-0.5">
-                                      {cat.name}
-                                    </span>
-                                  </span>
-                                  <span className="text-xs text-[#0B5D32] font-bold opacity-60 group-hover:opacity-100 transition-opacity">
-                                    →
-                                  </span>
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
+                          {renderCategoryDropdownPanel(item.path)}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -230,56 +255,100 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Visible Luxury Navigation Strip (Names directly visible, no 3-line menu) */}
-      <nav
-        className={`lg:hidden px-3 py-2 flex items-center gap-1.5 overflow-x-auto ${
-          hasBanner
-            ? 'border-t border-white/15 bg-black/20 backdrop-blur-md'
-            : 'border-t border-[#063D20]/10 bg-[#F4F8F5]/95'
-        }`}
-        aria-label="Mobile Navigation"
-      >
-        {navItems.map((item) => {
-          const isExternal = /^https?:\/\//i.test(item.path);
-          if (isExternal) {
+      <div className="lg:hidden relative" ref={mobileDropdownRef}>
+        <nav
+          className={`px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar ${
+            hasBanner
+              ? 'border-t border-white/15 bg-black/20 backdrop-blur-md'
+              : 'border-t border-[#063D20]/10 bg-[#F4F8F5]/95'
+          }`}
+          aria-label="Mobile Navigation"
+        >
+          {navItems.map((item) => {
+            const isExternal = /^https?:\/\//i.test(item.path);
+            if (item.isDropdown) {
+              const isCatActive = location.pathname.startsWith(item.path);
+              return (
+                <button
+                  key={item.id || item.path}
+                  type="button"
+                  onClick={() => setMobileDropdownOpen((prev) => !prev)}
+                  aria-expanded={mobileDropdownOpen}
+                  className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all flex-shrink-0 ${
+                    hasBanner
+                      ? isCatActive || mobileDropdownOpen
+                        ? 'bg-[#FFD500] text-[#063D20] shadow-sm'
+                        : 'text-white bg-white/12 border border-white/25 hover:bg-white/25'
+                      : isCatActive || mobileDropdownOpen
+                        ? 'bg-gradient-to-r from-[#063D20] to-[#0B5D32] text-[#FFD500] shadow-sm ring-1 ring-[#FFD500]/40'
+                        : 'text-[#063D20] bg-white border border-[#063D20]/12 shadow-2xs hover:bg-[#E9F5E9]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      mobileDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              );
+            }
+
+            if (isExternal) {
+              return (
+                <a
+                  key={item.id || item.path}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all flex-shrink-0 ${
+                    hasBanner
+                      ? 'text-white bg-white/12 border border-white/25 hover:bg-white/25'
+                      : 'text-[#063D20] bg-white border border-[#063D20]/12 shadow-2xs hover:bg-[#E9F5E9]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
             return (
-              <a
+              <NavLink
                 key={item.id || item.path}
-                href={item.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all flex-shrink-0 ${
-                  hasBanner
-                    ? 'text-white bg-white/12 border border-white/25 hover:bg-white/25'
-                    : 'text-[#063D20] bg-white border border-[#063D20]/12 shadow-2xs hover:bg-[#E9F5E9]'
-                }`}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all flex-shrink-0 ${
+                    hasBanner
+                      ? isActive
+                        ? 'bg-[#FFD500] text-[#063D20] shadow-sm'
+                        : 'text-white bg-white/12 border border-white/25 hover:bg-white/25'
+                      : isActive
+                        ? 'bg-gradient-to-r from-[#063D20] to-[#0B5D32] text-[#FFD500] shadow-sm ring-1 ring-[#FFD500]/40'
+                        : 'text-[#063D20] bg-white border border-[#063D20]/12 shadow-2xs hover:bg-[#E9F5E9]'
+                  }`
+                }
               >
                 {item.label}
-              </a>
+              </NavLink>
             );
-          }
+          })}
+        </nav>
 
-          return (
-            <NavLink
-              key={item.id || item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                `px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all flex-shrink-0 ${
-                  hasBanner
-                    ? isActive
-                      ? 'bg-[#FFD500] text-[#063D20] shadow-sm'
-                      : 'text-white bg-white/12 border border-white/25 hover:bg-white/25'
-                    : isActive
-                      ? 'bg-gradient-to-r from-[#063D20] to-[#0B5D32] text-[#FFD500] shadow-sm ring-1 ring-[#FFD500]/40'
-                      : 'text-[#063D20] bg-white border border-[#063D20]/12 shadow-2xs hover:bg-[#E9F5E9]'
-                }`
-              }
+        <AnimatePresence>
+          {mobileDropdownOpen && mobileDropdownItem && (
+            <motion.div
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-3 top-full pt-2 z-50"
             >
-              {item.label}
-            </NavLink>
-          );
-        })}
-      </nav>
+              {renderCategoryDropdownPanel(mobileDropdownItem.path, 'max-h-[58vh]')}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   CheckCircle2,
@@ -76,6 +76,7 @@ function useInViewOnce(threshold = 0.1, dep = null) {
 export default function CataloguePage() {
   const { categorySlug } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { categories, settings } = useApp();
   const prefersReduced = useReducedMotion();
 
@@ -83,6 +84,7 @@ export default function CataloguePage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const productsSectionRef = useRef(null);
 
   const activeCategory = categorySlug || 'all';
   const showCategoryShowcase = activeCategory === 'all' && !search.trim();
@@ -98,6 +100,17 @@ export default function CataloguePage() {
   useEffect(() => {
     document.title = 'Product Catalogue | TARK SAFETY';
   }, []);
+
+  useEffect(() => {
+    if (location.hash !== '#products' && !location.state?.scrollToProducts) return;
+    const timer = setTimeout(() => {
+      productsSectionRef.current?.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [categorySlug, location.hash, location.state, location.key, prefersReduced]);
 
   useEffect(() => {
     let ignore = false;
@@ -243,7 +256,11 @@ export default function CataloguePage() {
             </motion.aside>
 
             {/* RIGHT CONTENT — Search Bar + Category Cards + Products Grid */}
-            <div className="lg:col-span-9 space-y-6 sm:space-y-8 min-w-0">
+            <div
+              id="products"
+              ref={productsSectionRef}
+              className="lg:col-span-9 space-y-6 sm:space-y-8 min-w-0 scroll-mt-32 lg:scroll-mt-24"
+            >
               {/* Top Bar: Breadcrumb + Active Heading + Search */}
               <motion.div
                 initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16, rotateX: 8 }}
