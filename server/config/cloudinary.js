@@ -46,12 +46,22 @@ export const uploadImageAsset = async (file, subFolder = 'banners') => {
   };
 };
 
-export const deleteImageAsset = async (imageObj) => {
-  if (!imageObj || !imageObj.publicId) return;
+export const extractCloudinaryPublicId = (url = '') => {
+  if (typeof url !== 'string' || !url.includes('res.cloudinary.com')) return '';
+  const match = url.match(/\/upload\/(?:v\d+\/)?(.+?)\.[a-z0-9]+(?:\?.*)?$/i);
+  return match ? match[1] : '';
+};
+
+export const deleteImageAsset = async (imageObjOrUrl) => {
+  const publicId =
+    typeof imageObjOrUrl === 'string'
+      ? extractCloudinaryPublicId(imageObjOrUrl)
+      : imageObjOrUrl?.publicId || extractCloudinaryPublicId(imageObjOrUrl?.url || '');
+  if (!publicId) return;
 
   if (isCloudinaryConfigured()) {
     ensureCloudinaryConfigured();
-    await cloudinary.uploader.destroy(imageObj.publicId).catch(() => {});
+    await cloudinary.uploader.destroy(publicId).catch(() => {});
   }
 };
 

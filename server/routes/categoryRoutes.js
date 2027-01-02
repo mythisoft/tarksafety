@@ -2,6 +2,7 @@ import express from 'express';
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
 import { protect, requireRole } from '../middleware/auth.js';
+import { deleteImageAsset } from '../config/cloudinary.js';
 
 const router = express.Router();
 
@@ -60,6 +61,9 @@ router.put('/:id', protect, requireRole('admin'), async (req, res) => {
     const existing = await Category.findById(id);
     if (!existing) return res.status(404).json({ message: 'Category not found' });
     const updated = await Category.findByIdAndUpdate(id, updates, { new: true });
+    if (updates.image !== undefined && existing.image && updates.image !== existing.image) {
+      await deleteImageAsset(existing.image);
+    }
     await Product.updateMany(
       { $or: [{ category: updated._id }, { categorySlug: existing.slug }] },
       { category: updated._id, categorySlug: updated.slug, categoryName: updated.name }
@@ -76,9 +80,15 @@ router.delete('/:id', protect, requireRole('admin'), async (req, res) => {
     const { id } = req.params;
     const deleted = await Category.findByIdAndDelete(id);
     if (!deleted) return res.status(404).json({ message: 'Category not found' });
-    const productResult = await Product.deleteMany({
+    const categoryFilter = {
       $or: [{ category: deleted._id }, { categorySlug: deleted.slug }],
-    });
+    };
+    const productsToDelete = await Product.find(categoryFilter).select('image').lean();
+    const productResult = await Product.deleteMany(categoryFilter);
+    await Promise.all([
+      deleteImageAsset(deleted.image),
+      ...productsToDelete.map((p) => deleteImageAsset(p.image)),
+    ]);
     return res.json({
       message: 'Category and its products deleted',
       deletedProductsCount: productResult.deletedCount || 0,

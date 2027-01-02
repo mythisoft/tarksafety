@@ -2,6 +2,7 @@ import express from 'express';
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import { protect, requireRole } from '../middleware/auth.js';
+import { deleteImageAsset } from '../config/cloudinary.js';
 
 const router = express.Router();
 
@@ -123,8 +124,12 @@ router.put('/:id', protect, requireRole('admin'), async (req, res) => {
         updates.categoryName = cat.name;
       }
     }
+    const existing = await Product.findById(id);
+    if (!existing) return res.status(404).json({ message: 'Product not found' });
     const updated = await Product.findByIdAndUpdate(id, updates, { new: true });
-    if (!updated) return res.status(404).json({ message: 'Product not found' });
+    if (updates.image !== undefined && existing.image && updates.image !== existing.image) {
+      await deleteImageAsset(existing.image);
+    }
     return res.json(updated);
   } catch (err) {
     return res.status(500).json({ message: 'Failed to update product', error: err.message });
@@ -137,6 +142,7 @@ router.delete('/:id', protect, requireRole('admin'), async (req, res) => {
     const { id } = req.params;
     const deleted = await Product.findByIdAndDelete(id);
     if (!deleted) return res.status(404).json({ message: 'Product not found' });
+    await deleteImageAsset(deleted.image);
     return res.json({ message: 'Product deleted' });
   } catch (err) {
     return res.status(500).json({ message: 'Failed to delete product', error: err.message });
