@@ -14,6 +14,7 @@ import {
   Shirt,
   Wind,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../services/api';
@@ -81,6 +82,20 @@ export default function CataloguePage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [fullImageOpen, setFullImageOpen] = useState(false);
+
+  useEffect(() => {
+    setFullImageOpen(false);
+  }, [selectedProduct]);
+
+  useEffect(() => {
+    if (!fullImageOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setFullImageOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullImageOpen]);
 
   const activeCategory = categorySlug || 'all';
   const showCategoryShowcase = activeCategory === 'all' && !search.trim();
@@ -623,15 +638,33 @@ export default function CataloguePage() {
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.4, ease: EASE_SMOOTH }}
-                    className="md:col-span-5 h-44 sm:h-52 md:h-60 bg-gradient-to-br from-[#F6FAF6] to-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 ring-1 ring-[#063D20]/5 shadow-xs flex items-center justify-center p-2.5 sm:p-3.5 overflow-hidden"
+                    onClick={() => selectedProduct.image && setFullImageOpen(true)}
+                    role={selectedProduct.image ? 'button' : undefined}
+                    tabIndex={selectedProduct.image ? 0 : undefined}
+                    onKeyDown={(e) => {
+                      if (selectedProduct.image && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setFullImageOpen(true);
+                      }
+                    }}
+                    aria-label={selectedProduct.image ? `View full image of ${selectedProduct.name}` : undefined}
+                    className={`group relative md:col-span-5 h-44 sm:h-52 md:h-60 bg-gradient-to-br from-[#F6FAF6] to-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 ring-1 ring-[#063D20]/5 shadow-xs flex items-center justify-center p-2.5 sm:p-3.5 overflow-hidden ${
+                      selectedProduct.image ? 'cursor-zoom-in hover:border-[#FFD500]' : ''
+                    }`}
                   >
                     {selectedProduct.image && (
-                      <img
-                        src={getPolishedImage(selectedProduct.image)}
-                        alt={selectedProduct.name}
-                        decoding="async"
-                        className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
-                      />
+                      <>
+                        <img
+                          src={getPolishedImage(selectedProduct.image)}
+                          alt={selectedProduct.name}
+                          decoding="async"
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#063D20]/85 text-white text-[10px] font-bold shadow-sm opacity-90 group-hover:opacity-100 group-hover:bg-[#063D20] transition-all">
+                          <ZoomIn className="w-3 h-3 text-[#FFD500]" />
+                          <span>Full View</span>
+                        </span>
+                      </>
                     )}
                   </motion.div>
 
@@ -763,6 +796,46 @@ export default function CataloguePage() {
                   <span>Request Product Sheet</span>
                   <ChevronRight className="w-4 h-4" />
                 </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Full-Size Product Image Lightbox */}
+      <AnimatePresence>
+        {fullImageOpen && selectedProduct?.image && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setFullImageOpen(false)}
+            className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 cursor-zoom-out"
+          >
+            <motion.div
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-[94vw] max-h-[90vh] bg-white rounded-2xl p-2 sm:p-4 shadow-2xl border border-white/20 cursor-default flex flex-col items-center"
+            >
+              <button
+                type="button"
+                onClick={() => setFullImageOpen(false)}
+                aria-label="Close full image"
+                className="absolute -top-3 -right-3 sm:top-3 sm:right-3 z-10 w-9 h-9 rounded-full bg-[#063D20] hover:bg-[#FFD500] text-white hover:text-[#063D20] border-2 border-white shadow-lg flex items-center justify-center transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <img
+                src={getPolishedImage(selectedProduct.image)}
+                alt={selectedProduct.name}
+                className="max-w-[88vw] max-h-[78vh] w-auto h-auto object-contain rounded-xl"
+              />
+              <div className="mt-2.5 px-3 py-1 text-xs sm:text-sm font-extrabold text-[#063D20] text-center">
+                {selectedProduct.name}
               </div>
             </motion.div>
           </motion.div>
