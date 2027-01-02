@@ -262,9 +262,14 @@ export const DEFAULT_CATALOGUE_CONTENT = {
   sidebarTitle: 'Categories',
   showcaseHeading: 'Safety Product Categories',
   showcaseSubtitle: 'Select a category or browse our full range of certified PPE below.',
+  promoEnabled: true,
+  promoBadgeText: 'Certified PPE Partner',
   promoTitleLine1: 'Work Safe.',
   promoTitleLine2: 'Live Better.',
   promoButtonText: 'Enquire Now',
+  promoButtonUrl: '/contact',
+  promoImage:
+    'https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg',
 };
 
 export const DEFAULT_CONTACT_CONTENT = {

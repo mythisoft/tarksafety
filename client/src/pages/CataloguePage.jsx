@@ -526,6 +526,7 @@ export default function CataloguePage() {
       </section>
 
       {/* 3. BOTTOM PROMO STRIP — "Work Safe. Live Better." */}
+      {cc.promoEnabled !== false && (
       <section ref={promoRef} className="pb-10 sm:pb-12 bg-white overflow-hidden">
         <motion.div
           style={prefersReduced ? undefined : { y: promoParallaxY, perspective: '1100px' }}
@@ -559,37 +560,41 @@ export default function CataloguePage() {
               className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFD500] via-[#179642] to-[#FFD500] origin-left z-20"
               aria-hidden="true"
             />
-            <motion.div
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -24, scale: 1.06 }}
-              whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: EASE_SMOOTH }}
-              className="md:col-span-5 overflow-hidden"
-            >
-              <img
-                src="https://res.cloudinary.com/wddrzm8l/image/upload/v1798614028/tark-safety/assets/z9r0f03rx8e6oyr6xub8.jpg"
-                alt="Industrial safety across facilities"
-                loading="lazy"
-                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </motion.div>
+            {(cc.promoImage || DEFAULT_CATALOGUE_CONTENT.promoImage) && (
+              <motion.div
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -24, scale: 1.06 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: EASE_SMOOTH }}
+                className="md:col-span-5 overflow-hidden"
+              >
+                <img
+                  src={cc.promoImage || DEFAULT_CATALOGUE_CONTENT.promoImage}
+                  alt={`${cc.promoTitleLine1} ${cc.promoTitleLine2}`}
+                  loading="lazy"
+                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </motion.div>
+            )}
 
-            <div className="md:col-span-7 relative px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left overflow-hidden">
+            <div className={`${(cc.promoImage || DEFAULT_CATALOGUE_CONTENT.promoImage) ? 'md:col-span-7' : 'md:col-span-12'} relative px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left overflow-hidden`}>
               <div
                 className="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-[#FFD500]/12 blur-2xl"
                 aria-hidden="true"
               />
               <div className="relative z-10 space-y-1.5">
-                <motion.span
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.25 }}
-                  transition={{ duration: 0.4, delay: 0.16, ease: EASE_SMOOTH }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.15em]"
-                >
-                  <ShieldCheck className="w-3 h-3" />
-                  <span>Certified PPE Partner</span>
-                </motion.span>
+                {(cc.promoBadgeText || DEFAULT_CATALOGUE_CONTENT.promoBadgeText) && (
+                  <motion.span
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 0.4, delay: 0.16, ease: EASE_SMOOTH }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FFD500]/35 text-[#FFD500] text-[10px] font-extrabold uppercase tracking-[0.15em]"
+                  >
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>{cc.promoBadgeText || DEFAULT_CATALOGUE_CONTENT.promoBadgeText}</span>
+                  </motion.span>
+                )}
                 <motion.h2
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -609,7 +614,7 @@ export default function CataloguePage() {
                 className="relative z-10 flex-shrink-0"
               >
                 <Link
-                  to="/contact"
+                  to={cc.promoButtonUrl || '/contact'}
                   className="group/cta inline-flex items-center gap-2 bg-[#FFD500] hover:bg-[#ffe033] text-[#063D20] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-[0_6px_18px_rgba(255,213,0,0.3)] hover:shadow-[0_10px_24px_rgba(255,213,0,0.45)] transition-all hover:-translate-y-0.5"
                 >
                   <span>{cc.promoButtonText}</span>
@@ -620,6 +625,7 @@ export default function CataloguePage() {
           </motion.div>
         </motion.div>
       </section>
+      )}
 
       {/* Product Specifications Modal */}
       <ProductDetailModal

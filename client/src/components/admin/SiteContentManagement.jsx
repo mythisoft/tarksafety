@@ -2178,6 +2178,54 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
               />
             </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">
+                Bottom Promo Badge Text
+              </label>
+              <input
+                type="text"
+                value={catalogueContent.promoBadgeText ?? DEFAULT_CATALOGUE_CONTENT.promoBadgeText}
+                onChange={(e) =>
+                  setCatalogueContent({ ...catalogueContent, promoBadgeText: e.target.value })
+                }
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">
+                Bottom Promo Button Link
+              </label>
+              <input
+                type="text"
+                placeholder="/contact"
+                value={catalogueContent.promoButtonUrl ?? DEFAULT_CATALOGUE_CONTENT.promoButtonUrl}
+                onChange={(e) =>
+                  setCatalogueContent({ ...catalogueContent, promoButtonUrl: e.target.value })
+                }
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <ImageUploadField
+                label="Bottom Promo Card Image (Recommended: 1200 x 675 px, 16:9)"
+                value={catalogueContent.promoImage ?? DEFAULT_CATALOGUE_CONTENT.promoImage}
+                maxWidth={1200}
+                placeholder="https://res.cloudinary.com/..."
+                onChange={(url) => setCatalogueContent({ ...catalogueContent, promoImage: url })}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="inline-flex items-center gap-2 text-xs font-bold text-[#063D20]">
+                <input
+                  type="checkbox"
+                  checked={catalogueContent.promoEnabled !== false}
+                  onChange={(e) =>
+                    setCatalogueContent({ ...catalogueContent, promoEnabled: e.target.checked })
+                  }
+                />
+                Show &ldquo;Work Safe. Live Better.&rdquo; Promo Card on Catalogue Page
+              </label>
+            </div>
           </div>
 
           <button
