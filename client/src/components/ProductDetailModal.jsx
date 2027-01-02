@@ -38,40 +38,41 @@ export default function ProductDetailModal({ product, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
-            onClick={onClose}
+            className="fixed inset-0 z-50 bg-white flex flex-col w-screen h-dvh overflow-hidden"
           >
             <motion.div
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.25, ease: EASE_SMOOTH }}
-              className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
-              onClick={(e) => e.stopPropagation()}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="bg-white w-full h-full overflow-hidden flex flex-col"
             >
               {/* Modal Header */}
-              <div className="bg-[#063D20] px-4 py-3.5 sm:px-7 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 border-b-4 border-[#FFD500]">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFD500] text-[#063D20]">
-                    <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    {product.categoryName || product.categorySlug}
-                  </span>
-                  <h3 className="text-base sm:text-2xl font-extrabold text-white mt-1.5 sm:mt-2 leading-snug">
-                    {product.name}
-                  </h3>
+              <div className="bg-[#063D20] px-4 py-3.5 sm:px-8 sm:py-5 border-b-4 border-[#FFD500]">
+                <div className="max-w-6xl mx-auto flex items-start justify-between gap-3 sm:gap-4">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFD500] text-[#063D20]">
+                      <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      {product.categoryName || product.categorySlug}
+                    </span>
+                    <h3 className="text-base sm:text-2xl font-extrabold text-white mt-1.5 sm:mt-2 leading-snug">
+                      {product.name}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="p-2 rounded-full bg-white/15 hover:bg-[#FFD500] text-white hover:text-[#063D20] transition-colors flex-shrink-0"
+                    aria-label="Close modal"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="p-1.5 sm:p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors flex-shrink-0"
-                  aria-label="Close modal"
-                >
-                  <X className="w-5 h-5" />
-                </button>
               </div>
 
               {/* Scrollable Modal Body */}
-              <div className="p-4 sm:p-7 space-y-4 sm:space-y-6 overflow-y-auto">
+              <div className="flex-1 overflow-y-auto">
+                <div className="max-w-6xl mx-auto p-4 sm:p-8 space-y-5 sm:space-y-7">
                 {/* 2-Column Overview: Image + Description & Standards */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
                   <motion.div
@@ -208,10 +209,12 @@ export default function ProductDetailModal({ product, onClose }) {
                     </ul>
                   </motion.div>
                 )}
+                </div>
               </div>
 
               {/* Sticky Action Footer */}
-              <div className="px-4 sm:px-7 py-3.5 sm:py-4 bg-[#F8FBF8] border-t border-[#063D20]/10 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+              <div className="px-4 sm:px-8 py-3.5 sm:py-4 bg-[#F8FBF8] border-t border-[#063D20]/10">
+                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                 <a
                   href={buildWhatsAppUrl(
                     settings.whatsappNumber,
@@ -232,6 +235,7 @@ export default function ProductDetailModal({ product, onClose }) {
                   <span>Request Product Sheet</span>
                   <ChevronRight className="w-4 h-4" />
                 </Link>
+                </div>
               </div>
             </motion.div>
           </motion.div>
