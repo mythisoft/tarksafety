@@ -605,6 +605,17 @@ export default function CataloguePage() {
                   {cc.promoTitleLine1}{' '}
                   <span className="block sm:inline text-[#FFD500]">{cc.promoTitleLine2}</span>
                 </motion.h2>
+                {(cc.promoSubtitle || DEFAULT_CATALOGUE_CONTENT.promoSubtitle) && (
+                  <motion.p
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 0.45, delay: 0.26, ease: EASE_SMOOTH }}
+                    className="text-xs sm:text-[13px] text-emerald-100/90 max-w-md leading-relaxed"
+                  >
+                    {cc.promoSubtitle || DEFAULT_CATALOGUE_CONTENT.promoSubtitle}
+                  </motion.p>
+                )}
               </div>
               <motion.div
                 initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, x: 14 }}

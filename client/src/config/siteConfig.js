@@ -266,6 +266,7 @@ export const DEFAULT_CATALOGUE_CONTENT = {
   promoBadgeText: 'Certified PPE Partner',
   promoTitleLine1: 'Work Safe.',
   promoTitleLine2: 'Live Better.',
+  promoSubtitle: 'Need bulk PPE pricing, technical sheets, or workplace safety guidance? Our specialists are ready to help.',
   promoButtonText: 'Enquire Now',
   promoButtonUrl: '/contact',
   promoImage:

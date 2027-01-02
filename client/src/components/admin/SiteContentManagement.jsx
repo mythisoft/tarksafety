@@ -2165,6 +2165,19 @@ export default function SiteContentManagement({ siteSettings, onSaved, notify })
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
               />
             </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-slate-600 mb-1">
+                Bottom Promo Short Description
+              </label>
+              <input
+                type="text"
+                value={catalogueContent.promoSubtitle ?? DEFAULT_CATALOGUE_CONTENT.promoSubtitle}
+                onChange={(e) =>
+                  setCatalogueContent({ ...catalogueContent, promoSubtitle: e.target.value })
+                }
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
             <div>
               <label className="block text-xs font-bold text-slate-600 mb-1">
                 Bottom Promo Button Text
