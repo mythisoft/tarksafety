@@ -10,6 +10,7 @@ import {
   Headphones,
   HeartHandshake,
   PackageCheck,
+  Quote,
   ShieldCheck,
   Sparkles,
   Star,
@@ -93,6 +94,7 @@ export default function HomePage() {
 
   const [testimonialsRef, testimonialsEntered] = useInViewOnce(0.1);
   const [ctaRef, ctaEntered] = useInViewOnce(0.1);
+  const testimonialTouchStartXRef = useRef(null);
 
   const scrollRow = (ref, direction) => {
     if (!ref.current) return;
@@ -556,7 +558,19 @@ export default function HomePage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.98 }}
               animate={testimonialsEntered ? { opacity: 1, y: 0, scale: 1 } : undefined}
               transition={{ duration: 0.65, delay: 0.12, ease: EASE_SMOOTH }}
-              className="relative bg-[#E9F5E9] rounded-2xl sm:rounded-3xl px-4 sm:px-12 py-6 sm:py-8 border border-[#063D20]/10 shadow-sm"
+              onTouchStart={(e) => {
+                testimonialTouchStartXRef.current = e.touches?.[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (testimonialTouchStartXRef.current == null || testimonials.length <= 1) return;
+                const endX = e.changedTouches?.[0]?.clientX;
+                if (typeof endX !== 'number') return;
+                const dx = endX - testimonialTouchStartXRef.current;
+                testimonialTouchStartXRef.current = null;
+                if (dx > 40) handlePrev();
+                else if (dx < -40) handleNext();
+              }}
+              className="relative bg-gradient-to-br from-[#F2F9F3] via-white to-[#E6F4E8] sm:bg-none sm:bg-[#E9F5E9] rounded-2xl sm:rounded-3xl p-4 sm:px-12 sm:py-8 border border-[#063D20]/12 sm:border-[#063D20]/10 shadow-[0_12px_30px_-12px_rgba(6,61,32,0.14)] sm:shadow-sm"
             >
               <div className="flex items-center justify-between gap-2 sm:gap-4">
                 <motion.button
@@ -578,40 +592,78 @@ export default function HomePage() {
                       initial={
                         prefersReduced
                           ? { opacity: 0 }
-                          : { opacity: 0, x: slideDirection > 0 ? 32 : -32 }
+                          : { opacity: 0, x: slideDirection > 0 ? 28 : -28, scale: 0.97 }
                       }
-                      animate={{ opacity: 1, x: 0 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={
                         prefersReduced
                           ? { opacity: 0 }
-                          : { opacity: 0, x: slideDirection > 0 ? -32 : 32 }
+                          : { opacity: 0, x: slideDirection > 0 ? -28 : 28, scale: 0.97 }
                       }
-                      transition={{ duration: 0.35, ease: EASE_SMOOTH }}
-                      className="grid grid-cols-1 md:grid-cols-12 items-center gap-5 sm:gap-6 px-1 sm:px-2"
+                      transition={{ duration: 0.34, ease: EASE_SMOOTH }}
                     >
-                      <div className="md:col-span-8 text-center md:text-left space-y-3">
-                        <blockquote className="text-[15px] sm:text-lg font-medium italic text-[#063D20] leading-relaxed">
+                      {/* Mobile clean modern card layout */}
+                      <div className="md:hidden space-y-3.5 px-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 border border-[#063D20]/10 shadow-2xs">
+                            {Array.from({ length: currentTestimonial.rating || 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className="w-3.5 h-3.5 fill-[#FFD500] text-[#FFD500]"
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                          <span className="w-8 h-8 rounded-full bg-[#063D20]/8 text-[#063D20]/70 flex items-center justify-center">
+                            <Quote className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                        </div>
+
+                        <blockquote className="text-[14.5px] font-medium text-[#063D20] leading-relaxed">
                           &ldquo;{currentTestimonial.quote}&rdquo;
                         </blockquote>
-                        <div className="flex items-center justify-center md:justify-start gap-1">
-                          {Array.from({ length: currentTestimonial.rating || 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className="w-4 h-4 fill-[#FFD500] text-[#FFD500]"
-                              aria-hidden="true"
-                            />
-                          ))}
+
+                        <div className="pt-3 border-t border-[#063D20]/10 flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-[#063D20] text-[#FFD500] flex items-center justify-center flex-shrink-0 shadow-xs">
+                            <UserCheck className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-bold text-[#063D20] truncate">
+                              {currentTestimonial.authorName}
+                            </div>
+                            <div className="text-xs text-slate-600 truncate">
+                              {currentTestimonial.authorRole}
+                            </div>
+                          </div>
                         </div>
                       </div>
 
-                      <div className="md:col-span-4 md:border-l md:border-[#063D20]/15 md:pl-6 flex flex-col items-center text-center">
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-[#063D20]/20 flex items-center justify-center text-[#063D20] mb-2 shadow-xs">
-                          <UserCheck className="w-6 h-6 sm:w-7 sm:h-7" />
+                      {/* Laptop & Desktop layout (unchanged) */}
+                      <div className="hidden md:grid md:grid-cols-12 items-center gap-6 px-2">
+                        <div className="md:col-span-8 text-left space-y-3">
+                          <blockquote className="text-lg font-medium italic text-[#063D20] leading-relaxed">
+                            &ldquo;{currentTestimonial.quote}&rdquo;
+                          </blockquote>
+                          <div className="flex items-center justify-start gap-1">
+                            {Array.from({ length: currentTestimonial.rating || 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className="w-4 h-4 fill-[#FFD500] text-[#FFD500]"
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
                         </div>
-                        <div className="text-sm font-bold text-[#063D20]">
-                          {currentTestimonial.authorName}
+
+                        <div className="md:col-span-4 md:border-l md:border-[#063D20]/15 md:pl-6 flex flex-col items-center text-center">
+                          <div className="w-14 h-14 rounded-full bg-white border-2 border-[#063D20]/20 flex items-center justify-center text-[#063D20] mb-2 shadow-xs">
+                            <UserCheck className="w-7 h-7" />
+                          </div>
+                          <div className="text-sm font-bold text-[#063D20]">
+                            {currentTestimonial.authorName}
+                          </div>
+                          <div className="text-xs text-slate-600">{currentTestimonial.authorRole}</div>
                         </div>
-                        <div className="text-xs text-slate-600">{currentTestimonial.authorRole}</div>
                       </div>
                     </motion.div>
                   </AnimatePresence>
@@ -630,15 +682,16 @@ export default function HomePage() {
               </div>
 
               {testimonials.length > 1 && (
-                <div className="flex items-center justify-center gap-3 mt-5 sm:mt-6">
-                  <button
+                <div className="flex items-center justify-center gap-3 mt-4 sm:mt-6">
+                  <motion.button
                     type="button"
+                    whileTap={prefersReduced ? undefined : { scale: 0.9 }}
                     onClick={handlePrev}
                     aria-label="Previous testimonial"
                     className="sm:hidden w-8 h-8 rounded-full bg-[#063D20] text-white flex items-center justify-center shadow-xs"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                  </button>
+                  </motion.button>
                   <div className="flex items-center justify-center gap-2">
                     {testimonials.map((t, idx) => (
                       <button
@@ -655,14 +708,15 @@ export default function HomePage() {
                       />
                     ))}
                   </div>
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={prefersReduced ? undefined : { scale: 0.9 }}
                     onClick={handleNext}
                     aria-label="Next testimonial"
                     className="sm:hidden w-8 h-8 rounded-full bg-[#063D20] text-white flex items-center justify-center shadow-xs"
                   >
                     <ChevronRight className="w-4 h-4" />
-                  </button>
+                  </motion.button>
                 </div>
               )}
             </motion.div>
