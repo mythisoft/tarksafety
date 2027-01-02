@@ -27,6 +27,7 @@ import PartnerBrandsSection from '../components/PartnerBrandsSection';
 import FeaturedProductsSection from '../components/FeaturedProductsSection';
 import IndustryDetailModal from '../components/IndustryDetailModal';
 import HomeMetricsSection from '../components/HomeMetricsSection';
+import { useDraggableAutoScroll } from '../hooks/useDraggableAutoScroll';
 
 const EASE_SMOOTH = [0.22, 1, 0.36, 1];
 
@@ -74,19 +75,18 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
   const [selectedIndustry, setSelectedIndustry] = useState(null);
-  const [categoryMarqueePaused, setCategoryMarqueePaused] = useState(false);
-  const [isDraggingCategories, setIsDraggingCategories] = useState(false);
-  const categoriesRowRef = useRef(null);
-  const categoriesExactScrollRef = useRef(0);
-  const categoriesDragRef = useRef({
-    isDown: false,
-    startX: 0,
-    startScrollLeft: 0,
-    didDrag: false,
+  const {
+    isDragging: isDraggingCategories,
+    scrollByDirection: scrollCategories,
+    containerProps: categoriesContainerProps,
+    trackProps: categoriesTrackProps,
+  } = useDraggableAutoScroll({
+    itemCount: categories.length,
+    prefersReduced: Boolean(prefersReduced),
+    speedPxPerSec: 42,
+    direction: 'right',
+    stepPx: 260,
   });
-  const categoriesSuppressClickRef = useRef(false);
-  const categoriesArrowPauseTimerRef = useRef(null);
-  const [categoriesArrowPaused, setCategoriesArrowPaused] = useState(false);
   const industriesRowRef = useRef(null);
 
   const industryList = Array.isArray(industries) ? industries : [];
@@ -100,182 +100,6 @@ export default function HomePage() {
       left: direction * 260,
       behavior: 'smooth',
     });
-  };
-
-  const scrollCategories = (direction) => {
-    const el = categoriesRowRef.current;
-    if (!el) return;
-
-    const halfWidth = el.scrollWidth / 2;
-    if (halfWidth > 0) {
-      if (direction < 0 && el.scrollLeft < 280) {
-        el.scrollLeft += halfWidth;
-      } else if (direction > 0 && el.scrollLeft > halfWidth - 280) {
-        el.scrollLeft -= halfWidth;
-      }
-    }
-    categoriesExactScrollRef.current = el.scrollLeft;
-
-    setCategoriesArrowPaused(true);
-    if (categoriesArrowPauseTimerRef.current) {
-      clearTimeout(categoriesArrowPauseTimerRef.current);
-    }
-    categoriesArrowPauseTimerRef.current = setTimeout(() => {
-      setCategoriesArrowPaused(false);
-      if (categoriesRowRef.current) {
-        categoriesExactScrollRef.current = categoriesRowRef.current.scrollLeft;
-      }
-    }, 650);
-
-    el.scrollBy({
-      left: direction * 260,
-      behavior: 'smooth',
-    });
-  };
-
-  useEffect(() => {
-    return () => {
-      if (categoriesArrowPauseTimerRef.current) {
-        clearTimeout(categoriesArrowPauseTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (prefersReduced || categories.length === 0) return;
-    const el = categoriesRowRef.current;
-    if (!el) return;
-
-    const halfWidth = el.scrollWidth / 2;
-    if (halfWidth > 0 && el.scrollLeft === 0) {
-      el.scrollLeft = halfWidth;
-      categoriesExactScrollRef.current = halfWidth;
-    } else {
-      categoriesExactScrollRef.current = el.scrollLeft;
-    }
-  }, [prefersReduced, categories.length]);
-
-  useEffect(() => {
-    if (
-      prefersReduced ||
-      categories.length === 0 ||
-      categoryMarqueePaused ||
-      isDraggingCategories ||
-      categoriesArrowPaused
-    ) {
-      return;
-    }
-
-    const el = categoriesRowRef.current;
-    if (!el) return;
-
-    categoriesExactScrollRef.current = el.scrollLeft;
-    let rafId = 0;
-    let lastTime = performance.now();
-    const speedPxPerSec = 42;
-
-    const tick = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const halfWidth = el.scrollWidth / 2;
-      if (halfWidth > 0) {
-        let next = categoriesExactScrollRef.current - speedPxPerSec * dt;
-        if (next <= 0) {
-          next += halfWidth;
-        } else if (next >= halfWidth) {
-          next -= halfWidth;
-        }
-        categoriesExactScrollRef.current = next;
-        el.scrollLeft = next;
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [
-    prefersReduced,
-    categories.length,
-    categoryMarqueePaused,
-    isDraggingCategories,
-    categoriesArrowPaused,
-  ]);
-
-  useEffect(() => {
-    if (!isDraggingCategories) return;
-
-    const handleMouseMove = (e) => {
-      const el = categoriesRowRef.current;
-      if (!el || !categoriesDragRef.current.isDown) return;
-
-      const dx = e.clientX - categoriesDragRef.current.startX;
-      if (Math.abs(dx) > 5) {
-        categoriesDragRef.current.didDrag = true;
-      }
-
-      let next = categoriesDragRef.current.startScrollLeft - dx;
-      const halfWidth = el.scrollWidth / 2;
-      if (halfWidth > 0) {
-        while (next < 0) next += halfWidth;
-        while (next >= halfWidth) next -= halfWidth;
-      }
-
-      el.scrollLeft = next;
-      categoriesExactScrollRef.current = next;
-    };
-
-    const handleMouseUp = () => {
-      if (!categoriesDragRef.current.isDown) return;
-      categoriesDragRef.current.isDown = false;
-      if (categoriesDragRef.current.didDrag) {
-        categoriesSuppressClickRef.current = true;
-        setTimeout(() => {
-          categoriesSuppressClickRef.current = false;
-        }, 0);
-      }
-      setIsDraggingCategories(false);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [isDraggingCategories]);
-
-  const handleCategoriesMouseDown = (e) => {
-    if (e.button !== 0) return;
-    const el = categoriesRowRef.current;
-    if (!el) return;
-
-    categoriesDragRef.current = {
-      isDown: true,
-      startX: e.clientX,
-      startScrollLeft: el.scrollLeft,
-      didDrag: false,
-    };
-    categoriesSuppressClickRef.current = false;
-    setIsDraggingCategories(true);
-  };
-
-  const handleCategoriesScroll = () => {
-    if (isDraggingCategories || categoriesArrowPaused) return;
-    const el = categoriesRowRef.current;
-    if (!el) return;
-    if (categoryMarqueePaused) {
-      const halfWidth = el.scrollWidth / 2;
-      if (halfWidth > 0) {
-        if (el.scrollLeft <= 2) {
-          el.scrollLeft += halfWidth;
-        } else if (el.scrollLeft >= halfWidth) {
-          el.scrollLeft -= halfWidth;
-        }
-      }
-      categoriesExactScrollRef.current = el.scrollLeft;
-    }
   };
 
   const whatsappHref = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappGreeting);
@@ -384,13 +208,7 @@ export default function HomePage() {
           ) : (
             <div
               className="relative py-3"
-              onMouseEnter={() => setCategoryMarqueePaused(true)}
-              onMouseLeave={() => setCategoryMarqueePaused(false)}
-              onTouchStart={() => setCategoryMarqueePaused(true)}
-              onTouchEnd={() => setCategoryMarqueePaused(false)}
-              onTouchCancel={() => setCategoryMarqueePaused(false)}
-              onFocus={() => setCategoryMarqueePaused(true)}
-              onBlur={() => setCategoryMarqueePaused(false)}
+              {...categoriesContainerProps}
             >
               <div
                 className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent z-10"
@@ -401,16 +219,7 @@ export default function HomePage() {
                 aria-hidden="true"
               />
               <div
-                ref={categoriesRowRef}
-                onMouseDown={handleCategoriesMouseDown}
-                onScroll={handleCategoriesScroll}
-                onClickCapture={(e) => {
-                  if (categoriesSuppressClickRef.current) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    categoriesSuppressClickRef.current = false;
-                  }
-                }}
+                {...categoriesTrackProps}
                 className={`flex flex-nowrap items-stretch overflow-x-auto no-scrollbar select-none py-2 ${
                   isDraggingCategories ? 'cursor-grabbing' : 'cursor-grab'
                 }`}

@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DEFAULT_HOME_CONTENT } from '../config/siteConfig';
+import { useDraggableAutoScroll } from '../hooks/useDraggableAutoScroll';
 
 const EASE_SMOOTH = [0.22, 1, 0.36, 1];
 
@@ -13,6 +15,7 @@ function PartnerLogoCard({ partner }) {
           src={logoSrc}
           alt={partner.name}
           decoding="async"
+          draggable={false}
           className="max-h-9 sm:max-h-10 max-w-full object-contain transition-transform duration-200 group-hover:scale-105"
         />
       ) : (
@@ -24,7 +27,13 @@ function PartnerLogoCard({ partner }) {
   );
 
   return partner.websiteUrl ? (
-    <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={partner.name}>
+    <a
+      href={partner.websiteUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={partner.name}
+      draggable={false}
+    >
       {inner}
     </a>
   ) : (
@@ -37,6 +46,19 @@ export default function PartnerBrandsSection({ partners = [] }) {
   const prefersReduced = useReducedMotion();
   const hc = { ...DEFAULT_HOME_CONTENT, ...(settings?.homeContent || {}) };
   const hasPartners = Array.isArray(partners) && partners.length > 0;
+
+  const {
+    isDragging: isDraggingPartners,
+    scrollByDirection: scrollPartners,
+    containerProps: partnersContainerProps,
+    trackProps: partnersTrackProps,
+  } = useDraggableAutoScroll({
+    itemCount: partners.length,
+    prefersReduced: Boolean(prefersReduced),
+    speedPxPerSec: 38,
+    direction: 'right',
+    stepPx: 220,
+  });
 
   const unitCopies = hasPartners ? Math.max(1, Math.ceil(8 / partners.length)) : 1;
   const halfTrack = hasPartners
@@ -51,18 +73,41 @@ export default function PartnerBrandsSection({ partners = [] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
           transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-          className="mb-4"
+          className="flex items-center justify-between gap-3 mb-4"
         >
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#063D20] tracking-tight">
-            {hc.partnersHeading || 'Our Trusted Partners'}
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
-            transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
-            className="mt-1.5 h-1 w-14 origin-left rounded-full bg-[#FFD500]"
-          />
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#063D20] tracking-tight">
+              {hc.partnersHeading || 'Our Trusted Partners'}
+            </h2>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
+              transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
+              className="mt-1.5 h-1 w-14 origin-left rounded-full bg-[#FFD500]"
+            />
+          </div>
+
+          {hasPartners && !prefersReduced && (
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollPartners(-1)}
+                aria-label="Scroll partner brands left"
+                className="w-8 h-8 rounded-full border border-[#063D20]/20 bg-white hover:bg-[#063D20] text-[#063D20] hover:text-white flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollPartners(1)}
+                aria-label="Scroll partner brands right"
+                className="w-8 h-8 rounded-full border border-[#063D20]/20 bg-white hover:bg-[#063D20] text-[#063D20] hover:text-white flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </motion.div>
 
         {!hasPartners ? (
@@ -89,7 +134,8 @@ export default function PartnerBrandsSection({ partners = [] }) {
             whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.15, margin: '0px 0px -25px 0px' }}
             transition={{ type: 'spring', stiffness: 125, damping: 18 }}
-            className="marquee-3d-stage relative overflow-hidden py-3"
+            className="relative py-3"
+            {...partnersContainerProps}
           >
             <div
               className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent z-10"
@@ -99,7 +145,12 @@ export default function PartnerBrandsSection({ partners = [] }) {
               className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent z-10"
               aria-hidden="true"
             />
-            <div className="tark-marquee-track">
+            <div
+              {...partnersTrackProps}
+              className={`flex flex-nowrap items-stretch overflow-x-auto no-scrollbar select-none py-1 ${
+                isDraggingPartners ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+            >
               {[...halfTrack, ...halfTrack].map((partner, idx) => (
                 <div key={`${partner._id || partner.name}-${idx}`} className="flex-shrink-0 pr-3">
                   <PartnerLogoCard partner={partner} />
