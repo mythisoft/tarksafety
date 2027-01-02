@@ -95,7 +95,7 @@ export default function ProductDetailModal({ product, onClose }) {
                       }
                     }}
                     aria-label={product.image ? `View full image of ${product.name}` : undefined}
-                    className={`group relative md:col-span-5 h-44 sm:h-52 md:h-60 bg-gradient-to-br from-[#F6FAF6] to-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 ring-1 ring-[#063D20]/5 shadow-xs flex items-center justify-center p-2.5 sm:p-3.5 overflow-hidden ${
+                    className={`group relative md:col-span-5 h-auto md:h-60 bg-white rounded-xl sm:rounded-2xl border border-[#063D20]/12 ring-1 ring-[#063D20]/5 shadow-xs flex items-center justify-center overflow-hidden ${
                       product.image ? 'cursor-zoom-in hover:border-[#FFD500]' : ''
                     }`}
                   >
@@ -105,7 +105,7 @@ export default function ProductDetailModal({ product, onClose }) {
                           src={product.image}
                           alt={product.name}
                           decoding="async"
-                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-auto md:h-full block object-contain transition-transform duration-300 group-hover:scale-105"
                         />
                         <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#063D20]/85 text-white text-[10px] font-bold shadow-sm opacity-90 group-hover:opacity-100 group-hover:bg-[#063D20] transition-all">
                           <ZoomIn className="w-3 h-3 text-[#FFD500]" />
